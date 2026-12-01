@@ -25,14 +25,26 @@
   .last-updated { margin-top: 4px; color: #666; font-size: 0.92em; }
   .visitor-count { margin-top: 8px; text-align: center; color: #666; font-size: 0.95em; }
   .profile-img { width: 180px; }
-  .edu-logo-img { width: 190px; }
-  .exp-logo-img { width: 190px; }
-  .baidu-logo-img {
-    width: 190px;
-    height: 70px;
-    object-fit: cover;
-    object-position: center bottom;
+  .edu-logo-img, .exp-logo-img { width: 158px; }
+  .exp-logo-pair {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 100%;
   }
+  .exp-logo-pair img { display: block; width: 100%; height: auto; }
+  .exp-logo-pair > img:first-child { width: 134px; }
+  .exp-logo-pair > img:last-child { width: 87px; }
+  .exp-logo-crop { position: relative; overflow: hidden; max-width: 100%; }
+  .exp-logo-crop img { position: absolute; max-width: none; }
+  .baidu-mark { width: 101px; aspect-ratio: 420 / 130; }
+  .baidu-mark img { width: 128.57%; left: -14.29%; top: -79.23%; }
+  .tiktok-mark { width: 34px; aspect-ratio: 310 / 432; }
+  .tiktok-mark img { width: 322.58%; left: -110.97%; top: -14.12%; }
+  .exp-logo-divider { height: 24px; width: 1px; background: #bbb; }
   .misc-img { width: 300px; }
   .img-col {
     width: 260px;
@@ -211,7 +223,11 @@
   <tbody>
     <tr>
       <td class="exp-img-col">
-        <img src="images/industrial/baidu-logo.png" class="baidu-logo-img" alt="Baidu" />
+        <span class="exp-logo-pair">
+          <span class="exp-logo-crop baidu-mark"><img src="images/industrial/baidu-logo.png" alt="Baidu" /></span>
+          <span class="exp-logo-divider" aria-hidden="true"></span>
+          <img src="images/industrial/erniebot-logo.png" alt="文心" />
+        </span>
       </td>
       <td class="exp-text-col">
         <p><b>Baidu - Basic Model R&amp;D Dept. - Pre-training Algorithm Team</b></p>
@@ -221,7 +237,11 @@
     </tr>
     <tr>
       <td class="exp-img-col">
-        <img src="images/industrial/bytedance-logo.png" class="exp-logo-img" alt="tiktok" />
+        <span class="exp-logo-pair">
+          <img src="images/industrial/bytedance-logo.png" alt="ByteDance" />
+          <span class="exp-logo-divider" aria-hidden="true"></span>
+          <span class="exp-logo-crop tiktok-mark"><img src="images/industrial/tiktok-logo.png" alt="TikTok" /></span>
+        </span>
       </td>
       <td class="exp-text-col">
         <p><b>ByteDance - TikTok - Content Intelligence Team &amp; Feed Quality Team</b></p>
@@ -310,7 +330,7 @@
       <td class="pub-text-col">
         <p><b>MORPH: Generative Retrieval via DiT with Metric-Ordered Sequence Training and HPPO</b></p>
         <p><b>Chenghao Liu</b>, Yu Zhang, Zhongtao Jiang, Kun Xu, Zhenwei An, Renzhi Wang, Zhao Wang, Jiachen Zhang, Yuxiao Zhang, Kun Xu, Songfang Huang</p>
-        <p><em>TMLR 2026</em> [<a href="https://arxiv.org/abs/2606.26899">paper</a>]</p>
+        <p><em>TMLR</em> [<a href="https://arxiv.org/abs/2606.26899">paper</a>]</p>
       </td>
     </tr>
     <tr>
