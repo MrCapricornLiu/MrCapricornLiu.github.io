@@ -6,10 +6,10 @@
 <meta name="keywords" content="Chenghao Liu, PKU" />
 <meta name="description" content="Chenghao Liu's personal homepage" />
 <link rel="icon" type="image/png" href="images/favicon.png" />
-<link rel="shortcut icon" href="favicon.ico" />
 <link rel="stylesheet" href="jemdoc.css" type="text/css" />
 <title>Chenghao Liu | Homepage</title>
 <script src="js/visitor-count.js" defer="defer"></script>
+<script src="js/publications.js" defer="defer"></script>
 <style>
   :root {
     --exp-col-width: 260px;
@@ -102,6 +102,33 @@
   .edu-table .edu-text-col p {
     margin-bottom: 0.45em;
   }
+  .pub-entry { display: grid; grid-template-columns: min(30%, 288px) minmax(0, 1fr); align-items: center; gap: 1.25em; padding: 1em 0; }
+  #pub-topics { display: flex; flex-wrap: wrap; gap: .4em; }
+  #pub-topics button {
+    font: inherit; font-size: .88em; color: #365985;
+    background: white; border: 1px solid #ced9e7; border-radius: 4px;
+    padding: .4em .65em; max-width: 100%; cursor: pointer;
+  }
+  #pub-topics button:hover { background: #eef2f5; }
+  #pub-topics button[aria-pressed="true"] { color: white; background: #426ca5; border-color: #426ca5; }
+  .pub-entry[hidden] { display: none; }
+  .pub-entry:not([hidden]) ~ .pub-entry { border-top: 1px solid #e2e7ec; }
+  .pub-preview img { display: block; width: 100%; height: auto; }
+  .pub-entry h3 { color: #000; font-weight: bold; font-size: 1.05em; margin: 0 0 .3em; padding: 0; border: 0; }
+  .pub-entry p { margin: .3em 0; }
+  .pub-authors { font-size: .93em; }
+  .pub-entry .pub-authors + p { color: #555; }
+  @media (max-width: 600px) { .pub-entry { grid-template-columns: minmax(0, 1fr); gap: .8em; } .pub-preview { width: min(360px, 100%); justify-self: center; } }
+  .pub-author-note { color: #666; font-style: normal; }
+  .pub-tag {
+    display: inline-block;
+    margin: 0.15em 0 0.15em 0.25em;
+    padding: 0.1em 0.5em;
+    border-radius: 3px;
+    background: #eef2f5;
+    color: #475463;
+    font-size: 0.82em;
+  }
   .pub-table tr {
     border-bottom: 0;
   }
@@ -169,7 +196,7 @@
           <a href="https://github.com/MrCapricornLiu" aria-label="GitHub"><img src="images/icons/github.jpg" alt="GitHub" /></a>
           <a href="images/wechat-qrcode.jpg" aria-label="WeChat"><img src="images/icons/wechat.png" alt="WeChat" /></a>
         </p>
-        <p class="last-updated">Last updated: October 20, 2026</p>
+        <p class="last-updated">Last updated: December 1, 2026</p>
       </td>
       <td style="text-align:center; vertical-align:middle;">
         <img src="images/profile.jpg" border="0" class="profile-img" alt="profile" /><br />
@@ -199,8 +226,9 @@
 <h2 id="news-heading">News</h2>
 <div class="news-scroll" role="region" aria-labelledby="news-heading" tabindex="0">
 <ul class="news-list">
+  <li>[Nov. 2026] We released <strong>What to Practice and What to Trust</strong>, an empirical study of data choices in text-to-image distillation. <a href="https://arxiv.org/abs/2611.35665">[Paper]</a></li>
   <li>[Oct. 2026] Our paper <strong>MORPH</strong> has been accepted to <strong>TMLR</strong>! MORPH introduces a training pipeline spanning pre-training, CPT, SFT, and RL. It adapts a pretrained discrete-token language model into a <strong>continuous diffusion language model</strong> for large-scale vector retrieval via flow matching. <a href="https://arxiv.org/abs/2606.26899">[Paper]</a></li>
-  <li>[Oct. 2026] We released <strong>CASE</strong>, a framework for cost-aware stopping in long-video agents. <a href="https://arxiv.org/abs/2610.05400">[Paper]</a> · <a href="https://github.com/dymappleid/CASE">[Code]</a></li>
+  <li>[Oct. 2026] We released <strong>STARE</strong>, a framework for cost-aware stopping in long-video agents. <a href="https://arxiv.org/abs/2610.05400">[Paper]</a> · <a href="https://github.com/dymappleid/CASE">[Code]</a></li>
   <li>[Oct. 2026] Serving as a <strong>reviewer</strong> for <strong>ICLR 2027</strong> and <strong>ICASSP 2027</strong>.</li>
   <li>[Sep. 2026] Our paper <strong>PACE</strong>, on phase-aware action chunk execution for robot policies, has been accepted to <strong>NeurIPS 2026</strong>! <a href="https://arxiv.org/abs/2606.00537">[Paper]</a></li>
   <li>[Sep. 2026] <strong>X-Rec Technical Report</strong> is now available! X-Rec is a DiT-based generative recommendation model that uses flow matching in continuous item embedding space and has been deployed on TikTok. <a href="https://arxiv.org/abs/2609.29180">[Report]</a></li>
@@ -284,7 +312,7 @@
       <td class="edu-text-col">
         <p><b>Peking University</b></p>
         <p>School of Advanced Manufacturing and Robotics</p>
-        <p>M.Eng., Sep. 2024 - Jun. 2027</p>
+        <p>Master of Engineering, Sep. 2024 - Jun. 2027</p>
       </td>
     </tr>
     <tr>
@@ -294,7 +322,7 @@
       <td class="edu-text-col">
         <p><b>Huazhong University of Science and Technology</b></p>
         <p>School of Cyber Science and Engineering</p>
-        <p>B.Eng., Sep. 2020 - Jun. 2024</p>
+        <p>Bachelor of Engineering, Sep. 2020 - Jun. 2024</p>
       </td>
     </tr>
   </tbody>
@@ -303,59 +331,109 @@
 
 
 <h2><span>Selected Publications</span> <a class="section-link" href="https://scholar.google.com/citations?user=DSWMEjAAAAAJ&amp;hl=en">[Full List]</a></h2>
-<table id="tbPublications" class="pub-table" width="100%">
-  <tbody>
-    <tr>
-      <td class="pub-text-col">
-        <p><b>X-Rec Technical Report</b></p>
-        <p><b>Chenghao Liu</b> (Contributor, TikTok Content Intelligence Team)</p>
-        <p><em>Tech Report</em> [<a href="https://arxiv.org/abs/2609.29180">paper</a>]</p>
-      </td>
-    </tr>
-    <tr>
-      <td class="pub-text-col">
-        <p><b>PRISM: Probing and Repairing Internal States in Language Model Pretraining</b></p>
-        <p><b>Chenghao Liu</b>, Junyuan Shang, Tian-Chi Ma, Zhiyuan Liu, Shuohuan Wang, Dianhai Yu, Songfang Huang</p>
-        <p><em>Preprint</em></p>
-      </td>
-    </tr>
-    <tr>
-      <td class="pub-text-col">
-        <p><b>CASE: Cost-Aware Stopping for Efficient Long-Video Agents</b></p>
-        <p>Yiming Du, <b>Chenghao Liu</b>, Zhiyuan Liu, Fangxing Zheng, Zhao Wang, Junnan Nie, Songfang Huang</p>
-        <p><em>Preprint</em> [<a href="https://arxiv.org/abs/2610.05400">paper</a>] [<a href="https://github.com/dymappleid/CASE">code</a>]</p>
-      </td>
-    </tr>
-    <tr>
-      <td class="pub-text-col">
-        <p><b>MORPH: Generative Retrieval via DiT with Metric-Ordered Sequence Training and HPPO</b></p>
-        <p><b>Chenghao Liu</b>, Yu Zhang, Zhongtao Jiang, Kun Xu, Zhenwei An, Renzhi Wang, Zhao Wang, Jiachen Zhang, Yuxiao Zhang, Kun Xu, Songfang Huang</p>
-        <p><em>TMLR</em> [<a href="https://arxiv.org/abs/2606.26899">paper</a>]</p>
-      </td>
-    </tr>
-    <tr>
-      <td class="pub-text-col">
-        <p><b>PACE: Phase-Aware Chunk Execution for Robot Policies with Action Chunking</b></p>
-        <p>Junnan Nie, Jiayi Li, <b>Chenghao Liu</b>, Junyi Lao, Jiachen Zhang, Tianle Zhang, Liang Lin, Songfang Huang</p>
-        <p><em>NeurIPS 2026</em> [<a href="https://arxiv.org/abs/2606.00537">paper</a>]</p>
-      </td>
-    </tr>
-    <tr>
-      <td class="pub-text-col">
-        <p><b>TTF-VLA: Temporal Token Fusion via Pixel-Attention Integration for Vision-Language-Action Models</b></p>
-        <p><b>Chenghao Liu</b>, Jiachen Zhang, Chengxuan Li, Zhimu Zhou, Shixin Wu, Songfang Huang, Huiling Duan</p>
-        <p><em>AAAI 2026</em> [<a href="https://arxiv.org/abs/2508.19257">paper</a>] [<a href="https://github.com/PKU-XLab/TTF-VLA">code</a>]</p>
-      </td>
-    </tr>
-    <tr>
-      <td class="pub-text-col">
-        <p><b>MSNav: Zero-Shot Vision-and-Language Navigation with Dynamic Memory and LLM Spatial Reasoning</b></p>
-        <p><b>Chenghao Liu</b>, Zhimu Zhou, Jiachen Zhang, Minghao Zhang, Songfang Huang, Huiling Duan</p>
-        <p><em>ICASSP 2026</em> [<a href="https://arxiv.org/abs/2508.16654">paper</a>] [<a href="https://github.com/MrCapricornLiu/MSNav">code</a>]</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
+<p><small class="pub-author-note">(<sup>*</sup> Equal contribution; <sup>†</sup> Project leader; <sup>‡</sup> Corresponding author)</small></p>
+<div id="pub-topics" role="group" aria-label="Filter publications by topic"></div>
+<div id="pub-list">
+  <article class="pub-entry" data-date="2026-11">
+    <a class="pub-preview" href="images/papers/distill-figure.png" aria-label="View Figure 1: Distillation data choices"><img loading="lazy" src="images/papers/distill-figure.png" alt="Distillation data choices" /></a>
+    <div>
+      <h3>What to Practice and What to Trust: An Empirical Study of Data Choices in Text-to-Image Distillation</h3>
+      <p class="pub-authors">Zhao Wang<sup>*</sup>, <b>Chenghao Liu</b><sup>*†</sup>, Junxiang Zeng<sup>*</sup>, Junnan Nie, Yiming Du, Fangxing Zheng, Jiachen Zhang, Kun Xu<sup>‡</sup>, Songfang Huang<sup>‡</sup></p>
+      <p>We study two questions in text-to-image distillation: Which examples should the student learn from, and which supervision signals should it trust?</p>
+      <p>Preprint [<a href="https://arxiv.org/abs/2611.35665">paper</a>] <span class="pub-tag">Training Methods - Post-training</span></p>
+    </div>
+  </article>
+  <article class="pub-entry" data-date="2026-10">
+    <a class="pub-preview" href="images/papers/stare-figure.png" aria-label="View Figure 3: Deciding when to stop"><img loading="lazy" src="images/papers/stare-figure.png" alt="Deciding when to stop" /></a>
+    <div>
+      <h3>STARE: Fewer Tokens, Better Answers for Long-Video Agents</h3>
+      <p class="pub-authors">Yiming Du<sup>*</sup>, <b>Chenghao Liu</b><sup>*†</sup>, Zhiyuan Liu, Fangxing Zheng, Zhao Wang, Junnan Nie, Songfang Huang<sup>‡</sup></p>
+      <p>STARE helps long-video agents decide when they have enough evidence to stop calling tools and answer, improving answer quality while using fewer tokens.</p>
+      <p>Preprint [<a href="https://arxiv.org/abs/2610.05400">paper</a>] [<a href="https://github.com/dymappleid/CASE">code</a>] <span class="pub-tag">Agentic System</span></p>
+    </div>
+  </article>
+  <article id="x-rec" class="pub-entry" data-date="2026-09">
+    <a class="pub-preview" href="images/papers/x-rec-figure.png" aria-label="View Figure 2: Continuous recommendation"><img loading="lazy" src="images/papers/x-rec-figure.png" alt="Continuous recommendation" /></a>
+    <div>
+      <h3>X-Rec Technical Report</h3>
+      <p class="pub-authors">TikTok Content Intelligence Team &amp; Feed Quality Team (Contributors including <b>Chenghao Liu</b>)</p>
+      <p>X-Rec uses flow matching to generate recommendations directly in a continuous item embedding space. It has been deployed on TikTok for vertical content understanding.</p>
+      <p>Tech Report [<a href="https://arxiv.org/abs/2609.29180">paper</a>] <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Training Methods - Post-training</span> <span class="pub-tag">Generative Retrieval &amp; Recommendation</span></p>
+    </div>
+  </article>
+  <article class="pub-entry" data-after="x-rec">
+    <a class="pub-preview" href="images/papers/lh-moe-figure.png" aria-label="View Figure 1: Expert capacity allocation across layers"><img loading="lazy" src="images/papers/lh-moe-figure.png" alt="Four fixed-budget experiments redistributing expert capacity across shallow, middle, and deep layers" /></a>
+    <div>
+      <h3>Layer-Heterogeneous Mixture-of-Experts: Reallocating Expert Capacity Across Depth Under an Iso-Budget Constraint</h3>
+      <p class="pub-authors">Tian-Chi Ma, Zelin Zhao, <b>Chenghao Liu</b>, Junyuan Shang, Yongchao Long, Chunrui Zheng, Shuohuan Wang, Dianhai Yu, Lan-Zhe Guo</p>
+      <p>LH-MoE explores how to allocate experts across layers of a mixture-of-experts model under a fixed total budget.</p>
+      <p>Preprint <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Training Methods - Pre-training</span></p>
+    </div>
+  </article>
+  <article class="pub-entry" data-after="x-rec">
+    <a class="pub-preview" href="images/papers/prism-figure.png" aria-label="View Figure 1: Diagnosing training"><img loading="lazy" src="images/papers/prism-figure.png" alt="Diagnosing training" /></a>
+    <div>
+      <h3>PRISM: Probing and Repairing Internal States in Language Model Pretraining</h3>
+      <p class="pub-authors"><b>Chenghao Liu</b>, Junyuan Shang<sup>†</sup>, Tian-Chi Ma, Zhiyuan Liu, Shuohuan Wang, Dianhai Yu, Songfang Huang<sup>‡</sup></p>
+      <p>PRISM uses internal model signals to diagnose problems during language model pre-training and guide targeted interventions to improve training.</p>
+      <p>Preprint <span class="pub-tag">Training Methods - Pre-training</span></p>
+    </div>
+  </article>
+  <article class="pub-entry" data-date="2026-08">
+    <a class="pub-preview" href="images/papers/memopd-figure.png" aria-label="View Figure 2: Memory state alignment"><img loading="lazy" src="images/papers/memopd-figure.png" alt="Memory state alignment" /></a>
+    <div>
+      <h3>MemOPD: On-Policy Distillation through Memory State Alignment for Long-Horizon Agents</h3>
+      <p class="pub-authors">Zhiyuan Liu<sup>*</sup>, Tinghong Ye<sup>*</sup>, <b>Chenghao Liu</b><sup>*</sup>, Yizhuo Li, Songfang Huang<sup>‡</sup></p>
+      <p>MemOPD reconstructs the memory state in which an agent chose an action so the teacher can score that action in the same context.</p>
+      <p>Preprint [<a href="https://arxiv.org/pdf/2608.07068">paper</a>] [<a href="https://github.com/TPssp/MemOPD">code</a>] <span class="pub-tag">Training Methods - Post-training</span> <span class="pub-tag">Agentic System</span></p>
+    </div>
+  </article>
+  <article class="pub-entry" data-date="2026-06">
+    <a class="pub-preview" href="images/papers/morph-figure.png" aria-label="View Figure 2: Generating item embeddings"><img loading="lazy" src="images/papers/morph-figure.png" alt="Generating item embeddings" /></a>
+    <div>
+      <h3>MORPH: Generative Retrieval via DiT with Metric-Ordered Sequence Training and HPPO</h3>
+      <p class="pub-authors"><b>Chenghao Liu</b><sup>*</sup>, Yu Zhang<sup>*</sup>, Zhongtao Jiang, Kun Xú, Zhenwei An, Renzhi Wang, Zhao Wang, Jiachen Zhang, Yuxiao Zhang, Kun Xǔ<sup>‡</sup>, Songfang Huang<sup>‡</sup></p>
+      <p>MORPH uses metric-ordered training sequences and preference optimization to adapt a discrete-token language model into a continuous diffusion language model for large-scale vector retrieval.</p>
+      <p>TMLR [<a href="https://arxiv.org/abs/2606.26899">paper</a>] <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Training Methods - Post-training</span> <span class="pub-tag">Generative Retrieval &amp; Recommendation</span></p>
+    </div>
+  </article>
+  <article class="pub-entry" data-date="2026-06">
+    <a class="pub-preview" href="images/papers/pace-figure.png" aria-label="View Figure 2: Phase-aware execution"><img loading="lazy" src="images/papers/pace-figure.png" alt="Phase-aware execution" /></a>
+    <div>
+      <h3>PACE: Phase-Aware Chunk Execution for Robot Policies with Action Chunking</h3>
+      <p class="pub-authors">Junnan Nie, Jiayi Li, <b>Chenghao Liu</b>, Junyi Lao, Jiachen Zhang, Tianle Zhang, Liang Lin, Songfang Huang<sup>‡</sup></p>
+      <p>PACE adjusts how many actions a VLA model executes from each predicted chunk based on the current task phase, improving task performance at inference time.</p>
+      <p>NeurIPS 2026 [<a href="https://arxiv.org/abs/2606.00537">paper</a>] <span class="pub-tag">Inference</span></p>
+    </div>
+  </article>
+  <article class="pub-entry" data-date="2026-05-27">
+    <a class="pub-preview" href="images/papers/vfeagent-figure.png" aria-label="View Figure 1: VFEAgent workflow"><img loading="lazy" src="images/papers/vfeagent-figure.png" alt="Conventional and automated workflows for converting engineering drawings into finite element simulations" /></a>
+    <div>
+      <h3>VFEAgent: A Multimodal Agent Framework for End-to-End Automated Finite Element Analysis</h3>
+      <p class="pub-authors">Jiachen Zhang<sup>*</sup>, Junyi Lao<sup>*</sup>, <b>Chenghao Liu</b><sup>*</sup>, Siyuan Liu, Shixin Wu, Linsen Zhang, Boyu Wang, Songfang Huang<sup>‡</sup></p>
+      <p>VFEAgent uses multiple agents to turn engineering drawings and written specifications into finite element models, run simulations, and verify the results.</p>
+      <p>Preprint [<a href="https://arxiv.org/pdf/2605.28978">paper</a>] <span class="pub-tag">Agentic System</span></p>
+    </div>
+  </article>
+  <article class="pub-entry" data-date="2026-05-03">
+    <a class="pub-preview" href="images/papers/msnav-figure.png" aria-label="View Figure 1: Dynamic map memory and spatial reasoning"><img loading="lazy" src="images/papers/msnav-figure.png" alt="Dynamic map memory and spatial reasoning" /></a>
+    <div>
+      <h3>MSNav: Zero-Shot Vision-and-Language Navigation with Dynamic Memory and LLM Spatial Reasoning</h3>
+      <p class="pub-authors"><b>Chenghao Liu</b><sup>*†</sup>, Zhimu Zhou<sup>*</sup>, Jiachen Zhang, Minghao Zhang, Songfang Huang<sup>‡</sup>, Huiling Duan</p>
+      <p>MSNav is a zero-shot navigation framework that uses an LLM agent to improve navigation performance without task-specific training.</p>
+      <p>ICASSP 2026 [<a href="https://arxiv.org/abs/2508.16654">paper</a>] [<a href="https://github.com/MrCapricornLiu/MSNav">code</a>] <span class="pub-tag">Agentic System</span></p>
+    </div>
+  </article>
+  <article class="pub-entry" data-date="2026-03-14">
+    <a class="pub-preview" href="images/papers/ttf-vla-figure.png" aria-label="View Figure 1: Temporal token fusion"><img loading="lazy" src="images/papers/ttf-vla-figure.png" alt="Temporal token fusion" /></a>
+    <div>
+      <h3>TTF-VLA: Temporal Token Fusion via Pixel-Attention Integration for Vision-Language-Action Models</h3>
+      <p class="pub-authors"><b>Chenghao Liu</b><sup>*†</sup>, Jiachen Zhang<sup>*</sup>, Chengxuan Li<sup>*</sup>, Zhimu Zhou, Shixin Wu, Songfang Huang<sup>‡</sup>, Huiling Duan<sup>‡</sup></p>
+      <p>TTF-VLA fuses visual tokens across consecutive time steps to improve action prediction at inference time in vision-language-action (VLA) models.</p>
+      <p>AAAI 2026 [<a href="https://arxiv.org/abs/2508.19257">paper</a>] [<a href="https://github.com/PKU-XLab/TTF-VLA">code</a>] <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Inference</span></p>
+    </div>
+  </article>
+</div>
 
 <h2>Beyond Research</h2>
 <table class="beyond-table" width="100%">
