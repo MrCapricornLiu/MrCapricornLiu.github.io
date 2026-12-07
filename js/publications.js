@@ -31,8 +31,12 @@
     button.setAttribute('aria-controls', list.id);
     button.setAttribute('aria-pressed', String(!topic));
     button.addEventListener('click', () => {
+      const top = bar.getBoundingClientRect().top;
       for (const item of bar.children) item.setAttribute('aria-pressed', String(item === button));
       papers.forEach(paper => { paper.entry.hidden = !matches(paper); });
+      // Preserve the filter's viewport position as the list changes height.
+      const shift = bar.getBoundingClientRect().top - top;
+      if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
     });
     bar.appendChild(button);
   }
