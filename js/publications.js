@@ -8,22 +8,15 @@
       return label.startsWith('Training Method - ') ? 'Training Method' : label;
     }))
   }));
-  // ISO publication dates, or first release dates; missing dates sort last.
-  papers.sort((a, b) => (b.entry.dataset.date || '').localeCompare(a.entry.dataset.date || ''));
-  papers.forEach(({entry}) => list.appendChild(entry));
-  // Keep undated papers beside their chosen anchor, in source order.
-  for (const {entry} of papers.slice().reverse()) {
-    if (!entry.dataset.after) continue;
-    const anchor = document.getElementById(entry.dataset.after);
-    if (anchor && anchor.parentElement === list) anchor.after(entry);
-  }
 
   const topics = new Set(['Model Architecture', 'Training Method', 'Inference Optimization',
     'Generative Retrieval & Recommendation', 'Agentic System']);
   papers.forEach(paper => paper.topics.forEach(topic => topics.add(topic)));
 
-  for (const topic of ['', ...topics]) {
-    const matches = paper => !topic || paper.topics.has(topic);
+  for (const topic of ['', 'Selected', ...topics]) {
+    const matches = paper => topic === 'Selected'
+      ? paper.entry.matches('[data-first-author], [data-selected]')
+      : !topic || paper.topics.has(topic);
     if (!papers.some(matches)) continue;
     const button = document.createElement('button');
     button.type = 'button';

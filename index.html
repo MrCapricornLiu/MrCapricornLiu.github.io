@@ -331,11 +331,11 @@
 
 
 
-<h2><span>Selected Publications</span> <a class="section-link" href="https://scholar.google.com/citations?user=DSWMEjAAAAAJ&amp;hl=en">[Full List]</a></h2>
+<h2><span>Publications</span> <a class="section-link" href="https://scholar.google.com/citations?user=DSWMEjAAAAAJ&amp;hl=en">[Google Scholar Page]</a></h2>
 <p><small class="pub-author-note">(<sup>*</sup> Equal contribution; <sup>†</sup> Project leader; <sup>‡</sup> Corresponding author)</small></p>
 <div id="pub-topics" role="group" aria-label="Filter publications by topic"></div>
 <div id="pub-list">
-  <article class="pub-entry" data-date="2026-11">
+  <article class="pub-entry" data-first-author>
     <a class="pub-preview" href="images/papers/distill-figure.png" aria-label="View Figure 1: Distillation data choices"><img loading="lazy" src="images/papers/distill-figure.png" alt="Distillation data choices" /></a>
     <div>
       <h3>What to Practice and What to Trust: An Empirical Study of Data Choices in Text-to-Image Distillation</h3>
@@ -344,7 +344,25 @@
       <p>Preprint [<a href="https://arxiv.org/abs/2611.35665">paper</a>] <span class="pub-tag">Training Method - Distillation</span></p>
     </div>
   </article>
-  <article class="pub-entry" data-date="2026-10">
+  <article class="pub-entry">
+    <a class="pub-preview" href="images/papers/offline-rewards-figure.png" aria-label="View Figure 1: Policy training success across ten LIBERO tasks"><img loading="lazy" src="images/papers/offline-rewards-figure.png" alt="Policy training success across ten LIBERO tasks" /></a>
+    <div>
+      <h3>Do Offline Metrics Reflect the Learning Utility of Visual Rewards?</h3>
+      <p class="pub-authors">Junnan Nie, Linbo Zhai, Zitian Fan, Yixue Zhang, <b>Chenghao Liu</b>, Junyi Lao, Yuchen Xue, Xiaoyang Lu, Songfang Huang</p>
+      <p>We test whether offline metrics predict how useful visual rewards are for policy learning and find that higher scores do not consistently translate into better policies in simulation or on real robots.</p>
+      <p>Preprint <span class="pub-tag">Training Method - Reinforcement Learning</span></p>
+    </div>
+  </article>
+  <article class="pub-entry">
+    <a class="pub-preview" href="images/papers/event2reward-figure.png" aria-label="View Figure 1: Event2Reward data sources, progress supervision, and downstream robot tasks"><img loading="lazy" src="images/papers/event2reward-figure.png" alt="Event2Reward data sources, progress supervision, and downstream robot tasks" /></a>
+    <div>
+      <h3>Event2Reward: Learning Robotic Rewards from Progress Relations</h3>
+      <p class="pub-authors">Junnan Nie<sup>*</sup>, Zitian Fan<sup>*</sup>, Jiachen Zhang, Junyi Lao, Likui Zhang, <b>Chenghao Liu</b>, Xiaoyang Lu, Yunbo Wang, Yixue Zhang, Linbo Zhai, Jiayi Li, Mengzhe Wang, Xichang Wu, Bin Wang, Chang Liu, Tianle Zhang, Songfang Huang<sup>‡</sup></p>
+      <p>Event2Reward learns to recognize stalls, regressions, and recoveries in robot trajectories and turns changes in estimated task progress into dense rewards for policy learning.</p>
+      <p>Preprint [<a href="https://arxiv.org/abs/2610.39212">paper</a>] [<a href="https://github.com/niejunnan25/Event2Reward">code</a>] [<a href="https://niejunnan25.github.io/Event2Reward/">project page</a>] <span class="pub-tag">Training Method - Reinforcement Learning</span></p>
+    </div>
+  </article>
+  <article class="pub-entry" data-first-author>
     <a class="pub-preview" href="images/papers/stare-figure.png" aria-label="View Figure 3: Deciding when to stop"><img loading="lazy" src="images/papers/stare-figure.png" alt="Deciding when to stop" /></a>
     <div>
       <h3>STARE: Fewer Tokens, Better Answers for Long-Video Agents</h3>
@@ -353,16 +371,16 @@
       <p>Preprint [<a href="https://arxiv.org/abs/2610.05400">paper</a>] [<a href="https://github.com/dymappleid/CASE">code</a>] <span class="pub-tag">Agentic System</span></p>
     </div>
   </article>
-  <article id="x-rec" class="pub-entry" data-date="2026-09">
+  <article id="x-rec" class="pub-entry" data-selected>
     <a class="pub-preview" href="images/papers/x-rec-figure.png" aria-label="View Figure 2: Continuous recommendation"><img loading="lazy" src="images/papers/x-rec-figure.png" alt="Continuous recommendation" /></a>
     <div>
       <h3>X-Rec Technical Report</h3>
       <p class="pub-authors">TikTok Content Intelligence Team &amp; Feed Quality Team (Contributors including <b>Chenghao Liu</b>)</p>
       <p>X-Rec uses flow matching to generate recommendations directly in a continuous item embedding space. It has been deployed on TikTok for vertical content understanding.</p>
-      <p>Tech Report [<a href="https://arxiv.org/abs/2609.29180">paper</a>] <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Training Method - Post-Training</span> <span class="pub-tag">Generative Retrieval &amp; Recommendation</span></p>
+      <p>Tech Report [<a href="https://arxiv.org/abs/2609.29180">paper</a>] <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Generative Retrieval &amp; Recommendation</span></p>
     </div>
   </article>
-  <article class="pub-entry" data-after="x-rec">
+  <article class="pub-entry">
     <a class="pub-preview" href="images/papers/lh-moe-figure.png" aria-label="View Figure 1: Expert capacity allocation across layers"><img loading="lazy" src="images/papers/lh-moe-figure.png" alt="Four fixed-budget experiments redistributing expert capacity across shallow, middle, and deep layers" /></a>
     <div>
       <h3>Layer-Heterogeneous Mixture-of-Experts: Reallocating Expert Capacity Across Depth Under an Iso-Budget Constraint</h3>
@@ -371,16 +389,16 @@
       <p>Preprint <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Training Method - Pre-Training</span></p>
     </div>
   </article>
-  <article class="pub-entry" data-after="x-rec">
+  <article class="pub-entry" data-first-author>
     <a class="pub-preview" href="images/papers/prism-figure.png" aria-label="View Figure 1: Diagnosing training"><img loading="lazy" src="images/papers/prism-figure.png" alt="Diagnosing training" /></a>
     <div>
       <h3>PRISM: Probing and Repairing Internal States in Language Model Pretraining</h3>
       <p class="pub-authors"><b>Chenghao Liu</b>, Junyuan Shang<sup>†</sup>, Tian-Chi Ma, Zhiyuan Liu, Shuohuan Wang, Dianhai Yu, Songfang Huang<sup>‡</sup></p>
       <p>PRISM uses internal model signals to diagnose problems during language model pre-training and guide targeted interventions to improve training.</p>
-      <p>Preprint <span class="pub-tag">Training Method - Pre-Training</span></p>
+      <p>Preprint <span class="pub-tag">Training Method - Pre-Training</span> <span class="pub-tag">Training Method - Training Dynamics</span></p>
     </div>
   </article>
-  <article class="pub-entry" data-date="2026-08">
+  <article class="pub-entry" data-first-author>
     <a class="pub-preview" href="images/papers/memopd-figure.png" aria-label="View Figure 2: Memory state alignment"><img loading="lazy" src="images/papers/memopd-figure.png" alt="Memory state alignment" /></a>
     <div>
       <h3>MemOPD: On-Policy Distillation through Memory State Alignment for Long-Horizon Agents</h3>
@@ -389,25 +407,34 @@
       <p>Preprint [<a href="https://arxiv.org/pdf/2608.07068">paper</a>] [<a href="https://github.com/TPssp/MemOPD">code</a>] <span class="pub-tag">Training Method - Distillation</span> <span class="pub-tag">Agentic System</span></p>
     </div>
   </article>
-  <article class="pub-entry" data-date="2026-06">
+  <article class="pub-entry" data-first-author>
     <a class="pub-preview" href="images/papers/morph-figure.png" aria-label="View Figure 2: Generating item embeddings"><img loading="lazy" src="images/papers/morph-figure.png" alt="Generating item embeddings" /></a>
     <div>
       <h3>MORPH: Generative Retrieval via DiT with Metric-Ordered Sequence Training and HPPO</h3>
       <p class="pub-authors"><b>Chenghao Liu</b><sup>*</sup>, Yu Zhang<sup>*</sup>, Zhongtao Jiang, Kun Xú, Zhenwei An, Renzhi Wang, Zhao Wang, Jiachen Zhang, Yuxiao Zhang, Kun Xǔ<sup>‡</sup>, Songfang Huang<sup>‡</sup></p>
       <p>MORPH uses metric-ordered training sequences and preference optimization to adapt a discrete-token language model into a continuous diffusion language model for large-scale vector retrieval.</p>
-      <p>TMLR [<a href="https://arxiv.org/abs/2606.26899">paper</a>] <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Training Method - Post-Training</span> <span class="pub-tag">Generative Retrieval &amp; Recommendation</span></p>
+      <p>TMLR [<a href="https://arxiv.org/abs/2606.26899">paper</a>] <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Generative Retrieval &amp; Recommendation</span></p>
     </div>
   </article>
-  <article class="pub-entry" data-date="2026-06">
+  <article class="pub-entry">
     <a class="pub-preview" href="images/papers/pace-figure.png" aria-label="View Figure 2: Phase-aware execution"><img loading="lazy" src="images/papers/pace-figure.png" alt="Phase-aware execution" /></a>
     <div>
       <h3>PACE: Phase-Aware Chunk Execution for Robot Policies with Action Chunking</h3>
       <p class="pub-authors">Junnan Nie, Jiayi Li, <b>Chenghao Liu</b>, Junyi Lao, Jiachen Zhang, Tianle Zhang, Liang Lin, Songfang Huang<sup>‡</sup></p>
       <p>PACE adjusts how many actions a VLA model executes from each predicted chunk based on the current task phase, improving task performance at inference time.</p>
-      <p>NeurIPS 2026 [<a href="https://arxiv.org/abs/2606.00537">paper</a>] <span class="pub-tag">Inference Optimization</span></p>
+      <p>NeurIPS 2026 [<a href="https://arxiv.org/abs/2606.00537">paper</a>] [<a href="https://github.com/niejunnan25/PACE">code</a>] [<a href="https://niejunnan25.github.io/pace-project/">project page</a>] <span class="pub-tag">Inference Optimization</span></p>
     </div>
   </article>
-  <article class="pub-entry" data-date="2026-05-27">
+  <article class="pub-entry">
+    <a class="pub-preview" href="images/papers/frozen-vla-figure.png" aria-label="View Figure 1: Pipeline from frozen VLA representations to probe training and action selection"><img loading="lazy" src="images/papers/frozen-vla-figure.png" alt="Pipeline from frozen VLA representations to probe training and action selection" /></a>
+    <div>
+      <h3>What Frozen VLAs Already Know About Success: A Probing Study of Value-Like Structure in Foundation Robot Policies</h3>
+      <p class="pub-authors">Jiachen Zhang<sup>*</sup>, Junnan Nie<sup>*</sup>, Junyi Lao<sup>*</sup>, Wei Cheng, <b>Chenghao Liu</b>, Jiaxin Jiang, Songfang Huang<sup>‡</sup></p>
+      <p>We study whether frozen VLAs encode information about task success and find that lightweight probes can use this signal to guide action selection without retraining the policy.</p>
+      <p>Preprint [<a href="https://arxiv.org/abs/2605.28527">paper</a>] <span class="pub-tag">Training Method - Training Dynamics</span></p>
+    </div>
+  </article>
+  <article class="pub-entry" data-first-author>
     <a class="pub-preview" href="images/papers/vfeagent-figure.png" aria-label="View Figure 1: VFEAgent workflow"><img loading="lazy" src="images/papers/vfeagent-figure.png" alt="Conventional and automated workflows for converting engineering drawings into finite element simulations" /></a>
     <div>
       <h3>VFEAgent: A Multimodal Agent Framework for End-to-End Automated Finite Element Analysis</h3>
@@ -416,7 +443,7 @@
       <p>Preprint [<a href="https://arxiv.org/pdf/2605.28978">paper</a>] <span class="pub-tag">Agentic System</span></p>
     </div>
   </article>
-  <article class="pub-entry" data-date="2026-05-03">
+  <article class="pub-entry" data-first-author>
     <a class="pub-preview" href="images/papers/msnav-figure.png" aria-label="View Figure 1: Dynamic map memory and spatial reasoning"><img loading="lazy" src="images/papers/msnav-figure.png" alt="Dynamic map memory and spatial reasoning" /></a>
     <div>
       <h3>MSNav: Zero-Shot Vision-and-Language Navigation with Dynamic Memory and LLM Spatial Reasoning</h3>
@@ -425,7 +452,7 @@
       <p>ICASSP 2026 [<a href="https://arxiv.org/abs/2508.16654">paper</a>] [<a href="https://github.com/MrCapricornLiu/MSNav">code</a>] <span class="pub-tag">Agentic System</span></p>
     </div>
   </article>
-  <article class="pub-entry" data-date="2026-03-14">
+  <article class="pub-entry" data-first-author>
     <a class="pub-preview" href="images/papers/ttf-vla-figure.png" aria-label="View Figure 1: Temporal token fusion"><img loading="lazy" src="images/papers/ttf-vla-figure.png" alt="Temporal token fusion" /></a>
     <div>
       <h3>TTF-VLA: Temporal Token Fusion via Pixel-Attention Integration for Vision-Language-Action Models</h3>
