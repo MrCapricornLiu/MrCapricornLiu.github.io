@@ -1,532 +1,387 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
-  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="keywords" content="Chenghao Liu, PKU" />
 <meta name="description" content="Chenghao Liu's personal homepage" />
 <link rel="icon" type="image/png" href="images/favicon.png" />
-<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<link rel="stylesheet" href="css/style.css" />
 <title>Chenghao Liu | Homepage</title>
-<script src="js/visitor-count.js" defer="defer"></script>
-<script src="js/publications.js" defer="defer"></script>
-<style>
-  :root {
-    --exp-col-width: 260px;
-    --edu-col-width: 260px;
-  }
-  .news-scroll { max-height: 260px; overflow-y: auto; padding-right: 12px; }
-  .news-list { margin: 0; padding-left: 1.4em; list-style-type: disc; }
-  .news-list li { margin-bottom: 0.65em; line-height: 1.5; font-weight: normal; }
-  .news-scroll:focus-visible { outline: 2px solid #224b8d; outline-offset: 4px; }
-  .social-links { margin-top: 6px; }
-  .social-links a { display: inline-flex; align-items: center; margin-right: 10px; }
-  .social-links img { width: 28px; height: 28px; }
-  .last-updated { margin-top: 4px; color: #666; font-size: 0.92em; }
-  .visitor-count { margin-top: 8px; text-align: center; color: #666; font-size: 0.95em; }
-  .profile-img { width: 180px; }
-  .edu-logo-img, .exp-logo-img { width: 158px; }
-  .exp-logo-pair {
-    display: flex;
-    width: fit-content;
-    margin-inline: auto;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    max-width: 100%;
-  }
-  .exp-logo-pair img { display: block; width: 100%; height: auto; }
-  .exp-logo-pair > img:first-child { width: 134px; }
-  .exp-logo-pair > img:last-child { width: 87px; }
-  .exp-logo-crop { position: relative; overflow: hidden; max-width: 100%; }
-  .exp-logo-crop img { position: absolute; max-width: none; }
-  .baidu-mark { width: 101px; aspect-ratio: 420 / 130; }
-  .baidu-mark img { width: 128.57%; left: -14.29%; top: -79.23%; }
-  .tiktok-mark { width: 34px; aspect-ratio: 310 / 432; }
-  .tiktok-mark img { width: 322.58%; left: -110.97%; top: -14.12%; }
-  .exp-logo-divider { height: 24px; width: 1px; background: #bbb; }
-  .misc-img { width: 300px; }
-  .img-col {
-    width: 260px;
-    text-align: center;
-    vertical-align: middle;
-    padding: 8px 10px;
-  }
-  .exp-img-col {
-    width: var(--exp-col-width);
-    text-align: center;
-    vertical-align: middle;
-    padding: 4px 8px 4px 0;
-  }
-  .edu-img-col {
-    width: var(--edu-col-width);
-    text-align: center;
-    vertical-align: middle;
-    padding: 4px 8px 4px 0;
-  }
-  .exp-text-col {
-    vertical-align: middle;
-    padding: 4px 0 4px 0px;
-  }
-  .edu-text-col {
-    vertical-align: middle;
-    padding: 4px 0 4px 0px;
-  }
-  .text-col {
-    vertical-align: middle;
-    padding: 8px 10px;
-  }
-  .section-table tr {
-    border-bottom: 14px solid transparent;
-  }
-  .exp-table tr {
-    border-bottom: 0;
-  }
-  .exp-table tr + tr td {
-    border-top: 0;
-    padding-top: 20px;
-  }
-  .exp-table .exp-text-col p {
-    margin-bottom: 0.45em;
-  }
-  .exp-table .exp-text-col em {
-    display: block;
-  }
-  .edu-table tr {
-    border-bottom: 0;
-  }
-  .edu-table tr + tr td {
-    border-top: 0;
-    padding-top: 20px;
-  }
-  .edu-table .edu-text-col p {
-    margin-bottom: 0.45em;
-  }
-  .pub-entry { display: grid; grid-template-columns: min(30%, 288px) minmax(0, 1fr); align-items: center; gap: 1.25em; padding: 1em 0; }
-  #pub-topics { display: flex; flex-wrap: wrap; gap: .4em; }
-  #pub-list { overflow-anchor: none; }
-  #pub-topics button {
-    font: inherit; font-size: .88em; color: #365985;
-    background: white; border: 1px solid #ced9e7; border-radius: 4px;
-    padding: .4em .65em; max-width: 100%; cursor: pointer;
-  }
-  #pub-topics button:hover { background: #eef2f5; }
-  #pub-topics button[aria-pressed="true"] { color: white; background: #426ca5; border-color: #426ca5; }
-  .pub-entry[hidden] { display: none; }
-  .pub-entry:not([hidden]) ~ .pub-entry { border-top: 1px solid #e2e7ec; }
-  .pub-preview img { display: block; width: 100%; height: auto; }
-  .pub-entry h3 { color: #000; font-weight: bold; font-size: 1.05em; margin: 0 0 .3em; padding: 0; border: 0; }
-  .pub-entry p { margin: .3em 0; }
-  .pub-authors { font-size: .93em; }
-  .pub-entry .pub-authors + p { color: #555; }
-  @media (max-width: 600px) { .pub-entry { grid-template-columns: minmax(0, 1fr); gap: .8em; } .pub-preview { width: min(360px, 100%); justify-self: center; } }
-  .pub-author-note { color: #666; font-style: normal; }
-  .pub-tag {
-    display: inline-block;
-    margin: 0.15em 0 0.15em 0.25em;
-    padding: 0.1em 0.5em;
-    border-radius: 3px;
-    background: #eef2f5;
-    color: #475463;
-    font-size: 0.82em;
-  }
-  .pub-table tr {
-    border-bottom: 0;
-  }
-  .pub-table tr + tr td {
-    border-top: 0;
-    padding-top: 20px;
-  }
-  .pub-table .pub-text-col p {
-    margin-bottom: 0.45em;
-  }
-  .pub-text-col {
-    vertical-align: top;
-    padding: 4px 0;
-  }
-  .section-link {
-    color: inherit;
-    font-weight: normal;
-  }
-  .beyond-table .text-col {
-    padding: 4px 10px 4px 0;
-    vertical-align: top;
-  }
-  .beyond-table ul {
-    margin: 0;
-    padding-left: 1em;
-    list-style-type: disc;
-    list-style-position: outside;
-  }
-  .beyond-table li {
-    margin: 0;
-  }
-  .beyond-table li + li {
-    margin-top: 0.8em;
-  }
-  .beyond-table li p {
-    margin-bottom: 0;
-  }
-  .beyond-table li p + p {
-    margin-top: 0.6em;
-  }
-  .beyond-table tr + tr .text-col {
-    padding-top: 0.8em;
-  }
-  .beyond-table ul + p {
-    margin-top: 0.8em;
-  }
-</style>
+<script src="js/visitor-count.js" defer></script>
+<script src="js/publications.js" defer></script>
 </head>
 <body>
-<div id="layout-content" style="margin-top:25px">
 
-<table>
-  <tbody>
-    <tr>
-      <td width="670">
-        <div id="toptitle">
-          <h1>Chenghao Liu</h1>
-        </div>
-        <h3>Master's Student, Peking University</h3>
-        <p>
-          <span>Email:</span> chliu [at] stu [dot] pku [dot] edu [dot] cn<br />
-        </p>
-        <p class="social-links">
-          <a href="https://scholar.google.com/citations?user=DSWMEjAAAAAJ&hl=en" aria-label="Google Scholar"><img src="images/icons/google-scholar.png" alt="Google Scholar" /></a>
-          <a href="https://github.com/MrCapricornLiu" aria-label="GitHub"><img src="images/icons/github.jpg" alt="GitHub" /></a>
-          <a href="images/wechat-qrcode.jpg" aria-label="WeChat"><img src="images/icons/wechat.png" alt="WeChat" /></a>
-        </p>
-        <p class="last-updated">Last updated: December 1, 2026</p>
-      </td>
-      <td style="text-align:center; vertical-align:middle;">
-        <img src="images/profile.jpg" border="0" class="profile-img" alt="profile" /><br />
-      </td>
-    </tr>
-  </tbody>
-</table>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="nav-brand" href="#top">Chenghao Liu</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#publications">Publications</a>
+      <a href="#beyond">Beyond Research</a>
+    </div>
+  </div>
+</nav>
 
-<h2>Biography</h2>
-<p>
-  I am currently pursuing my master's degree at Peking University, advised by
-  <a href="https://amr.pku.edu.cn/xssz/sztd/xjzzxs/a7aada3570124c2e9b9a75212a3dfd61.htm">Prof. Songfang Huang</a>.
-  I received my bachelor's degree from Huazhong University of Science and Technology.
-</p>
-<p>
-  My research interests mainly focus on:
-  1) <b>Language Model Architecture and Training/Inference Methods</b>: designing model architectures and training/inference techniques for discrete-token language models and continuous diffusion language models to improve task-specific performance or general capabilities;
-  2) <b>Agentic Systems</b>: memory, workflow, token efficiency and data flywheel for LLM-based agents.
-</p>
-<p>
-  If you share similar research interests, feel free to reach out.
-</p>
-<p>
-  <b>I expect to graduate in June 2027 and am currently seeking full-time opportunities. Please feel free to reach out.</b>
-</p>
+<main class="wrap" id="top">
 
-<h2 id="news-heading">News</h2>
-<div class="news-scroll" role="region" aria-labelledby="news-heading" tabindex="0">
-<ul class="news-list">
-  <li>[Nov. 2026] We released <strong>What to Practice and What to Trust</strong>, an empirical study of data choices in text-to-image distillation. <a href="https://arxiv.org/abs/2611.35665">[Paper]</a></li>
-  <li>[Oct. 2026] Our paper <strong>MORPH</strong> has been accepted to <strong>TMLR</strong>! MORPH introduces a training pipeline spanning pre-training, CPT, SFT, and RL. It adapts a pretrained discrete-token language model into a <strong>continuous diffusion language model</strong> for large-scale vector retrieval via flow matching. <a href="https://arxiv.org/abs/2606.26899">[Paper]</a></li>
-  <li>[Oct. 2026] We released <strong>STARE</strong>, a framework for cost-aware stopping in long-video agents. <a href="https://arxiv.org/abs/2610.05400">[Paper]</a> · <a href="https://github.com/dymappleid/CASE">[Code]</a></li>
-  <li>[Oct. 2026] Serving as a <strong>reviewer</strong> for <strong>ICLR 2027</strong> and <strong>ICASSP 2027</strong>.</li>
-  <li>[Sep. 2026] Our paper <strong>PACE</strong>, on phase-aware action chunk execution for robot policies, has been accepted to <strong>NeurIPS 2026</strong>! <a href="https://arxiv.org/abs/2606.00537">[Paper]</a></li>
-  <li>[Sep. 2026] <strong>X-Rec Technical Report</strong> is now available! X-Rec is a DiT-based generative recommendation model that uses flow matching in continuous item embedding space and has been deployed on TikTok. <a href="https://arxiv.org/abs/2609.29180">[Report]</a></li>
-  <li>[Aug. 2026] We released <strong>MemOPD</strong>, aligning memory states for on-policy distillation of long-horizon agents. <a href="https://arxiv.org/abs/2608.07068">[Paper]</a> · <a href="https://github.com/TPssp/MemOPD">[Code]</a></li>
-  <li>[Aug. 2026] Serving as a <strong>senior program committee member</strong> for <strong>AAAI 2027</strong>.</li>
-  <li>[Jun. 2026] Joined <strong>Baidu’s BMU pre-training team (i.e., ERNIE pre-training team)</strong> as a research intern, working on model architectures for pre-training and training dynamics.</li>
-  <li>[Jan. 2026] Our paper <strong>MSNav</strong>, on using an LLM agent for zero-shot vision-and-language navigation, has been accepted to <strong>ICASSP 2026</strong>! <a href="https://arxiv.org/abs/2508.16654">[Paper]</a> · <a href="https://github.com/MrCapricornLiu/MSNav">[Code]</a></li>
-  <li>[Dec. 2025] Joined <strong>TikTok’s Content Intelligence Team &amp; Feed Quality Team</strong> as a research intern, working on VLM post-training and continuous diffusion language models for generative retrieval and recommendation.</li>
-  <li>[Nov. 2025] Our paper <strong>TTF-VLA</strong>, on improving vision-language-action model inference through training-free temporal token fusion, has been accepted to <strong>AAAI 2026</strong>! <a href="https://arxiv.org/abs/2508.19257">[Paper]</a> · <a href="https://github.com/PKU-XLab/TTF-VLA">[Code]</a></li>
-  <li>[Aug. 2025] Serving as a <strong>program committee member</strong> for <strong>AAAI 2026</strong>.</li>
-  <li>[Feb. 2025] Joined <strong>Samsung R&amp;D China’s Advanced Research Lab</strong> as a research intern, working on VLM and VLA architectures.</li>
-  <li>[Sep. 2024] Started my master’s studies at <strong>Peking University</strong> and joined <strong>XLab</strong> as a student researcher, advised by <strong>Prof. Songfang Huang</strong>.</li>
-  <li>[Jun. 2024] Graduated from <strong>Huazhong University of Science and Technology</strong> with the <strong>Outstanding Graduate</strong> honor.</li>
-</ul>
-</div>
-
-
-<h2>Experience</h2>
-<table id="tbPublications" class="exp-table" width="100%">
-  <tbody>
-    <tr>
-      <td class="exp-img-col">
-        <span class="exp-logo-pair">
-          <span class="exp-logo-crop baidu-mark"><img src="images/industrial/baidu-logo.png" alt="Baidu" /></span>
-          <span class="exp-logo-divider" aria-hidden="true"></span>
-          <img src="images/industrial/erniebot-logo.png" alt="文心" />
+<header class="hero">
+  <div class="hero-card">
+    <div class="avatar-wrap">
+      <img src="images/profile.jpg" class="avatar" alt="Chenghao Liu" />
+      <div class="avatar-tooltip">This profile picture features the Great Mage Frieren, from one of my favorite anime series, <em>Frieren: Beyond Journey's End</em>.</div>
+    </div>
+    <div>
+      <h1>Chenghao Liu</h1>
+      <p class="role">Master's Student, Peking University</p>
+      <div class="contacts">
+        <span class="email">Email: chliu [at] stu [dot] pku [dot] edu [dot] cn</span>
+        <span class="socials">
+          <a href="https://scholar.google.com/citations?user=DSWMEjAAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><img src="images/icons/google-scholar.png" alt="" /></a>
+          <a href="https://github.com/MrCapricornLiu" aria-label="GitHub" title="GitHub"><img src="images/icons/github.jpg" alt="" /></a>
+          <a href="images/wechat-qrcode.jpg" aria-label="WeChat" title="WeChat"><img src="images/icons/wechat.png" alt="" /></a>
         </span>
-      </td>
-      <td class="exp-text-col">
-        <p><b>Baidu - Basic Model R&amp;D Dept. - Pre-training Algorithm Team</b></p>
-        <p>Research Intern, Jun. 2026 - Present</p>
-        <em>Focus: Pre-training architecture and training dynamics for ERNIE models.</em>
-      </td>
-    </tr>
-    <tr>
-      <td class="exp-img-col">
-        <span class="exp-logo-pair">
-          <img src="images/industrial/bytedance-logo.png" alt="ByteDance" />
-          <span class="exp-logo-divider" aria-hidden="true"></span>
-          <span class="exp-logo-crop tiktok-mark"><img src="images/industrial/tiktok-logo.png" alt="TikTok" /></span>
+      </div>
+      <p class="updated">Last updated: December 1, 2026</p>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="prose">
+  <h2>Biography</h2>
+  <p>
+    I am currently pursuing my master's degree at Peking University, advised by
+    <a href="https://amr.pku.edu.cn/xssz/sztd/xjzzxs/a7aada3570124c2e9b9a75212a3dfd61.htm">Prof. Songfang Huang</a>.
+    I received my bachelor's degree from Huazhong University of Science and Technology.
+  </p>
+  <p>My research interests mainly focus on:</p>
+  <ul style="margin: 0 0 12px; padding-left: 20px;">
+    <li style="margin-bottom: 6px;"><b>Language Model Architecture and Training/Inference Methods</b>: designing model architectures and training/inference techniques for discrete-token language models and continuous diffusion language models to improve task-specific performance or general capabilities;</li>
+    <li><b>Agentic Systems</b>: memory, workflow, token efficiency and data flywheel for LLM-based agents.</li>
+  </ul>
+  <p>If you share similar research interests, feel free to reach out.</p>
+  <p class="callout">I expect to graduate in June 2027 and am currently seeking full-time opportunities. Please feel free to reach out.</p>
+</section>
+
+<section id="news">
+  <h2 id="news-heading">News</h2>
+  <div class="news-scroll" role="region" aria-labelledby="news-heading" tabindex="0">
+    <ul class="news-list">
+      <li><time>Nov. 2026</time><span>We released <strong>What to Practice and What to Trust</strong>, an empirical study of data choices in text-to-image distillation. <a href="https://arxiv.org/abs/2611.35665">[Paper]</a></span></li>
+      <li><time>Oct. 2026</time><span>Our paper <strong>MORPH</strong> has been accepted to <strong>TMLR</strong>! MORPH introduces a training pipeline spanning pre-training, CPT, SFT, and RL. It adapts a pretrained discrete-token language model into a <strong>continuous diffusion language model</strong> for large-scale vector retrieval via flow matching. <a href="https://arxiv.org/abs/2606.26899">[Paper]</a></span></li>
+      <li><time>Oct. 2026</time><span>We released <strong>STARE</strong>, a framework for cost-aware stopping in long-video agents. <a href="https://arxiv.org/abs/2610.05400">[Paper]</a> · <a href="https://github.com/dymappleid/CASE">[Code]</a></span></li>
+      <li><time>Oct. 2026</time><span>Serving as a <strong>reviewer</strong> for <strong>ICLR 2027</strong> and <strong>ICASSP 2027</strong>.</span></li>
+      <li><time>Sep. 2026</time><span>Our paper <strong>PACE</strong>, on phase-aware action chunk execution for robot policies, has been accepted to <strong>NeurIPS 2026</strong>! <a href="https://arxiv.org/abs/2606.00537">[Paper]</a></span></li>
+      <li><time>Sep. 2026</time><span><strong>X-Rec Technical Report</strong> is now available! X-Rec is a DiT-based generative recommendation model that uses flow matching in continuous item embedding space and has been deployed on TikTok. <a href="https://arxiv.org/abs/2609.29180">[Report]</a></span></li>
+      <li><time>Aug. 2026</time><span>We released <strong>MemOPD</strong>, aligning memory states for on-policy distillation of long-horizon agents. <a href="https://arxiv.org/abs/2608.07068">[Paper]</a> · <a href="https://github.com/TPssp/MemOPD">[Code]</a></span></li>
+      <li><time>Aug. 2026</time><span>Serving as a <strong>senior program committee member</strong> for <strong>AAAI 2027</strong>.</span></li>
+      <li><time>Jun. 2026</time><span>Joined <strong>Baidu’s BMU pre-training team (i.e., ERNIE pre-training team)</strong> as a research intern, working on model architectures for pre-training and training dynamics.</span></li>
+      <li><time>Jan. 2026</time><span>Our paper <strong>MSNav</strong>, on using an LLM agent for zero-shot vision-and-language navigation, has been accepted to <strong>ICASSP 2026</strong>! <a href="https://arxiv.org/abs/2508.16654">[Paper]</a> · <a href="https://github.com/MrCapricornLiu/MSNav">[Code]</a></span></li>
+      <li><time>Dec. 2025</time><span>Joined <strong>TikTok’s Content Intelligence Team &amp; Feed Quality Team</strong> as a research intern, working on VLM post-training and continuous diffusion language models for generative retrieval and recommendation.</span></li>
+      <li><time>Nov. 2025</time><span>Our paper <strong>TTF-VLA</strong>, on improving vision-language-action model inference through training-free temporal token fusion, has been accepted to <strong>AAAI 2026</strong>! <a href="https://arxiv.org/abs/2508.19257">[Paper]</a> · <a href="https://github.com/PKU-XLab/TTF-VLA">[Code]</a></span></li>
+      <li><time>Aug. 2025</time><span>Serving as a <strong>program committee member</strong> for <strong>AAAI 2026</strong>.</span></li>
+      <li><time>Feb. 2025</time><span>Joined <strong>Samsung R&amp;D China’s Advanced Research Lab</strong> as a research intern, working on VLM and VLA architectures.</span></li>
+      <li><time>Sep. 2024</time><span>Started my master’s studies at <strong>Peking University</strong> and joined <strong>XLab</strong> as a student researcher, advised by <strong>Prof. Songfang Huang</strong>.</span></li>
+      <li><time>Jun. 2024</time><span>Graduated from <strong>Huazhong University of Science and Technology</strong> with the <strong>Outstanding Graduate</strong> honor.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="timeline">
+    <div class="entry">
+      <div class="logos">
+        <span class="logo-pair">
+          <span class="logo-crop baidu-mark"><img src="images/industrial/baidu-logo.png" alt="Baidu" /></span>
+          <span class="logo-divider" aria-hidden="true"></span>
+          <img src="images/industrial/erniebot-logo.png" alt="文心" style="width:72px" />
         </span>
-      </td>
-      <td class="exp-text-col">
-        <p><b>ByteDance - TikTok - Content Intelligence Team &amp; Feed Quality Team</b></p>
-        <p>Research Intern, Dec. 2025 - Jun. 2026</p>
-        <em>Focus: VLM post-training for video embeddings. Architecture design and training pipeline for continuous diffusion language models in large-scale generative retrieval and recommendation.</em>
-      </td>
-    </tr>
-    <tr>
-      <td class="exp-img-col">
-        <img src="images/industrial/samsung-logo.png" class="exp-logo-img" alt="samsung" />
-      </td>
-      <td class="exp-text-col">
-        <p><b>Samsung R&amp;D China - Advanced Research Lab</b></p>
-        <p>Research Intern, Feb. 2025 - Apr. 2025</p>
-        <em>Focus: Architecture design for effective and efficient VLMs and VLAs.</em>
-      </td>
-    </tr>
-    <tr>
-      <td class="exp-img-col">
-        <img src="images/industrial/pku-logo.png" class="exp-logo-img" alt="xlab" />
-      </td>
-      <td class="exp-text-col">
-        <p><b>Peking University - XLab</b></p>
-        <p>Student Researcher, Sep. 2024 - Present</p>
-        <em>Focus: Architecture design for effective and efficient LLMs, VLMs, and VLAs. Token efficiency across models and agentic systems.</em>
-      </td>
-    </tr>
-  </tbody>
-</table>
+      </div>
+      <div class="entry-body">
+        <h3>Baidu - Basic Model R&amp;D Dept. - Pre-training Algorithm Team</h3>
+        <p class="entry-meta">Research Intern, Jun. 2026 - Present</p>
+        <p class="entry-focus">Focus: Pre-training architecture and training dynamics for ERNIE models.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="logos">
+        <span class="logo-pair">
+          <img src="images/industrial/bytedance-logo.png" alt="ByteDance" style="width:118px" />
+          <span class="logo-divider" aria-hidden="true"></span>
+          <span class="logo-crop tiktok-mark"><img src="images/industrial/tiktok-logo.png" alt="TikTok" /></span>
+        </span>
+      </div>
+      <div class="entry-body">
+        <h3>ByteDance - TikTok - Content Intelligence Team &amp; Feed Quality Team</h3>
+        <p class="entry-meta">Research Intern, Dec. 2025 - Jun. 2026</p>
+        <p class="entry-focus">Focus: VLM post-training for video embeddings. Architecture design and training pipeline for continuous diffusion language models in large-scale generative retrieval and recommendation.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="logos"><img src="images/industrial/samsung-logo.png" alt="Samsung" /></div>
+      <div class="entry-body">
+        <h3>Samsung R&amp;D China - Advanced Research Lab</h3>
+        <p class="entry-meta">Research Intern, Feb. 2025 - Apr. 2025</p>
+        <p class="entry-focus">Focus: Architecture design for effective and efficient VLMs and VLAs.</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="logos"><img src="images/industrial/pku-logo.png" alt="Peking University" /></div>
+      <div class="entry-body">
+        <h3>Peking University - XLab</h3>
+        <p class="entry-meta">Student Researcher, Sep. 2024 - Present</p>
+        <p class="entry-focus">Focus: Architecture design for effective and efficient LLMs, VLMs, and VLAs. Token efficiency across models and agentic systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
+<section id="education">
+  <h2>Education</h2>
+  <div class="timeline">
+    <div class="entry">
+      <div class="logos"><img src="images/education/pku-logo.png" alt="Peking University" /></div>
+      <div class="entry-body">
+        <h3>Peking University</h3>
+        <p class="entry-meta">School of Advanced Manufacturing and Robotics</p>
+        <p class="entry-focus">Master of Engineering, Sep. 2024 - Jun. 2027</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="logos"><img src="images/education/hust-logo.png" alt="Huazhong University of Science and Technology" /></div>
+      <div class="entry-body">
+        <h3>Huazhong University of Science and Technology</h3>
+        <p class="entry-meta">School of Cyber Science and Engineering</p>
+        <p class="entry-focus">Bachelor of Engineering, Sep. 2020 - Jun. 2024</p>
+      </div>
+    </div>
+  </div>
+</section>
 
+<section id="publications">
+  <h2><span>Publications</span> <a class="section-link" href="https://scholar.google.com/citations?user=DSWMEjAAAAAJ&amp;hl=en">Google Scholar Page &rarr;</a></h2>
+  <p class="pub-note">(<sup>*</sup> Equal contribution; <sup>†</sup> Project leader; <sup>‡</sup> Corresponding author)</p>
+  <div id="pub-topics" role="group" aria-label="Filter publications by topic"></div>
+  <div id="pub-list">
 
-<h2>Education</h2>
-<table id="tbPublications" class="edu-table" width="100%">
-  <tbody>
-    <tr>
-      <td class="edu-img-col">
-        <img src="images/education/pku-logo.png" class="edu-logo-img" alt="pku" />
-      </td>
-      <td class="edu-text-col">
-        <p><b>Peking University</b></p>
-        <p>School of Advanced Manufacturing and Robotics</p>
-        <p>Master of Engineering, Sep. 2024 - Jun. 2027</p>
-      </td>
-    </tr>
-    <tr>
-      <td class="edu-img-col">
-        <img src="images/education/hust-logo.png" class="edu-logo-img" alt="hust" />
-      </td>
-      <td class="edu-text-col">
-        <p><b>Huazhong University of Science and Technology</b></p>
-        <p>School of Cyber Science and Engineering</p>
-        <p>Bachelor of Engineering, Sep. 2020 - Jun. 2024</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
+    <article class="pub-entry" data-first-author>
+      <a class="pub-preview" href="images/papers/distill-figure.png" aria-label="View Figure 1: Distillation data choices"><img loading="lazy" src="images/papers/distill-figure.png" alt="Distillation data choices" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue venue-preprint">Preprint</span></p>
+        <h3>What to Practice and What to Trust: An Empirical Study of Data Choices in Text-to-Image Distillation</h3>
+        <p class="pub-authors">Zhao Wang<sup>*</sup>, <b>Chenghao Liu</b><sup>*†</sup>, Junxiang Zeng<sup>*</sup>, Junnan Nie, Yiming Du, Fangxing Zheng, Jiachen Zhang, Kun Xu<sup>‡</sup>, Songfang Huang<sup>‡</sup></p>
+        <p class="pub-summary">We study two questions in text-to-image distillation: Which examples should the student learn from, and which supervision signals should it trust?</p>
+        <p class="pub-links"><a class="chip" href="https://arxiv.org/abs/2611.35665">Paper</a> <span class="pub-tag">Training Method - Distillation</span></p>
+      </div>
+    </article>
 
+    <article class="pub-entry">
+      <a class="pub-preview" href="images/papers/offline-rewards-figure.png" aria-label="View Figure 1: Policy training success across ten LIBERO tasks"><img loading="lazy" src="images/papers/offline-rewards-figure.png" alt="Policy training success across ten LIBERO tasks" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue venue-preprint">Preprint</span></p>
+        <h3>Do Offline Metrics Reflect the Learning Utility of Visual Rewards?</h3>
+        <p class="pub-authors">Junnan Nie, Linbo Zhai, Zitian Fan, Yixue Zhang, <b>Chenghao Liu</b>, Junyi Lao, Yuchen Xue, Xiaoyang Lu, Songfang Huang</p>
+        <p class="pub-summary">We test whether offline metrics predict how useful visual rewards are for policy learning and find that higher scores do not consistently translate into better policies in simulation or on real robots.</p>
+        <p class="pub-links"><span class="pub-tag">Training Method - Reinforcement Learning</span></p>
+      </div>
+    </article>
 
+    <article class="pub-entry">
+      <a class="pub-preview" href="images/papers/event2reward-figure.png" aria-label="View Figure 1: Event2Reward data sources, progress supervision, and downstream robot tasks"><img loading="lazy" src="images/papers/event2reward-figure.png" alt="Event2Reward data sources, progress supervision, and downstream robot tasks" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue venue-preprint">Preprint</span></p>
+        <h3>Event2Reward: Learning Robotic Rewards from Progress Relations</h3>
+        <p class="pub-authors">Junnan Nie<sup>*</sup>, Zitian Fan<sup>*</sup>, Jiachen Zhang, Junyi Lao, Likui Zhang, <b>Chenghao Liu</b>, Xiaoyang Lu, Yunbo Wang, Yixue Zhang, Linbo Zhai, Jiayi Li, Mengzhe Wang, Xichang Wu, Bin Wang, Chang Liu, Tianle Zhang, Songfang Huang<sup>‡</sup></p>
+        <p class="pub-summary">Event2Reward learns to recognize stalls, regressions, and recoveries in robot trajectories and turns changes in estimated task progress into dense rewards for policy learning.</p>
+        <p class="pub-links"><a class="chip" href="https://arxiv.org/abs/2610.39212">Paper</a> <a class="chip" href="https://github.com/niejunnan25/Event2Reward">Code</a> <a class="chip" href="https://niejunnan25.github.io/Event2Reward/">Project Page</a> <span class="pub-tag">Training Method - Reinforcement Learning</span></p>
+      </div>
+    </article>
 
-<h2><span>Publications</span> <a class="section-link" href="https://scholar.google.com/citations?user=DSWMEjAAAAAJ&amp;hl=en">[Google Scholar Page]</a></h2>
-<p><small class="pub-author-note">(<sup>*</sup> Equal contribution; <sup>†</sup> Project leader; <sup>‡</sup> Corresponding author)</small></p>
-<div id="pub-topics" role="group" aria-label="Filter publications by topic"></div>
-<div id="pub-list">
-  <article class="pub-entry" data-first-author>
-    <a class="pub-preview" href="images/papers/distill-figure.png" aria-label="View Figure 1: Distillation data choices"><img loading="lazy" src="images/papers/distill-figure.png" alt="Distillation data choices" /></a>
-    <div>
-      <h3>What to Practice and What to Trust: An Empirical Study of Data Choices in Text-to-Image Distillation</h3>
-      <p class="pub-authors">Zhao Wang<sup>*</sup>, <b>Chenghao Liu</b><sup>*†</sup>, Junxiang Zeng<sup>*</sup>, Junnan Nie, Yiming Du, Fangxing Zheng, Jiachen Zhang, Kun Xu<sup>‡</sup>, Songfang Huang<sup>‡</sup></p>
-      <p>We study two questions in text-to-image distillation: Which examples should the student learn from, and which supervision signals should it trust?</p>
-      <p>Preprint [<a href="https://arxiv.org/abs/2611.35665">paper</a>] <span class="pub-tag">Training Method - Distillation</span></p>
-    </div>
-  </article>
-  <article class="pub-entry">
-    <a class="pub-preview" href="images/papers/offline-rewards-figure.png" aria-label="View Figure 1: Policy training success across ten LIBERO tasks"><img loading="lazy" src="images/papers/offline-rewards-figure.png" alt="Policy training success across ten LIBERO tasks" /></a>
-    <div>
-      <h3>Do Offline Metrics Reflect the Learning Utility of Visual Rewards?</h3>
-      <p class="pub-authors">Junnan Nie, Linbo Zhai, Zitian Fan, Yixue Zhang, <b>Chenghao Liu</b>, Junyi Lao, Yuchen Xue, Xiaoyang Lu, Songfang Huang</p>
-      <p>We test whether offline metrics predict how useful visual rewards are for policy learning and find that higher scores do not consistently translate into better policies in simulation or on real robots.</p>
-      <p>Preprint <span class="pub-tag">Training Method - Reinforcement Learning</span></p>
-    </div>
-  </article>
-  <article class="pub-entry">
-    <a class="pub-preview" href="images/papers/event2reward-figure.png" aria-label="View Figure 1: Event2Reward data sources, progress supervision, and downstream robot tasks"><img loading="lazy" src="images/papers/event2reward-figure.png" alt="Event2Reward data sources, progress supervision, and downstream robot tasks" /></a>
-    <div>
-      <h3>Event2Reward: Learning Robotic Rewards from Progress Relations</h3>
-      <p class="pub-authors">Junnan Nie<sup>*</sup>, Zitian Fan<sup>*</sup>, Jiachen Zhang, Junyi Lao, Likui Zhang, <b>Chenghao Liu</b>, Xiaoyang Lu, Yunbo Wang, Yixue Zhang, Linbo Zhai, Jiayi Li, Mengzhe Wang, Xichang Wu, Bin Wang, Chang Liu, Tianle Zhang, Songfang Huang<sup>‡</sup></p>
-      <p>Event2Reward learns to recognize stalls, regressions, and recoveries in robot trajectories and turns changes in estimated task progress into dense rewards for policy learning.</p>
-      <p>Preprint [<a href="https://arxiv.org/abs/2610.39212">paper</a>] [<a href="https://github.com/niejunnan25/Event2Reward">code</a>] [<a href="https://niejunnan25.github.io/Event2Reward/">project page</a>] <span class="pub-tag">Training Method - Reinforcement Learning</span></p>
-    </div>
-  </article>
-  <article class="pub-entry" data-first-author>
-    <a class="pub-preview" href="images/papers/stare-figure.png" aria-label="View Figure 3: Deciding when to stop"><img loading="lazy" src="images/papers/stare-figure.png" alt="Deciding when to stop" /></a>
-    <div>
-      <h3>STARE: Fewer Tokens, Better Answers for Long-Video Agents</h3>
-      <p class="pub-authors">Yiming Du<sup>*</sup>, <b>Chenghao Liu</b><sup>*†</sup>, Zhiyuan Liu, Fangxing Zheng, Zhao Wang, Junnan Nie, Songfang Huang<sup>‡</sup></p>
-      <p>STARE helps long-video agents decide when they have enough evidence to stop calling tools and answer, improving answer quality while using fewer tokens.</p>
-      <p>Preprint [<a href="https://arxiv.org/abs/2610.05400">paper</a>] [<a href="https://github.com/dymappleid/CASE">code</a>] <span class="pub-tag">Agentic System</span></p>
-    </div>
-  </article>
-  <article id="x-rec" class="pub-entry" data-selected>
-    <a class="pub-preview" href="images/papers/x-rec-figure.png" aria-label="View Figure 2: Continuous recommendation"><img loading="lazy" src="images/papers/x-rec-figure.png" alt="Continuous recommendation" /></a>
-    <div>
-      <h3>X-Rec Technical Report</h3>
-      <p class="pub-authors">TikTok Content Intelligence Team &amp; Feed Quality Team (Contributors including <b>Chenghao Liu</b>)</p>
-      <p>X-Rec uses flow matching to generate recommendations directly in a continuous item embedding space. It has been deployed on TikTok for vertical content understanding.</p>
-      <p>Tech Report [<a href="https://arxiv.org/abs/2609.29180">paper</a>] <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Generative Retrieval &amp; Recommendation</span></p>
-    </div>
-  </article>
-  <article class="pub-entry">
-    <a class="pub-preview" href="images/papers/lh-moe-figure.png" aria-label="View Figure 1: Expert capacity allocation across layers"><img loading="lazy" src="images/papers/lh-moe-figure.png" alt="Four fixed-budget experiments redistributing expert capacity across shallow, middle, and deep layers" /></a>
-    <div>
-      <h3>Layer-Heterogeneous Mixture-of-Experts: Reallocating Expert Capacity Across Depth Under an Iso-Budget Constraint</h3>
-      <p class="pub-authors">Tian-Chi Ma, Zelin Zhao, <b>Chenghao Liu</b>, Junyuan Shang, Yongchao Long, Chunrui Zheng, Shuohuan Wang, Dianhai Yu, Lan-Zhe Guo</p>
-      <p>LH-MoE explores how to allocate experts across layers of a mixture-of-experts model under a fixed total budget.</p>
-      <p>Preprint <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Training Method - Pre-Training</span></p>
-    </div>
-  </article>
-  <article class="pub-entry" data-first-author>
-    <a class="pub-preview" href="images/papers/prism-figure.png" aria-label="View Figure 1: Diagnosing training"><img loading="lazy" src="images/papers/prism-figure.png" alt="Diagnosing training" /></a>
-    <div>
-      <h3>PRISM: Probing and Repairing Internal States in Language Model Pretraining</h3>
-      <p class="pub-authors"><b>Chenghao Liu</b>, Junyuan Shang<sup>†</sup>, Tian-Chi Ma, Zhiyuan Liu, Shuohuan Wang, Dianhai Yu, Songfang Huang<sup>‡</sup></p>
-      <p>PRISM uses internal model signals to diagnose problems during language model pre-training and guide targeted interventions to improve training.</p>
-      <p>Preprint <span class="pub-tag">Training Method - Pre-Training</span> <span class="pub-tag">Training Method - Training Dynamics</span></p>
-    </div>
-  </article>
-  <article class="pub-entry" data-first-author>
-    <a class="pub-preview" href="images/papers/memopd-figure.png" aria-label="View Figure 2: Memory state alignment"><img loading="lazy" src="images/papers/memopd-figure.png" alt="Memory state alignment" /></a>
-    <div>
-      <h3>MemOPD: On-Policy Distillation through Memory State Alignment for Long-Horizon Agents</h3>
-      <p class="pub-authors">Zhiyuan Liu<sup>*</sup>, Tinghong Ye<sup>*</sup>, <b>Chenghao Liu</b><sup>*</sup>, Yizhuo Li, Songfang Huang<sup>‡</sup></p>
-      <p>MemOPD reconstructs the memory state in which an agent chose an action so the teacher can score that action in the same context.</p>
-      <p>Preprint [<a href="https://arxiv.org/pdf/2608.07068">paper</a>] [<a href="https://github.com/TPssp/MemOPD">code</a>] <span class="pub-tag">Training Method - Distillation</span> <span class="pub-tag">Agentic System</span></p>
-    </div>
-  </article>
-  <article class="pub-entry" data-first-author>
-    <a class="pub-preview" href="images/papers/morph-figure.png" aria-label="View Figure 2: Generating item embeddings"><img loading="lazy" src="images/papers/morph-figure.png" alt="Generating item embeddings" /></a>
-    <div>
-      <h3>MORPH: Generative Retrieval via DiT with Metric-Ordered Sequence Training and HPPO</h3>
-      <p class="pub-authors"><b>Chenghao Liu</b><sup>*</sup>, Yu Zhang<sup>*</sup>, Zhongtao Jiang, Kun Xú, Zhenwei An, Renzhi Wang, Zhao Wang, Jiachen Zhang, Yuxiao Zhang, Kun Xǔ<sup>‡</sup>, Songfang Huang<sup>‡</sup></p>
-      <p>MORPH uses metric-ordered training sequences and preference optimization to adapt a discrete-token language model into a continuous diffusion language model for large-scale vector retrieval.</p>
-      <p>TMLR [<a href="https://arxiv.org/abs/2606.26899">paper</a>] <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Generative Retrieval &amp; Recommendation</span></p>
-    </div>
-  </article>
-  <article class="pub-entry">
-    <a class="pub-preview" href="images/papers/pace-figure.png" aria-label="View Figure 2: Phase-aware execution"><img loading="lazy" src="images/papers/pace-figure.png" alt="Phase-aware execution" /></a>
-    <div>
-      <h3>PACE: Phase-Aware Chunk Execution for Robot Policies with Action Chunking</h3>
-      <p class="pub-authors">Junnan Nie, Jiayi Li, <b>Chenghao Liu</b>, Junyi Lao, Jiachen Zhang, Tianle Zhang, Liang Lin, Songfang Huang<sup>‡</sup></p>
-      <p>PACE adjusts how many actions a VLA model executes from each predicted chunk based on the current task phase, improving task performance at inference time.</p>
-      <p>NeurIPS 2026 [<a href="https://arxiv.org/abs/2606.00537">paper</a>] [<a href="https://github.com/niejunnan25/PACE">code</a>] [<a href="https://niejunnan25.github.io/pace-project/">project page</a>] <span class="pub-tag">Inference Optimization</span></p>
-    </div>
-  </article>
-  <article class="pub-entry">
-    <a class="pub-preview" href="images/papers/frozen-vla-figure.png" aria-label="View Figure 1: Pipeline from frozen VLA representations to probe training and action selection"><img loading="lazy" src="images/papers/frozen-vla-figure.png" alt="Pipeline from frozen VLA representations to probe training and action selection" /></a>
-    <div>
-      <h3>What Frozen VLAs Already Know About Success: A Probing Study of Value-Like Structure in Foundation Robot Policies</h3>
-      <p class="pub-authors">Jiachen Zhang<sup>*</sup>, Junnan Nie<sup>*</sup>, Junyi Lao<sup>*</sup>, Wei Cheng, <b>Chenghao Liu</b>, Jiaxin Jiang, Songfang Huang<sup>‡</sup></p>
-      <p>We study whether frozen VLAs encode information about task success and find that lightweight probes can use this signal to guide action selection without retraining the policy.</p>
-      <p>Preprint [<a href="https://arxiv.org/abs/2605.28527">paper</a>] <span class="pub-tag">Training Method - Training Dynamics</span></p>
-    </div>
-  </article>
-  <article class="pub-entry" data-first-author>
-    <a class="pub-preview" href="images/papers/vfeagent-figure.png" aria-label="View Figure 1: VFEAgent workflow"><img loading="lazy" src="images/papers/vfeagent-figure.png" alt="Conventional and automated workflows for converting engineering drawings into finite element simulations" /></a>
-    <div>
-      <h3>VFEAgent: A Multimodal Agent Framework for End-to-End Automated Finite Element Analysis</h3>
-      <p class="pub-authors">Jiachen Zhang<sup>*</sup>, Junyi Lao<sup>*</sup>, <b>Chenghao Liu</b><sup>*</sup>, Siyuan Liu, Shixin Wu, Linsen Zhang, Boyu Wang, Songfang Huang<sup>‡</sup></p>
-      <p>VFEAgent uses multiple agents to turn engineering drawings and written specifications into finite element models, run simulations, and verify the results.</p>
-      <p>Preprint [<a href="https://arxiv.org/pdf/2605.28978">paper</a>] <span class="pub-tag">Agentic System</span></p>
-    </div>
-  </article>
-  <article class="pub-entry" data-first-author>
-    <a class="pub-preview" href="images/papers/msnav-figure.png" aria-label="View Figure 1: Dynamic map memory and spatial reasoning"><img loading="lazy" src="images/papers/msnav-figure.png" alt="Dynamic map memory and spatial reasoning" /></a>
-    <div>
-      <h3>MSNav: Zero-Shot Vision-and-Language Navigation with Dynamic Memory and LLM Spatial Reasoning</h3>
-      <p class="pub-authors"><b>Chenghao Liu</b><sup>*†</sup>, Zhimu Zhou<sup>*</sup>, Jiachen Zhang, Minghao Zhang, Songfang Huang<sup>‡</sup>, Huiling Duan</p>
-      <p>MSNav is a zero-shot navigation framework that uses an LLM agent to improve navigation performance without task-specific training.</p>
-      <p>ICASSP 2026 [<a href="https://arxiv.org/abs/2508.16654">paper</a>] [<a href="https://github.com/MrCapricornLiu/MSNav">code</a>] <span class="pub-tag">Agentic System</span></p>
-    </div>
-  </article>
-  <article class="pub-entry" data-first-author>
-    <a class="pub-preview" href="images/papers/ttf-vla-figure.png" aria-label="View Figure 1: Temporal token fusion"><img loading="lazy" src="images/papers/ttf-vla-figure.png" alt="Temporal token fusion" /></a>
-    <div>
-      <h3>TTF-VLA: Temporal Token Fusion via Pixel-Attention Integration for Vision-Language-Action Models</h3>
-      <p class="pub-authors"><b>Chenghao Liu</b><sup>*†</sup>, Jiachen Zhang<sup>*</sup>, Chengxuan Li<sup>*</sup>, Zhimu Zhou, Shixin Wu, Songfang Huang<sup>‡</sup>, Huiling Duan<sup>‡</sup></p>
-      <p>TTF-VLA fuses visual tokens across consecutive time steps to improve action prediction at inference time in vision-language-action (VLA) models.</p>
-      <p>AAAI 2026 [<a href="https://arxiv.org/abs/2508.19257">paper</a>] [<a href="https://github.com/PKU-XLab/TTF-VLA">code</a>] <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Inference Optimization</span></p>
-    </div>
-  </article>
-</div>
+    <article class="pub-entry" data-first-author>
+      <a class="pub-preview" href="images/papers/stare-figure.png" aria-label="View Figure 3: Deciding when to stop"><img loading="lazy" src="images/papers/stare-figure.png" alt="Deciding when to stop" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue venue-preprint">Preprint</span></p>
+        <h3>STARE: Fewer Tokens, Better Answers for Long-Video Agents</h3>
+        <p class="pub-authors">Yiming Du<sup>*</sup>, <b>Chenghao Liu</b><sup>*†</sup>, Zhiyuan Liu, Fangxing Zheng, Zhao Wang, Junnan Nie, Songfang Huang<sup>‡</sup></p>
+        <p class="pub-summary">STARE helps long-video agents decide when they have enough evidence to stop calling tools and answer, improving answer quality while using fewer tokens.</p>
+        <p class="pub-links"><a class="chip" href="https://arxiv.org/abs/2610.05400">Paper</a> <a class="chip" href="https://github.com/dymappleid/CASE">Code</a> <span class="pub-tag">Agentic System</span></p>
+      </div>
+    </article>
 
-<h2>Beyond Research</h2>
-<table class="beyond-table" width="100%">
-  <tbody>
-    <tr>
-      <td class="text-col">
-        <ul>
-          <li>
-            <p><b>Non-Negative-Sum Games.</b>
-              I am interested in non-negative-sum environments (i.e., zero-sum and positive-sum games), from financial markets to strategy games.
-              In my spare time, I trade and also enjoy games such as Texas Hold'em and Mahjong.
-            </p>
-            <p>
-              My interests cover almost all tradable assets, including U.S. stocks, Hong Kong stocks, Chinese A-shares, cryptocurrencies, spot markets, futures, derivatives, options, prediction markets, and more.
-              I am a firm believer in Kondratiev waves and agree with the value-investing philosophy of buying when assets are undervalued and selling when valuations are too high.
-              I also recognize the value of data-driven high-frequency technical trading, such as various liquidity strategies and spread arbitrage strategies.
-            </p>
-            <p>
-              I enjoy analyzing these non-negative-sum environments and trying to find an edge through strategy and reasoning to earn real returns.
-              Recently, I have also been exploring LLM applications in trading, including factor mining, automated trading systems, news-driven strategies, and the analysis of public opinion and market sentiment, among others.
-            </p>
-          </li>
-        </ul>
-      </td>
-      <td class="img-col">
-        <img src="images/misc.png" alt="Trading, investing, and games" class="misc-img" />
-      </td>
-    </tr>
-    <tr>
-      <td colspan="2" class="text-col">
-        <ul>
-          <li>
-            <p><b>Current Aspiration.</b>
-              My medium- to long-term goal is to accumulate capital through earned income and trading profits, then gradually achieve <b>FIRE (Financial Independence, Retire Early)</b> through compounding.
-              Ultimately, I hope to &ldquo;buy back my time and freedom to do what I truly want to do&rdquo;.
-            </p>
-          </li>
-          <li>
-            <p><b>Video Games.</b>
-              I also enjoy video games, including single-player games on platforms such as PlayStation, Nintendo Switch, and Steam, as well as cooperative multiplayer games. My favorite game is <em>The Legend of Zelda: Breath of the Wild</em>—the hundreds of hours I spent playing it are among the happiest moments of my life. For multiplayer games, I particularly enjoy <em>League of Legends</em>, which is probably the game I've spent the most time playing.
-            </p>
-          </li>
-        </ul>
-        <p>If you happen to share similar interests and aspirations, feel free to reach out.</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
+    <article id="x-rec" class="pub-entry" data-selected>
+      <a class="pub-preview" href="images/papers/x-rec-figure.png" aria-label="View Figure 2: Continuous recommendation"><img loading="lazy" src="images/papers/x-rec-figure.png" alt="Continuous recommendation" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue">Tech Report</span></p>
+        <h3>X-Rec Technical Report</h3>
+        <p class="pub-authors">TikTok Content Intelligence Team &amp; Feed Quality Team (Contributors including <b>Chenghao Liu</b>)</p>
+        <p class="pub-summary">X-Rec uses flow matching to generate recommendations directly in a continuous item embedding space. It has been deployed on TikTok for vertical content understanding.</p>
+        <p class="pub-links"><a class="chip" href="https://arxiv.org/abs/2609.29180">Paper</a> <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Generative Retrieval &amp; Recommendation</span></p>
+      </div>
+    </article>
 
+    <article class="pub-entry">
+      <a class="pub-preview" href="images/papers/lh-moe-figure.png" aria-label="View Figure 1: Expert capacity allocation across layers"><img loading="lazy" src="images/papers/lh-moe-figure.png" alt="Four fixed-budget experiments redistributing expert capacity across shallow, middle, and deep layers" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue venue-preprint">Preprint</span></p>
+        <h3>Layer-Heterogeneous Mixture-of-Experts: Reallocating Expert Capacity Across Depth Under an Iso-Budget Constraint</h3>
+        <p class="pub-authors">Tian-Chi Ma, Zelin Zhao, <b>Chenghao Liu</b>, Junyuan Shang, Yongchao Long, Chunrui Zheng, Shuohuan Wang, Dianhai Yu, Lan-Zhe Guo</p>
+        <p class="pub-summary">LH-MoE explores how to allocate experts across layers of a mixture-of-experts model under a fixed total budget.</p>
+        <p class="pub-links"><span class="pub-tag">Model Architecture</span> <span class="pub-tag">Training Method - Pre-Training</span></p>
+      </div>
+    </article>
 
-<div id="footer">
-  <div id="footer-text"></div>
-</div>
-<div class="visitor-count">
-  <span id="busuanzi_container_site_pv" style="display:none;">
-    <span>Total Page Views:</span>
-    <span id="busuanzi_value_site_pv"></span>
-  </span>
-  <span id="busuanzi_container_site_uv" style="display:none;">
-    &middot;
-    <span>Visitors:</span>
-    <span id="busuanzi_value_site_uv"></span>
-  </span>
-</div>
+    <article class="pub-entry" data-first-author>
+      <a class="pub-preview" href="images/papers/prism-figure.png" aria-label="View Figure 1: Diagnosing training"><img loading="lazy" src="images/papers/prism-figure.png" alt="Diagnosing training" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue venue-preprint">Preprint</span></p>
+        <h3>PRISM: Probing and Repairing Internal States in Language Model Pretraining</h3>
+        <p class="pub-authors"><b>Chenghao Liu</b>, Junyuan Shang<sup>†</sup>, Tian-Chi Ma, Zhiyuan Liu, Shuohuan Wang, Dianhai Yu, Songfang Huang<sup>‡</sup></p>
+        <p class="pub-summary">PRISM uses internal model signals to diagnose problems during language model pre-training and guide targeted interventions to improve training.</p>
+        <p class="pub-links"><span class="pub-tag">Training Method - Pre-Training</span> <span class="pub-tag">Training Method - Training Dynamics</span></p>
+      </div>
+    </article>
 
-</div>
+    <article class="pub-entry" data-first-author>
+      <a class="pub-preview" href="images/papers/memopd-figure.png" aria-label="View Figure 2: Memory state alignment"><img loading="lazy" src="images/papers/memopd-figure.png" alt="Memory state alignment" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue venue-preprint">Preprint</span></p>
+        <h3>MemOPD: On-Policy Distillation through Memory State Alignment for Long-Horizon Agents</h3>
+        <p class="pub-authors">Zhiyuan Liu<sup>*</sup>, Tinghong Ye<sup>*</sup>, <b>Chenghao Liu</b><sup>*</sup>, Yizhuo Li, Songfang Huang<sup>‡</sup></p>
+        <p class="pub-summary">MemOPD reconstructs the memory state in which an agent chose an action so the teacher can score that action in the same context.</p>
+        <p class="pub-links"><a class="chip" href="https://arxiv.org/pdf/2608.07068">Paper</a> <a class="chip" href="https://github.com/TPssp/MemOPD">Code</a> <span class="pub-tag">Training Method - Distillation</span> <span class="pub-tag">Agentic System</span></p>
+      </div>
+    </article>
+
+    <article class="pub-entry" data-first-author>
+      <a class="pub-preview" href="images/papers/morph-figure.png" aria-label="View Figure 2: Generating item embeddings"><img loading="lazy" src="images/papers/morph-figure.png" alt="Generating item embeddings" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue">TMLR</span></p>
+        <h3>MORPH: Generative Retrieval via DiT with Metric-Ordered Sequence Training and HPPO</h3>
+        <p class="pub-authors"><b>Chenghao Liu</b><sup>*</sup>, Yu Zhang<sup>*</sup>, Zhongtao Jiang, Kun Xú, Zhenwei An, Renzhi Wang, Zhao Wang, Jiachen Zhang, Yuxiao Zhang, Kun Xǔ<sup>‡</sup>, Songfang Huang<sup>‡</sup></p>
+        <p class="pub-summary">MORPH uses metric-ordered training sequences and preference optimization to adapt a discrete-token language model into a continuous diffusion language model for large-scale vector retrieval.</p>
+        <p class="pub-links"><a class="chip" href="https://arxiv.org/abs/2606.26899">Paper</a> <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Generative Retrieval &amp; Recommendation</span></p>
+      </div>
+    </article>
+
+    <article class="pub-entry">
+      <a class="pub-preview" href="images/papers/pace-figure.png" aria-label="View Figure 2: Phase-aware execution"><img loading="lazy" src="images/papers/pace-figure.png" alt="Phase-aware execution" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue">NeurIPS 2026</span></p>
+        <h3>PACE: Phase-Aware Chunk Execution for Robot Policies with Action Chunking</h3>
+        <p class="pub-authors">Junnan Nie, Jiayi Li, <b>Chenghao Liu</b>, Junyi Lao, Jiachen Zhang, Tianle Zhang, Liang Lin, Songfang Huang<sup>‡</sup></p>
+        <p class="pub-summary">PACE adjusts how many actions a VLA model executes from each predicted chunk based on the current task phase, improving task performance at inference time.</p>
+        <p class="pub-links"><a class="chip" href="https://arxiv.org/abs/2606.00537">Paper</a> <a class="chip" href="https://github.com/niejunnan25/PACE">Code</a> <a class="chip" href="https://niejunnan25.github.io/pace-project/">Project Page</a> <span class="pub-tag">Inference Optimization</span></p>
+      </div>
+    </article>
+
+    <article class="pub-entry">
+      <a class="pub-preview" href="images/papers/frozen-vla-figure.png" aria-label="View Figure 1: Pipeline from frozen VLA representations to probe training and action selection"><img loading="lazy" src="images/papers/frozen-vla-figure.png" alt="Pipeline from frozen VLA representations to probe training and action selection" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue venue-preprint">Preprint</span></p>
+        <h3>What Frozen VLAs Already Know About Success: A Probing Study of Value-Like Structure in Foundation Robot Policies</h3>
+        <p class="pub-authors">Jiachen Zhang<sup>*</sup>, Junnan Nie<sup>*</sup>, Junyi Lao<sup>*</sup>, Wei Cheng, <b>Chenghao Liu</b>, Jiaxin Jiang, Songfang Huang<sup>‡</sup></p>
+        <p class="pub-summary">We study whether frozen VLAs encode information about task success and find that lightweight probes can use this signal to guide action selection without retraining the policy.</p>
+        <p class="pub-links"><a class="chip" href="https://arxiv.org/abs/2605.28527">Paper</a> <span class="pub-tag">Training Method - Training Dynamics</span></p>
+      </div>
+    </article>
+
+    <article class="pub-entry" data-first-author>
+      <a class="pub-preview" href="images/papers/vfeagent-figure.png" aria-label="View Figure 1: VFEAgent workflow"><img loading="lazy" src="images/papers/vfeagent-figure.png" alt="Conventional and automated workflows for converting engineering drawings into finite element simulations" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue venue-preprint">Preprint</span></p>
+        <h3>VFEAgent: A Multimodal Agent Framework for End-to-End Automated Finite Element Analysis</h3>
+        <p class="pub-authors">Jiachen Zhang<sup>*</sup>, Junyi Lao<sup>*</sup>, <b>Chenghao Liu</b><sup>*</sup>, Siyuan Liu, Shixin Wu, Linsen Zhang, Boyu Wang, Songfang Huang<sup>‡</sup></p>
+        <p class="pub-summary">VFEAgent uses multiple agents to turn engineering drawings and written specifications into finite element models, run simulations, and verify the results.</p>
+        <p class="pub-links"><a class="chip" href="https://arxiv.org/pdf/2605.28978">Paper</a> <span class="pub-tag">Agentic System</span></p>
+      </div>
+    </article>
+
+    <article class="pub-entry" data-first-author>
+      <a class="pub-preview" href="images/papers/msnav-figure.png" aria-label="View Figure 1: Dynamic map memory and spatial reasoning"><img loading="lazy" src="images/papers/msnav-figure.png" alt="Dynamic map memory and spatial reasoning" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue">ICASSP 2026</span></p>
+        <h3>MSNav: Zero-Shot Vision-and-Language Navigation with Dynamic Memory and LLM Spatial Reasoning</h3>
+        <p class="pub-authors"><b>Chenghao Liu</b><sup>*†</sup>, Zhimu Zhou<sup>*</sup>, Jiachen Zhang, Minghao Zhang, Songfang Huang<sup>‡</sup>, Huiling Duan</p>
+        <p class="pub-summary">MSNav is a zero-shot navigation framework that uses an LLM agent to improve navigation performance without task-specific training.</p>
+        <p class="pub-links"><a class="chip" href="https://arxiv.org/abs/2508.16654">Paper</a> <a class="chip" href="https://github.com/MrCapricornLiu/MSNav">Code</a> <span class="pub-tag">Agentic System</span></p>
+      </div>
+    </article>
+
+    <article class="pub-entry" data-first-author>
+      <a class="pub-preview" href="images/papers/ttf-vla-figure.png" aria-label="View Figure 1: Temporal token fusion"><img loading="lazy" src="images/papers/ttf-vla-figure.png" alt="Temporal token fusion" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue">AAAI 2026</span></p>
+        <h3>TTF-VLA: Temporal Token Fusion via Pixel-Attention Integration for Vision-Language-Action Models</h3>
+        <p class="pub-authors"><b>Chenghao Liu</b><sup>*†</sup>, Jiachen Zhang<sup>*</sup>, Chengxuan Li<sup>*</sup>, Zhimu Zhou, Shixin Wu, Songfang Huang<sup>‡</sup>, Huiling Duan<sup>‡</sup></p>
+        <p class="pub-summary">TTF-VLA fuses visual tokens across consecutive time steps to improve action prediction at inference time in vision-language-action (VLA) models.</p>
+        <p class="pub-links"><a class="chip" href="https://arxiv.org/abs/2508.19257">Paper</a> <a class="chip" href="https://github.com/PKU-XLab/TTF-VLA">Code</a> <span class="pub-tag">Model Architecture</span> <span class="pub-tag">Inference Optimization</span></p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="beyond">
+  <h2>Beyond Research</h2>
+  <div class="beyond-feature">
+    <div>
+      <h3>Non-Negative-Sum Games</h3>
+      <p>
+        I am interested in non-negative-sum environments (i.e., zero-sum and positive-sum games), from financial markets to strategy games.
+        In my spare time, I trade and also enjoy games such as Texas Hold'em and Mahjong.
+      </p>
+      <p>
+        My interests cover almost all tradable assets, including U.S. stocks, Hong Kong stocks, Chinese A-shares, cryptocurrencies, spot markets, futures, derivatives, options, prediction markets, and more.
+        I am a firm believer in Kondratiev waves and agree with the value-investing philosophy of buying when assets are undervalued and selling when valuations are too high.
+        I also recognize the value of data-driven high-frequency technical trading, such as various liquidity strategies and spread arbitrage strategies.
+      </p>
+      <p>
+        I enjoy analyzing these non-negative-sum environments and trying to find an edge through strategy and reasoning to earn real returns.
+        Recently, I have also been exploring LLM applications in trading, including factor mining, automated trading systems, news-driven strategies, and the analysis of public opinion and market sentiment, among others.
+      </p>
+    </div>
+    <img src="images/misc.png" alt="Trading, investing, and games" />
+  </div>
+  <div class="beyond-rest">
+    <article>
+      <h3>Current Aspiration</h3>
+      <p>
+        My medium- to long-term goal is to accumulate capital through earned income and trading profits, then gradually achieve <b>FIRE (Financial Independence, Retire Early)</b> through compounding.
+        Ultimately, I hope to &ldquo;buy back my time and freedom to do what I truly want to do&rdquo;.
+      </p>
+    </article>
+    <article>
+      <h3>Video Games</h3>
+      <p>
+        I also enjoy video games, including single-player games on platforms such as PlayStation, Nintendo Switch, and Steam, as well as cooperative multiplayer games. My favorite game is <em>The Legend of Zelda: Breath of the Wild</em>—the hundreds of hours I spent playing it are among the happiest moments of my life. For multiplayer games, I particularly enjoy <em>League of Legends</em>, which is probably the game I've spent the most time playing.
+      </p>
+    </article>
+  </div>
+  <p class="beyond-close">If you happen to share similar interests and aspirations, feel free to reach out.</p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="visitor-count">
+      <span id="busuanzi_container_site_pv" style="display:none;">
+        <span>Total Page Views:</span>
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+      <span id="busuanzi_container_site_uv" style="display:none;">
+        &middot;
+        <span>Visitors:</span>
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+  </div>
+</footer>
+
 </body>
 </html>
