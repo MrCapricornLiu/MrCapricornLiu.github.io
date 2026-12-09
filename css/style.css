@@ -283,6 +283,7 @@ p { margin: 0 0 12px; }
   .hero-card { --avatar-size: 116px; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 16px; }
   h1 { font-size: 32px; }
   .role { font-size: 15.5px; line-height: 1.5; margin-top: 8px; }
+  .role-line { display: block; }
   .contacts { justify-content: center; gap: 8px 12px; margin-top: 12px; }
   .email { font-size: 14px; }
   .avatar-tooltip {
