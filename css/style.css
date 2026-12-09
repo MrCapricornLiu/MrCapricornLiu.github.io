@@ -96,7 +96,11 @@ h1 {
   margin: 0; font-family: var(--serif); font-weight: 600; font-size: 46px;
   letter-spacing: -.015em; line-height: 1.1; color: var(--ink);
 }
-.role { margin: 10px 0 0; font-size: 17px; color: var(--ink-soft); line-height: 1.5; }
+.role {
+  margin: 10px 0 0;
+  font-family: var(--serif); font-size: 18.5px; line-height: 1.45;
+  color: var(--ink-soft);
+}
 .role-sep { color: var(--line-strong); padding: 0 2px; }
 .contacts { display: flex; flex-direction: column; gap: 11px; margin-top: 14px; }
 .email {
@@ -402,7 +406,7 @@ p { margin: 0 0 12px; }
   .hero { padding: 32px 0 6px; }
   .hero-card { --avatar-size: 116px; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 16px; }
   h1 { font-size: 32px; }
-  .role { font-size: 15.5px; line-height: 1.5; margin-top: 8px; }
+  .role { font-size: 16px; line-height: 1.5; margin-top: 8px; }
   .role-line { display: block; }
   .role-sep { display: none; }
   .contacts { align-items: center; gap: 10px; margin-top: 12px; }
