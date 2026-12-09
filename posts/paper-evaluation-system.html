@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../images/favicon.png">
+  <link rel="stylesheet" href="../css/style.css?v=20261209e">
+  <title>Collapsing, Yet Not | Chenghao Liu</title>
+  <script src="../js/visitor-count.js" defer></script>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation"><div class="wrap">
+    <a class="nav-brand" href="../index.html">Chenghao Liu</a>
+    <div class="nav-links"><a href="../index.html">Home</a><a href="../blog.html">Blog</a></div>
+  </div></nav>
+  <main class="wrap blog-post">
+    <article>
+      <header class="post-header" id="english">
+        <h1 class="post-title">Collapsing, Yet Not</h1>
+        <p class="post-subtitle">In the Era of LLMs, When Will the Paper Evaluation System Actually Collapse?</p>
+        <div class="post-meta"><span><time datetime="2026-12-09">December 9, 2026</time><span id="busuanzi_container_page_pv" style="display:none;"> · <span id="busuanzi_value_page_pv"></span> views</span></span><a href="#chinese" lang="zh-CN">中文 ↓</a></div>
+      </header>
+
+      <p>The impact of AI slop on academia and the peer review system has sparked widespread discussion over the past two years.</p>
+      <p>Recent top AI conferences have routinely received tens of thousands of submissions. For instance, the AAAI-27 Main Technical Track received 42,024 full paper submissions<sup><a href="#ref-en-1">[1]</a></sup>, while ICLR has seen its submission volume grow more than 70-fold over the past decade<sup><a href="#ref-en-3">[3]</a></sup><sup><a href="#ref-en-5">[5]</a></sup>.</p>
+      <p>Academic conferences seem to be gradually forming an “AI Loop”: AI generates the ideas, AI writes the papers, AI runs the experiments, and AI writes the reviews. Whether a paper gets accepted is now jokingly called a lottery—seemingly more correlated with the mood of whatever LLM the reviewer used than with the actual quality of the work.</p>
+      <p>This explosion in submissions has overwhelmed the peer review system. It has placed immense pressure on volunteer reviewers, and review quality has visibly deteriorated.</p>
+      <p>Against this backdrop, what changes should the AI research community, industry, and academia more broadly make? How should we transition smoothly from the existing paper evaluation system to a brand-new one?</p>
+      <p>These questions have prompted heated debate across both academia and industry.</p>
+      <p>I have spent a lot of time thinking about this myself. My conclusion is:</p>
+      <p><strong>Over the medium term—say, roughly the next 3 to 5 years (of course, an exact timeline is impossible to predict; this is just to give a tangible sense of scale)—the paper evaluation system will remain one of the most widely accepted evaluation systems in academia.</strong></p>
+      <p>Before diving in, let me clarify one premise: this article discusses academia broadly, rather than any single niche subfield.</p>
+      <p>For example, in foundation model research, alternative talent signals distinct from traditional paper metrics have already emerged. Having interned or worked at a top-tier foundation model team carries far more weight in hiring than simply counting papers.</p>
+      <p>However, this kind of signal is difficult to transplant directly into other fields—let alone purely theoretical disciplines such as theoretical mathematics or theoretical physics.</p>
+      <p>So for academia as a whole, we need to start from first principles and ask a foundational question:</p>
+      <p><strong>What properties must something have in order to serve as a good evaluation system?</strong></p>
+
+      <h2>I. What Properties Must a Good Evaluation System Have?</h2>
+      <p>In my view, it must satisfy at least three conditions.</p>
+
+      <h3>1. It must adequately reflect a person’s true capability—that is, correlate strongly with real ability</h3>
+      <p>This is the most basic requirement.</p>
+      <p>In other words, an evaluation system should, to a reasonable degree, reflect the capability we actually care about measuring. People who score higher should, in theory, possess stronger relevant abilities and even show higher potential for future performance.</p>
+      <p>For example, if we want to evaluate a researcher’s scientific ability, the evaluation system should correlate strongly with their ability to identify problems, propose novel ideas, design experiments, and solve problems.</p>
+      <p>Before the LLM era, academic papers reflected these capabilities reasonably well.</p>
+      <p>Completing a paper usually meant going through literature review, problem formulation, method design, code implementation, experimental validation, and academic writing. Thus, a paper reflected not only research ability, but also engineering execution, academic communication, and teamwork.</p>
+      <p>In the LLM era, however, that correlation has indeed taken a heavy hit.</p>
+      <p>Many of those stages can now be handled by large models. Deep Research, Code Agents, and even fully automated Auto Research are dramatically lowering the barrier to producing research.</p>
+      <p>With AI, a single person can now complete in a day what used to take weeks or even months.</p>
+      <p>This means the signal quality of papers as a proxy for research ability is declining rapidly.</p>
+      <p>Yet at least for now, that correlation has not vanished completely. Taking a step back, even if it no longer reflects pure research ability alone, it may still indicate that a person works extraordinarily hard and is very skilled at leveraging AI tools (laughs).</p>
+
+      <h3>2. It must be highly quantifiable and verifiable</h3>
+      <p>This is a crucial reason why the paper evaluation system has endured for so long.</p>
+      <p>Paper-based evaluation is remarkably easy to quantify and verify.</p>
+      <p>First, at the venue level, there are mature tiering systems for conferences and journals, such as CCF rankings, CAS partitions, and JCR quartiles.</p>
+      <p>Second, at the contribution level, authorship roles are clearly delineated: first author, co-first author, corresponding author, and other co-authors.</p>
+      <p>Finally, at the impact level, metrics like citations, h-index, and i10-index provide straightforward measurements.</p>
+      <p>All of these share a common trait: you can count them, tier them, track their citations, and pull the numbers from public databases.</p>
+      <p>This means any employer—whether a university, research institute, or company—can use these metrics to screen talent rapidly.</p>
+      <p>A hiring committee does not need to read every paper a candidate has published over the past ten years to form an initial judgment based on publication count, venue tier, author order, and citations.</p>
+      <p>That is a massive advantage of the paper evaluation system:</p>
+      <p><strong>It enables standardized, scalable, and comparable talent evaluation at relatively low cost.</strong></p>
+      <p>Suppose there existed an alternative evaluation system whose correlation with true capability was stronger than papers, but which required experts to spend days or weeks evaluating each candidate and could not be standardized across institutions. Even then, it would struggle to replace the paper evaluation system.</p>
+      <p>Because an evaluation system must not only be accurate—it must also be operable at scale.</p>
+
+      <h3>3. It must be recognized by those who hold institutional voice and authority</h3>
+      <p>Beyond the first two points, there is a third factor that I consider crucial, yet one that is frequently overlooked in community discussions:</p>
+      <p><strong>An evaluation system is not merely a technical problem; it is also an institutional and power problem.</strong></p>
+      <p>For an evaluation system to operate over the long term and gain broad acceptance, beyond being effective and quantifiable, another condition must hold:</p>
+      <p>Do the people who control resource allocation and institutional discourse recognize it and willingly use it?</p>
+      <p>Why does this matter so much?</p>
+      <p>Because an evaluation system never exists in isolation from social institutions.</p>
+      <p>It determines who gets hired, who wins grants, who gets promoted, and who enters top research institutions.</p>
+      <p>Accordingly, the evaluation system is tightly bound to the resource-allocation machinery of the entire field.</p>
+      <p>In academia, those who hold substantial institutional authority include university professors, lab directors, journal editors, conference area chairs, and grant review panelists.</p>
+      <p>Many of them built their academic capital, reputation, and institutional standing within the existing paper evaluation system.</p>
+      <p>They are not only familiar with it—they are very good at operating within it.</p>
+      <p>So when a brand-new evaluation system emerges, even if it is technically superior to paper-based evaluation, it will not automatically be adopted overnight.</p>
+      <p>The existing academic community would have to learn and adapt to new rules, potentially involving a redistribution of evaluative authority, resources, and established academic prestige.</p>
+      <p>This is not to say that current academic gatekeepers are necessarily trying to defend the old regime out of self-interest; rather, the old regime is naturally far easier for existing power structures to understand, accept, and perpetuate.</p>
+      <p>Replacing an evaluation system usually requires new academic forces, new resource-allocation mechanisms, and a new generation of participants who gain real institutional voice.</p>
+      <p>To sum it up in one sentence:</p>
+      <p><strong>Whether an evaluation system becomes mainstream depends not only on how scientific it is, but also on whether those with institutional power recognize it and have the capacity to use it.</strong></p>
+      <p><strong>This creates a self-reinforcing institutional loop: the existing evaluation system selects talent; that talent gradually enters the academic power structure; and the newly formed power structure continues to rely on the original evaluation system. That is an exceptionally strong path dependence.</strong></p>
+      <p>And there is an additional hurdle: even if a new system outperforms the old one on measurement accuracy, quantification, and verifiability, universities, research institutes, and companies would still face enormous institutional switching costs. Hiring, graduation requirements, tenure, and grant evaluation would all have to be redesigned from the ground up.</p>
+      <p>Therefore, a new system must not merely be better than the old one—it must be so much better that large numbers of institutions are willing to pay the transition cost.</p>
+      <p>These three conditions actually fall into two layers: the first two determine whether an evaluation system is technically sound, while the third determines whether it can truly become mainstream at the institutional level.</p>
+      <p>A system can be technically superior yet fail to win institutional legitimacy. Conversely, an imperfect system can remain dominant for decades simply because it is deeply embedded in existing power structures and resource-allocation mechanisms.</p>
+
+      <h2>II. A Look at the Facts: What Kind of Pressure Is the Paper Evaluation System Under?</h2>
+      <p>Submission growth at top AI conferences in recent years has been staggering.</p>
+      <p>As of December 2026, the numbers look like this:</p>
+
+      <div class="post-table-wrap">
+        <table class="post-table">
+          <thead>
+            <tr>
+              <th>Conference</th>
+              <th class="num">Year</th>
+              <th class="num">Submissions</th>
+              <th>Additional Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AAAI</td>
+              <td class="num">2027</td>
+              <td class="num">42,024</td>
+              <td>5,545 accepted<sup><a href="#ref-en-1">[1]</a></sup></td>
+            </tr>
+            <tr>
+              <td>NeurIPS</td>
+              <td class="num">2026</td>
+              <td class="num">30,709</td>
+              <td>21,575 in 2025<sup><a href="#ref-en-2">[2]</a></sup></td>
+            </tr>
+            <tr>
+              <td>ICLR</td>
+              <td class="num">2026</td>
+              <td class="num">19,525</td>
+              <td>76,139 reviews generated<sup><a href="#ref-en-3">[3]</a></sup></td>
+            </tr>
+            <tr>
+              <td>CVPR</td>
+              <td class="num">2026</td>
+              <td class="num">16,092</td>
+              <td>Up ~24% from 2025<sup><a href="#ref-en-4">[4]</a></sup></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Those numbers are astonishing on their own.</p>
+      <p>Clearly, the peer review system has come under severe strain in the LLM era.</p>
+      <p>The official ICLR 2026 retrospective even dedicated a section to the impact of LLMs on both submissions and reviews<sup><a href="#ref-en-3">[3]</a></sup>.</p>
+      <p>Some submissions contained fabricated references, and some reviews appeared to be generated entirely by LLMs. Facing more than 75,000 reviews, relying purely on human judgment is no longer enough to reliably catch every low-quality review.</p>
+      <p>ICLR ended up deploying AI-content detection systems to assist in screening reviews, alongside automated checks and human verification for papers suspected of hallucinated citations<sup><a href="#ref-en-3">[3]</a></sup>.</p>
+      <p>This shows that the issue is no longer just isolated grumbling in the community—it is an institutional challenge that conference organizers themselves are actively grappling with.</p>
+      <p>Yet there is another fact worth keeping in mind:</p>
+      <p><strong>We cannot blame AI alone for the surge in academic submissions.</strong></p>
+      <p>This rapid expansion did not begin after ChatGPT went mainstream.</p>
+      <p>For example, ICLR submissions grew from 265 in 2016 to 3,391 in 2022—an increase of roughly 12.8x before ChatGPT even arrived<sup><a href="#ref-en-5">[5]</a></sup>.</p>
+      <p>NeurIPS had also already entered the 10,000-submission era. According to the official NeurIPS 2022 Fact Sheet, full paper submissions in 2020, 2021, and 2022 were 9,467, 9,122, and 9,634, respectively<sup><a href="#ref-en-6">[6]</a></sup>.</p>
+      <p>This means AI slop was not the origin of submission inflation. Continuous growth in paper volume was already a deeply entrenched structural trend.</p>
+      <p>Generative AI has acted more as an accelerant on top of an already expanding system—driving down the marginal cost of producing papers and intensifying the strain on peer review.</p>
+
+      <h2>III. Paper Inflation Is Here—Which Is Exactly Why Ordinary Students Should Seize Technological Democratization, Practice “Fast Research,” and Get a Seat at the Table First</h2>
+      <p>So how should we make sense of what is happening right now?</p>
+      <p>My judgment is:</p>
+      <p><strong>We are currently in a phase of very rapid inflation in the paper evaluation system, yet we are still a long way from replacing it completely. And just like many other resources undergoing inflation, the more inflated it becomes, the more it shifts from a bonus into a baseline prerequisite.</strong></p>
+      <p>A closely analogous social phenomenon is credential inflation.</p>
+      <p>In the past, a college degree was a relatively scarce asset. Simply holding one went a long way toward proving a person’s knowledge and capability.</p>
+      <p>As higher education expanded and college graduates multiplied, the differentiating power of a bachelor’s degree alone steadily declined.</p>
+      <p>Yet the credentialing system did not disappear.</p>
+      <p>Quite the opposite: it remained a critical gatekeeper for hiring, promotion, and social screening. Employers simply began looking at finer-grained signals—university tier, program ranking, master’s/PhD degrees, internship history, and so on.</p>
+      <p><strong>This is one of my core theses: inflation of a credential—whether a degree or an academic paper—does not make it “useless”; it merely makes it less scarce. Within screening mechanisms that are still widely used, it shifts from a differentiator into a necessary condition.</strong></p>
+      <p>Think back to the long-running “degrees are useless” narrative: with college graduates and master’s/PhD holders everywhere, why bother staying in school? Why not start working early?</p>
+      <p>In reality, it doesn’t work that way.</p>
+      <p>Credential inflation turned higher degrees from a nice-to-have into a baseline requirement.</p>
+      <p>If you actually bought into “degrees are useless,” entered the workforce early, and failed to build other quantifiable, verifiable proof of ability, you would struggle even to pass the resume screen in a standardized hiring pipeline.</p>
+      <p>You can tell a recruiter: “Degrees are useless—I have real ability.”</p>
+      <p>The problem is: who is going to verify your ability? What gives a complete stranger a reason to believe you?</p>
+      <p>That is precisely where credentials retain their value.</p>
+      <p>Academic papers work the exact same way.</p>
+      <p>In community discussions, many people argue that papers are already obsolete—that you should instead work on truly impactful projects and intern at frontier labs.</p>
+      <p><strong>In reality, however, the people saying this are almost always those who already have an impressive publication record—they already used strong publications to secure their ticket into the new era at just the right window of opportunity and enter frontier labs. For the vast majority of ordinary graduate students, there is simply no realistic chance to participate in top foundation model training or create widely influential projects.</strong></p>
+      <p>When job-hunting season actually arrives, you quickly discover that while papers no longer give the massive boost they once did, they remain an essential threshold. Without papers, you may not even clear the resume screen.</p>
+      <p>This is a fascinating shift that follows metric inflation: <strong>its power to differentiate declines, yet its gatekeeping value persists. It also mirrors what the community calls the “financialization of every industry”—where the work itself is increasingly done by AI, and people are screened primarily on their three-dimensional credentials (degree, papers, frontier-lab internships, etc.).</strong></p>
+      <p>AI has lowered the cost of producing papers, supply keeps rising, and the signal value of an average paper is steadily eroding.</p>
+      <p>Yet as long as universities, research institutes, and companies continue to use papers as a primary credential for hiring and resource allocation, the paper evaluation system will not simply vanish.</p>
+      <p>It may inflate, lose much of its discriminative power, and suffer from worsening metric distortion.</p>
+      <p>But those are very different things from the entire institution being replaced.</p>
+
+      <h2>IV. Closing Thoughts</h2>
+      <p>The paper evaluation system will undergo profound changes, yet: <strong>it may not be the best system, but it remains very hard to replace.</strong></p>
+      <p>We still need to explore new evaluation frameworks. The AI era has made this question more urgent than ever.</p>
+      <p>We simply have to recognize that replacing an evaluation system is never just a technical upgrade—it is also a transformation of institutions, resource-allocation mechanisms, and structures of authority.</p>
+      <p>AI can transform how research is produced, slash the cost of writing papers, and shake up peer review.</p>
+      <p>What it cannot easily do within just a few years is simultaneously overhaul an academic institution that has operated for decades, along with the power structures, organizational habits, and vested interests built around it.</p>
+      <p>For ordinary students and researchers, the practical move is to seize this wave of technological democratization and actively practice “fast research.”</p>
+      <p>And what the community truly needs to do—while the old system is still running even as its flaws grow unmistakable—is to seriously think through what the next evaluation system should look like.</p>
+
+      <div class="post-refs">
+        <h2>References</h2>
+        <ol>
+          <li id="ref-en-1"><a href="https://moves.rwth-aachen.de/news/2026-12-01-paper-accepted-at-aaai-27/" target="_blank" rel="noopener">AAAI-27 Main Technical Track Submission and Acceptance Statistics (RWTH Aachen University)</a></li>
+          <li id="ref-en-2"><a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/" target="_blank" rel="noopener">NeurIPS 2026: Reflections on the NeurIPS 2026 Main Track Review Process</a></li>
+          <li id="ref-en-3"><a href="https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/" target="_blank" rel="noopener">ICLR 2026: A Retrospective on the ICLR 2026 Review Process</a></li>
+          <li id="ref-en-4"><a href="https://cvpr.thecvf.com/Conferences/2026/News/Technical_Program" target="_blank" rel="noopener">CVPR 2026: Technical Program Statistics</a></li>
+          <li id="ref-en-5"><a href="https://www.cambridge.org/core/journals/natural-language-processing/article/emerging-trends-too-many-submissions-and-too-few-qualified-reviewers/07B09DAC1E0ED3AD43DF182C92E14ED1" target="_blank" rel="noopener">Emerging Trends: Too Many Submissions and Too Few Qualified Reviewers</a></li>
+          <li id="ref-en-6"><a href="https://media.neurips.cc/Conferences/NeurIPS2022/NeurIPS_2022_Fact_Sheet.pdf" target="_blank" rel="noopener">NeurIPS 2022 Fact Sheet</a></li>
+        </ol>
+      </div>
+
+      <section id="chinese" lang="zh-CN">
+        <header class="post-header">
+          <h2 class="post-title">如崩似崩 - 论文评价体系可能崩溃，但是论文评价体系崩溃不太可能</h2>
+          <p class="post-subtitle">大模型时代，论文评价体系究竟何时崩溃？</p>
+          <div class="post-meta"><span><time datetime="2026-12-09">2026年12月9日</time></span><a href="#english" lang="en">English ↑</a></div>
+        </header>
+
+        <p>AI Slop 对学术界以及 Peer Review 体系的冲击，在近两年已经引起了非常广泛的讨论。</p>
+        <p>近期几届 AI 顶级会议的投稿量动辄达到数万篇。例如，AAAI-27 主技术轨道收到了 42,024 篇全文投稿<sup><a href="#ref-zh-1">[1]</a></sup>，ICLR 更是创下了十年间投稿量增长 70 多倍的记录<sup><a href="#ref-zh-3">[3]</a></sup><sup><a href="#ref-zh-5">[5]</a></sup>。</p>
+        <p>学术会议似乎正在逐渐形成一种 AI Loop：AI 想 idea、AI 写论文、AI 做实验、AI 审稿。论文能否被接收，被大家戏称为抽奖，似乎和审稿人审稿时所用的大模型的心情相关性更大，和研究工作本身的质量相关性反而不大。</p>
+        <p>暴增的投稿量也让 Peer Review 体系不堪重负。也给审稿人志愿者带来了很大的工作压力，审稿质量也出现了显著降低。</p>
+        <p>在这种大背景下，AI 学术界、工业界，乃至更广泛的整个科研学术界，究竟应该做出什么样的改变？我们又应该如何从现有的论文评价体系，平滑地过渡到一套全新的评价体系？</p>
+        <p>这些问题已经引起了学术界和工业界的广泛讨论。</p>
+        <p>笔者也针对这个问题做了很多思考。最终得出的判断是：</p>
+        <p><strong>在中期时间内，我认为大概也就是未来 3～5 年（当然，准确的时间完全无法预测，这里只是为了给出一个可以体感的时间），论文评价体系依然会是学术界最被广泛接受的评价体系之一。</strong></p>
+        <p>在展开讨论之前，需要先明确一个前提：本文讨论的是更广泛的学术界，而不是某一个特定的细分领域。</p>
+        <p>例如，在基座模型领域，已经出现了一些不同于传统论文评价体系的人才筛选信号。比如，是否在 top-tier 基座模型团队实习或工作过，在相关招聘场景中具有很高的认可度，远比单纯统计 paper 数量更重要。</p>
+        <p>当然，这种评价方式在其他学科领域很难直接照搬，更不用说理论数学、理论物理等理论学科。</p>
+        <p>那么，对于更广泛的学术界，我们首先需要从第一性原理出发，思考一个问题：</p>
+        <p><strong>什么样的东西才能成为一个良好的评价体系？</strong></p>
+
+        <h2>一、一个良好的评价体系，需要具备什么属性？</h2>
+        <p>我认为，至少需要满足三个条件。</p>
+
+        <h3>1. 可以充分反映一个人的真实能力，也就是与真实能力具有较强的相关性</h3>
+        <p>这是最基本的要求。</p>
+        <p>也就是说，评价体系需要在一定程度上反映我们真正想要测量的能力。评价指标得分更高的人，理论上应该具有更强的相关能力，甚至能够预测其未来的表现。</p>
+        <p>例如，如果我们想评价一个研究人员的科研能力，那么这个评价体系就应该与其发现问题、提出创新想法、设计实验、解决问题等能力具有较强的相关性。</p>
+        <p>大模型时代之前，学术论文在一定程度上能够比较好地反映这些能力。</p>
+        <p>一篇论文的完成，往往意味着研究人员需要经历文献调研、问题发现、方法设计、代码实现、实验验证、论文写作等一系列过程。因此，论文不仅反映了一个人的科研能力，也在一定程度上反映了其工程实现、学术表达和团队协作能力。</p>
+        <p>但大模型时代之后，这种相关性确实受到了很大的冲击。</p>
+        <p>因为上述很多环节已经可以由大模型完成，Deep Research、Code Agent，甚至完全自动化的 Auto Research，都在显著降低科研生产的门槛。</p>
+        <p>一个人现在可以借助 AI，在一天内完成过去需要数周甚至数月才能完成的科研工作。</p>
+        <p>这意味着，论文作为科研能力代理指标的信号质量正在快速下降。</p>
+        <p>但至少目前，这种相关性还没有完全消失。退一步说，即使它现在反映的不再只是科研能力，也可能说明这个人非常卷，并且非常善于使用 AI 工具（笑）。</p>
+
+        <h3>2. 必须具有很强的可量化性与可验证性</h3>
+        <p>这一点是论文评价体系能够长期存在的一个非常重要的原因。</p>
+        <p>论文评价体系非常容易量化和验证。</p>
+        <p>首先，在发表载体层面，有大量相对成熟的会议和期刊分级制度，比如 CCF 评级、中科院分区、JCR 分区等。</p>
+        <p>其次，在作者贡献层面，可以区分第一作者、共同第一作者、通讯作者以及其他作者。</p>
+        <p>最后，在学术影响力层面，可以通过 Citation、H-index、i10-index 等指标进行衡量。</p>
+        <p>这些指标有一个共同特点：看数量、看等级、看引用量，而且能够通过公开数据库进行统计。</p>
+        <p>这意味着，任何用人单位，无论是高校、研究机构还是公司，都可以利用这些指标快速完成人才筛选。</p>
+        <p>一个招聘委员会不需要深入阅读每一个候选人过去十年的所有研究，就可以根据论文数量、发表等级、作者排序和引用情况，对候选人的学术表现形成一个初步判断。</p>
+        <p>这就是论文评价体系非常重要的优势：</p>
+        <p><strong>它能够以相对较低的成本，实现标准化、规模化和可比较的人才评价。</strong></p>
+        <p>假设现在存在一个评价体系，它与候选人的真实能力相关性比论文更强，但需要专家花费数天甚至数周才能完成一次评价，而且很难在不同机构之间统一标准，那么它也很难取代论文评价体系。</p>
+        <p>因为一个评价体系不仅要准确，还必须能够被大规模使用。</p>
+
+        <h3>3. 必须得到掌握话语权的人认可</h3>
+        <p>当然，除了以上两点，还有一个我认为非常重要、但在大量社区讨论中经常被忽略的因素：</p>
+        <p><strong>评价体系实际上不仅是一个技术问题，同时也是一个制度和权力问题。</strong></p>
+        <p>一套评价体系要想在一个领域长期运转，并得到广泛认可，除了本身足够有效、容易量化之外，还有一个重要条件：</p>
+        <p>领域内掌握资源分配权和话语权的群体，是否认可并愿意使用这套体系。</p>
+        <p>为什么这一点如此重要？</p>
+        <p>因为评价体系从来不是一个完全独立于社会制度而存在的东西。</p>
+        <p>它决定了谁能够获得招聘机会，谁能够获得基金，谁能够获得晋升，谁能够进入更好的研究机构。</p>
+        <p>因此，评价体系实际上与整个领域的资源分配机制紧密绑定。</p>
+        <p>以学术界为例，目前掌握大量学术话语权的人，包括高校教授、实验室负责人、期刊编辑、会议领域主席和基金评审专家等。</p>
+        <p>他们中的很多人，都在现有论文评价体系中积累了学术资本、声誉和制度资源。</p>
+        <p>他们不仅熟悉这套体系，而且非常擅长使用这套体系。</p>
+        <p>那么，当一套全新的评价体系出现时，即使它在技术上比论文评价体系更加优秀，也不意味着它能够被快速接受。</p>
+        <p>因为现有学术共同体需要重新学习和适应新规则，甚至可能涉及评价权、资源分配权和既有学术地位的重新调整。</p>
+        <p>这并不是说现有的学术主导者一定会有意识地维护旧制度，而是说，旧制度天然更容易被现有的权力结构理解、接受和延续。</p>
+        <p>如果想要完成评价体系的更迭，往往需要新的学术力量、新的资源分配机制，以及拥有话语权的新一代参与者共同推动。</p>
+        <p>一句话来概括：</p>
+        <p><strong>一个评价体系能否成为主流，不仅取决于它有多科学，还取决于掌握话语权的人是否认可它，以及他们是否有能力使用它。</strong></p>
+        <p><strong>这实际上形成了一种制度的自我强化机制：现有评价体系筛选人才，人才逐渐进入学术权力结构，而新形成的学术权力结构又继续使用原有的评价体系。这是一种非常强的路径依赖。</strong></p>
+        <p>当然，这里还存在一个额外的问题：即使新的评价体系在能力测度、量化和验证方面都优于现有体系，现有高校、科研机构和企业也需要承担巨大的制度迁移成本。招聘、毕业、职称、基金等一系列机制都需要重新设计。</p>
+        <p>所以，新体系不仅要比旧体系更好，还需要好到足以让大量机构愿意承担切换成本。</p>
+        <p>前面三个条件实际上可以分成两个层面：前两点决定了一套评价体系在技术层面是否足够优秀，第三点则决定了它在制度层面能否真正成为主流。</p>
+        <p>一套评价体系可以在技术上更加优秀，但不一定能够获得制度上的认可。反过来，一套并不完美的评价体系，也可能因为已经深度嵌入现有的权力结构和资源分配机制，而长期占据主导地位。</p>
+
+        <h2>二、再来看一些事实：论文评价体系正在承受什么样的压力？</h2>
+        <p>近几年，顶级 AI 会议的投稿量增长非常惊人。</p>
+        <p>截至 2026 年 12 月，可以看到以下数据：</p>
+
+        <div class="post-table-wrap">
+          <table class="post-table">
+            <thead>
+              <tr>
+                <th>会议</th>
+                <th class="num">年份</th>
+                <th class="num">投稿量</th>
+                <th>其他数据</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AAAI</td>
+                <td class="num">2027</td>
+                <td class="num">42,024</td>
+                <td>录用 5,545 篇<sup><a href="#ref-zh-1">[1]</a></sup></td>
+              </tr>
+              <tr>
+                <td>NeurIPS</td>
+                <td class="num">2026</td>
+                <td class="num">30,709</td>
+                <td>2025 年为 21,575<sup><a href="#ref-zh-2">[2]</a></sup></td>
+              </tr>
+              <tr>
+                <td>ICLR</td>
+                <td class="num">2026</td>
+                <td class="num">19,525</td>
+                <td>产生 76,139 份评审<sup><a href="#ref-zh-3">[3]</a></sup></td>
+              </tr>
+              <tr>
+                <td>CVPR</td>
+                <td class="num">2026</td>
+                <td class="num">16,092</td>
+                <td>比 2025 年增长约 24%<sup><a href="#ref-zh-4">[4]</a></sup></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>这些数字已经足够惊人。</p>
+        <p>可以看到，同行评审系统确实在大模型时代受到了非常严重的冲击。</p>
+        <p>ICLR 2026 的官方复盘甚至专门讨论了 LLM 对投稿和评审过程的影响<sup><a href="#ref-zh-3">[3]</a></sup>。</p>
+        <p>例如，部分投稿中出现了不存在的参考文献，部分评审意见可能完全由 LLM 生成。面对超过 75,000 份评审，单纯依靠人工判断已经很难稳定识别所有低质量评审。</p>
+        <p>ICLR 最终使用了 AI 内容检测系统辅助筛查评审，并对疑似存在虚假参考文献的投稿进行自动检测和人工复核<sup><a href="#ref-zh-3">[3]</a></sup>。</p>
+        <p>这说明问题已经不只是社区中的一些个别抱怨，而是会议组织者本身也在认真应对的制度性挑战。</p>
+        <p>但这里还有一个值得注意的事实：</p>
+        <p><strong>不能把学术投稿量的增长完全归因于 AI。</strong></p>
+        <p>这种投稿量的快速增长并不是 ChatGPT 普及之后才开始的。</p>
+        <p>例如，ICLR 的投稿量从 2016 年的 265 篇增长到 2022 年的 3,391 篇，在 ChatGPT 普及之前就已经增长了约 12.8 倍<sup><a href="#ref-zh-5">[5]</a></sup>。</p>
+        <p>NeurIPS 也早已进入万篇投稿时代。根据 NeurIPS 官方 2022 年 Fact Sheet，2020、2021 和 2022 年的全文投稿量分别为 9,467、9,122 和 9,634 篇<sup><a href="#ref-zh-6">[6]</a></sup>。</p>
+        <p>这意味着，AI Slop 并不是学术投稿规模膨胀的起点。学术投稿数量的持续增长，本身就是一个早已存在的结构性趋势。</p>
+        <p>生成式 AI 更像是在这个已经持续扩张的系统上，进一步降低了论文生产的边际成本，并加剧了同行评审的压力。</p>
+
+        <h2>三、论文评价体系正在通货膨胀，普通学生反而更要抓住技术平权的机会，执行「快科研」，先上牌桌</h2>
+        <p>那么，我们应该如何理解目前发生的事情？</p>
+        <p>我的判断是：</p>
+        <p><strong>目前我们正处于论文评价体系非常快速的通货膨胀阶段，但距离完全替代它，还非常遥远。并且，像很多发生通胀的资源一样，越是通胀，实际上越会从加分项转化为必要条件。</strong></p>
+        <p>这里可以借用一个非常类似的社会现象：学历通胀。</p>
+        <p>过去，大学学历本身是一种相对稀缺的资源。拥有大学学历，在一定程度上就能够证明一个人的知识水平和能力。</p>
+        <p>但随着高等教育普及，大学毕业生越来越多，单纯拥有大学学历的区分度逐渐下降。</p>
+        <p>然而，学历制度并没有因此消失。</p>
+        <p>恰恰相反，它依然是招聘、晋升和社会筛选的重要门槛。只是雇主开始进一步关注学校层次、专业排名、硕博学历、实习经历等更加细分的信号。</p>
+        <p><strong>这也是我的重要观点之一：某种东西的通货膨胀，例如学历或者学术论文，并不意味着这个东西变得「没用」，而只是使它变得不那么稀缺。在仍然被广泛使用的筛选机制中，它反而会从加分项转变为必要条件。</strong></p>
+        <p>就像更久前就有大量的读书无用论：现在大学生这么多，硕博都遍地走，上学还有什么用？还不如早早出来打工。</p>
+        <p>实际上并不是这样。</p>
+        <p>学历的膨胀，在一定程度上使得高学历从加分项变成了必要条件。</p>
+        <p>你如果真信了学历没用，就早早出去打工，又没有建立其他可量化、可验证的能力证明，那么在面对标准化招聘流程时，你可能连简历筛选这一关都很难通过。</p>
+        <p>你去找工作的时候跟别人说：「学历没用，我有能力。」</p>
+        <p>但问题是，谁来验证你的能力？又有什么东西能够让一个完全不了解你的人相信你？</p>
+        <p>这恰恰是学历作为评价凭证的价值所在。</p>
+        <p>学术论文也是如此。</p>
+        <p>在大量社区讨论里，很多人说，论文早就没用了，不如去做真正有价值、有影响力的工作，参与真正的有影响力的大 Project，去 Frontier Lab 实习。</p>
+        <p><strong>但实际上，说这种话的人，大多自己早就手握非常亮眼的论文履历——他们已经靠着漂亮的 Pub，在恰当的时间窗口拿到了新时代的船票，进入了 Frontier Lab。而对于绝大多数普通研究生来说，根本没什么机会参与头部基座模型研发、创造具有广泛影响力的项目。</strong></p>
+        <p>等到真正找工作的时候就会发现：论文确实已经没有以前那么强的加分能力，但仍然是一个重要的准入门槛。没有论文，连简历都过不了。</p>
+        <p>这就是评价指标通货膨胀之后，一个非常有意思的变化：<strong>它的区分能力下降了，但它的准入价值依然存在。也是现在社区在讨论的「各行各业的金融化」，工作都通过 AI 实现，而只看人的三维背景（学历、论文、前沿组实习等等）。</strong></p>
+        <p>AI 降低了论文生产成本，论文供给持续增加，普通论文的信号价值逐渐下降。</p>
+        <p>但只要高校、研究机构和企业依然使用论文作为人才筛选和资源分配的重要凭证，论文评价体系就不会轻易消失。</p>
+        <p>它可能发生通货膨胀，可能逐渐失去很大一部分区分能力，甚至可能出现越来越严重的指标异化。</p>
+        <p>但这与整个制度被取代，是完全不同的两件事情。</p>
+
+        <h2>四、最后</h2>
+        <p>论文评价体系会经历一系列非常深刻的变化，但是：<strong>它未必是最好的，但仍然是很难被替代的。</strong></p>
+        <p>我们仍要探索新的评价体系。AI 时代让这个问题变得比以往任何时候都更加重要。</p>
+        <p>只是需要意识到，评价体系的更迭从来不只是评价技术的更迭，同时也是制度、资源分配机制和话语权结构的更迭。</p>
+        <p>AI 可以改变科研生产方式，可以降低论文生产成本，甚至可以冲击同行评审机制。</p>
+        <p>但它很难在几年内同时改变一套已经运行数十年的学术制度，以及围绕这套制度形成的权力结构、组织习惯和利益关系。</p>
+        <p>普通人更要抓住技术平权的机会，大力践行「快科研」思想。</p>
+        <p>而大家真正需要做的，是在旧体系依然运转、但其缺陷已经越来越明显的时候，认真探索下一套评价体系应该是什么样子。</p>
+
+        <div class="post-refs">
+          <h2>参考资料</h2>
+          <ol>
+            <li id="ref-zh-1"><a href="https://moves.rwth-aachen.de/news/2026-12-01-paper-accepted-at-aaai-27/" target="_blank" rel="noopener">AAAI-27 主技术轨道投稿与录用统计：德国亚琛工业大学</a></li>
+            <li id="ref-zh-2"><a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/" target="_blank" rel="noopener">NeurIPS 2026：Reflections on the NeurIPS 2026 Main Track Review Process</a></li>
+            <li id="ref-zh-3"><a href="https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/" target="_blank" rel="noopener">ICLR 2026：A Retrospective on the ICLR 2026 Review Process</a></li>
+            <li id="ref-zh-4"><a href="https://cvpr.thecvf.com/Conferences/2026/News/Technical_Program" target="_blank" rel="noopener">CVPR 2026：Technical Program Statistics</a></li>
+            <li id="ref-zh-5"><a href="https://www.cambridge.org/core/journals/natural-language-processing/article/emerging-trends-too-many-submissions-and-too-few-qualified-reviewers/07B09DAC1E0ED3AD43DF182C92E14ED1" target="_blank" rel="noopener">Emerging Trends: Too Many Submissions and Too Few Qualified Reviewers</a></li>
+            <li id="ref-zh-6"><a href="https://media.neurips.cc/Conferences/NeurIPS2022/NeurIPS_2022_Fact_Sheet.pdf" target="_blank" rel="noopener">NeurIPS 2022 Fact Sheet</a></li>
+          </ol>
+        </div>
+      </section>
+    </article>
+    <section aria-labelledby="comments-title">
+      <h2 id="comments-title">Comments</h2>
+      <p>Sign in with GitHub to comment.</p>
+      <script src="https://utteranc.es/client.js" repo="MrCapricornLiu/MrCapricornLiu.github.io"
+        issue-term="Blog: Paper evaluation system" theme="github-light" crossorigin="anonymous" async></script>
+      <noscript>Enable JavaScript to load comments.</noscript>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="../blog.html">&larr; Back to Blog</a>
+      <span aria-hidden="true">&middot;</span>
+      <span>&copy; 2026 Chenghao Liu. All rights reserved.</span>
+    </div>
+  </footer>
+</body>
+</html>
