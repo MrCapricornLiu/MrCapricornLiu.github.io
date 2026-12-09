@@ -57,7 +57,8 @@ a:hover { color: var(--accent-deep); text-decoration: underline; text-underline-
 .nav-brand:hover { text-decoration: none; color: var(--accent); }
 .nav-links { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; }
 .nav-links a {
-  color: var(--ink-soft); font-size: 14px; padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+  font-family: var(--serif); color: var(--ink-soft); font-size: 14.5px;
+  padding: 6px 11px; border-radius: 999px; white-space: nowrap;
 }
 .nav-links a:hover { background: var(--tint-strong); text-decoration: none; color: var(--accent-deep); }
 .nav-links a[aria-current="page"] {
@@ -113,7 +114,7 @@ h1 {
   display: inline-flex; align-items: center; gap: 7px;
   height: 33px; padding: 0 13px; border-radius: 999px;
   background: var(--paper); border: 1px solid var(--line-strong);
-  color: var(--ink-soft); font-family: inherit; font-size: 13.5px; font-weight: 500;
+  color: var(--ink-soft); font-family: var(--serif); font-size: 14px; font-weight: 500;
   cursor: pointer; position: relative;
   box-shadow: 0 1px 2px rgba(29, 36, 51, .03);
   transition: background .15s, border-color .15s, color .15s, transform .15s;
@@ -128,7 +129,7 @@ h1 {
 .email-tooltip {
   position: absolute; bottom: calc(100% + 9px); left: 50%; transform: translateX(-50%) translateY(4px);
   padding: 6px 11px; border-radius: 8px; white-space: nowrap;
-  background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 450;
+  background: var(--ink); color: #fff; font-family: var(--sans); font-size: 12.5px; font-weight: 450;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
   opacity: 0; visibility: hidden; pointer-events: none; z-index: 15;
   transition: opacity .16s ease, transform .16s ease, visibility .16s;
@@ -180,7 +181,11 @@ h1 {
 }
 .socials svg { display: block; width: 15px; height: 15px; fill: var(--accent); flex: none; }
 .socials .email-btn.copied svg { fill: #fff; }
-.updated { margin: 14px 0 0; color: var(--faint); font-size: 13px; }
+.updated {
+  margin: 14px 0 0;
+  font-family: var(--serif); font-style: italic; font-size: 13.5px;
+  color: var(--faint);
+}
 
 /* ---------- sections ---------- */
 section { padding: 4px 0 6px; }
@@ -411,14 +416,17 @@ p { margin: 0 0 12px; }
   .role-sep { display: none; }
   .contacts { align-items: center; gap: 10px; margin-top: 12px; }
   .email { font-size: 14px; justify-content: center; }
-  .socials { justify-content: center; }
+  .socials {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px; width: min(316px, 100%);
+  }
+  .socials a, .socials .social-btn, .wechat-wrap { width: 100%; justify-content: center; }
   .email-tooltip { left: 0; transform: translateY(4px); }
   .email-tooltip::after { left: 26px; transform: none; }
   .email-btn:focus-visible .email-tooltip,
   .email-btn.copied .email-tooltip { transform: translateY(0); }
   .wechat-popover { left: auto; right: 0; width: min(240px, calc(100vw - 32px)); transform: translateY(-4px); }
-  .wechat-popover::before, .wechat-popover::after { left: auto; right: 24px; transform: none; }
-  .wechat-wrap:hover .wechat-popover,
+  .wechat-popover::before, .wechat-popover::after { left: auto; right: 48px; transform: none; }
   .wechat-wrap.open .wechat-popover { transform: translateY(0); }
   .avatar-tooltip {
     top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
