@@ -189,11 +189,12 @@ p { margin: 0 0 12px; }
 #pub-topics button {
   font: inherit; font-size: 13px; color: var(--ink-soft); cursor: pointer;
   background: transparent; border: 1px solid var(--line-strong); border-radius: 999px;
-  padding: 5px 12px;
+  padding: 5px 10px;
 }
 #pub-topics button:hover { background: var(--paper); border-color: var(--accent); color: var(--accent); }
 #pub-topics button[aria-pressed="true"] {
-  background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;
+  background: var(--accent); border-color: var(--accent); color: #fff;
+  font-weight: 600; letter-spacing: -.015em;
 }
 #pub-list { overflow-anchor: none; display: flex; flex-direction: column; gap: 14px; padding-top: 12px; }
 .pub-entry {
@@ -360,11 +361,12 @@ p { margin: 0 0 12px; }
 #blog-topics button {
   font: inherit; font-size: 13px; color: var(--ink-soft); cursor: pointer;
   background: transparent; border: 1px solid var(--line-strong); border-radius: 999px;
-  padding: 5px 12px; transition: background .15s, border-color .15s, color .15s;
+  padding: 5px 10px; transition: background .15s, border-color .15s, color .15s;
 }
 #blog-topics button:hover { background: var(--paper); border-color: var(--accent); color: var(--accent); }
 #blog-topics button[aria-pressed="true"] {
-  background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600;
+  background: var(--accent); border-color: var(--accent); color: #fff;
+  font-weight: 600; letter-spacing: -.015em;
 }
 
 .post-list {
