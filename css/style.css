@@ -268,21 +268,23 @@ p { margin: 0 0 12px; }
 .tiktok-mark { width: 34px; aspect-ratio: 310 / 432; }
 .tiktok-mark img { width: 322.58%; left: -110.97%; top: -14.12%; }
 .entry-body { min-width: 0; }
-.entry-head {
-  display: flex; justify-content: space-between; align-items: baseline;
-  gap: 4px 16px; flex-wrap: wrap;
+.entry-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title date"
+    "role  loc";
+  gap: 3px 16px;
+  align-items: baseline;
 }
-.entry-body h3 { margin: 0; font-size: 16.5px; font-weight: 680; line-height: 1.38; color: var(--ink); }
+.entry-header h3 { grid-area: title; margin: 0; font-size: 16.5px; font-weight: 680; line-height: 1.38; color: var(--ink); }
 .entry-date {
+  grid-area: date; justify-self: end;
   color: var(--muted); font-size: 13.5px; font-weight: 550;
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.entry-sub {
-  display: flex; justify-content: space-between; align-items: baseline;
-  gap: 4px 16px; flex-wrap: wrap; margin-top: 3px;
-}
-.entry-role { color: var(--accent-deep); font-size: 14.5px; font-weight: 550; }
-.entry-loc { color: var(--faint); font-size: 13.5px; white-space: nowrap; }
+.entry-role { grid-area: role; color: var(--accent-deep); font-size: 14.5px; font-weight: 550; }
+.entry-loc { grid-area: loc; justify-self: end; color: var(--faint); font-size: 13.5px; white-space: nowrap; }
 .entry-meta { margin: 0; color: var(--muted); font-size: 14.5px; }
 .entry-focus { margin: 6px 0 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; }
 
@@ -354,7 +356,11 @@ p { margin: 0 0 12px; }
 }
 .beyond-rest h3 { margin: 0 0 4px; font-size: 16.5px; }
 .beyond-rest p { margin: 0; color: var(--ink-soft); }
-.beyond-close { margin: 16px 2px 0; color: var(--ink-soft); }
+.beyond-close {
+  margin: 18px 2px 0;
+  font-family: var(--serif); font-style: italic; font-size: 15.5px;
+  color: var(--muted);
+}
 
 /* ---------- homepage blog preview ---------- */
 .blog-home-intro { margin: 0 0 14px; color: var(--ink-soft); }
@@ -439,10 +445,23 @@ p { margin: 0 0 12px; }
   .news-scroll { max-height: 320px; }
   .news-list li { grid-template-columns: 1fr; gap: 2px; padding: 10px 12px; font-size: 14.5px; }
   .home-posts li { grid-template-columns: 1fr; gap: 3px; padding: 10px 12px; }
-  .entry { padding: 16px 18px; gap: 12px; }
-  .entry-head, .entry-sub { gap: 2px 12px; }
-  .entry-body h3 { font-size: 15.5px; }
-  .logos img { max-width: 130px; }
+  .entry { padding: 18px 16px; gap: 10px; }
+  .entry-header {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "title title"
+      "role  role"
+      "date  loc";
+    gap: 3px 0;
+  }
+  .entry-header h3 { font-size: 15.5px; line-height: 1.38; }
+  .entry-date { justify-self: start; font-size: 13px; }
+  .entry-role { font-size: 14px; }
+  .entry-loc { justify-self: start; font-size: 13px; }
+  .entry-loc::before { content: "·"; margin: 0 7px; color: var(--line-strong); }
+  .entry-focus { font-size: 14px; margin-top: 8px; }
+  .logos img { max-width: 112px; }
+  .logo-pair { transform: scale(.86); transform-origin: left center; }
   .pub-entry { padding: 14px; }
   .pub-body h3 { font-size: 16px; }
   .beyond-feature { padding: 18px; gap: 18px; }
