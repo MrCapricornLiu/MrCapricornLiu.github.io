@@ -32,6 +32,7 @@ body {
   font-size: 16.5px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -112,7 +113,7 @@ h2 {
   margin: 40px 0 16px; padding-bottom: 9px;
   font-family: var(--serif); font-weight: 600; font-size: 27px; letter-spacing: -.01em;
   border-bottom: 1px solid var(--line);
-  display: flex; align-items: baseline; gap: 14px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
 }
 .section-link { font-family: var(--sans); font-size: 14px; font-weight: 500; }
 
@@ -265,15 +266,44 @@ p { margin: 0 0 12px; }
   .pub-entry { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .beyond-feature { grid-template-columns: 1fr; padding: 20px; }
   .entry { grid-template-columns: 1fr; gap: 10px; }
-  .logos { justify-content: flex-start; }
+  .logos { justify-content: flex-start; padding: 0; min-height: auto; }
 }
 @media (max-width: 600px) {
+  body { font-size: 15.5px; }
   .wrap { padding: 0 16px; }
-  .hero-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .contacts { justify-content: center; }
-  .news-list li { grid-template-columns: 1fr; gap: 2px; }
+  .nav .wrap { justify-content: center; height: 52px; gap: 0; }
   .nav-brand { display: none; }
-  .nav .wrap { justify-content: center; }
+  .nav-links {
+    margin-left: 0; max-width: 100%; gap: 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { font-size: 13.5px; padding: 6px 9px; }
+  .hero { padding: 32px 0 6px; }
+  .hero-card { --avatar-size: 116px; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 16px; }
+  h1 { font-size: 32px; }
+  .role { font-size: 15.5px; line-height: 1.5; margin-top: 8px; }
+  .contacts { justify-content: center; gap: 8px 12px; margin-top: 12px; }
+  .email { font-size: 14px; }
+  .avatar-tooltip {
+    top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+    width: min(260px, calc(100vw - 40px));
+  }
+  .avatar-tooltip::after {
+    top: auto; bottom: 100%; left: 50%; right: auto; transform: translateX(-50%);
+    border-right-color: transparent; border-bottom-color: var(--ink);
+  }
+  h2 { font-size: 23px; margin: 30px 0 14px; }
+  .news-scroll { max-height: 320px; }
+  .news-list li { grid-template-columns: 1fr; gap: 2px; padding: 10px 12px; font-size: 14.5px; }
+  .entry { padding: 14px 0; }
+  .logos img { max-width: 130px; }
+  .pub-entry { padding: 14px; }
+  .pub-body h3 { font-size: 16px; }
+  .beyond-feature { padding: 18px; gap: 18px; }
+  .beyond-rest article { padding: 14px 16px; }
+  .site-footer { margin-top: 36px; }
+  .site-footer .wrap { gap: 8px 12px; text-align: center; font-size: 13px; padding-top: 16px; padding-bottom: 22px; }
 }
 /* ---------- blog index ---------- */
 .blog-index { max-width: 920px; padding-bottom: 48px; }
@@ -408,8 +438,23 @@ p { margin: 0 0 12px; }
   .listing-tags { margin-top: 0; }
 }
 @media (max-width: 600px) {
-  .post-header, .blog-masthead { padding-top: 32px; }
-  .post-header h1 { font-size: 27px; }
-  .post-listing h2, .blog-post h2 { font-size: 20px; }
-  .blog-post article > p:not(.post-sources):not(.post-signoff) { font-size: 18px; }
+  .blog-index { padding-bottom: 28px; }
+  .blog-masthead { padding: 28px 0 22px; }
+  .blog-intro { font-size: 15.5px; }
+  .blog-intro + .blog-intro { font-size: 14.5px; }
+  .post-list { gap: 14px; margin-top: 20px; }
+  .post-listing { padding: 18px; gap: 10px; }
+  .post-listing h2 { font-size: 19px; line-height: 1.4; margin-bottom: 10px; }
+  .listing-excerpt { font-size: 14.5px; margin-bottom: 14px; }
+  .listing-languages a.chip { padding: 6px 12px; }
+  .blog-post { padding-bottom: 36px; }
+  .post-header { padding: 28px 0 18px; margin-bottom: 20px; }
+  .post-header h1 { font-size: 25px; line-height: 1.32; }
+  .post-meta { margin-top: 14px; gap: 6px 14px; font-size: 13.5px; }
+  .blog-post h2 { font-size: 20px; }
+  .blog-post article > p:not(.post-sources):not(.post-signoff) { font-size: 17px; line-height: 1.72; }
+  .blog-post #chinese { margin-top: 32px; padding-top: 20px; }
+  .blog-post #chinese p:not(.post-signoff) { font-size: 16.5px; line-height: 1.85; }
+  .blog-post blockquote { padding: 10px 14px; font-size: 16px; }
+  .post-signoff { margin-top: 22px; font-size: 14px; }
 }
