@@ -182,7 +182,7 @@
 
   // Smart back links: use history.back() when coming directly from the target parent page,
   // otherwise fall back to sessionStorage scroll restoration on normal navigation.
-  document.querySelectorAll('a.back-link, .site-footer a[href$="blog.html"]').forEach(link => {
+  document.querySelectorAll('a.back-link, .site-footer a[href$="blog.html"], .site-footer a[href$="index.html"]').forEach(link => {
     link.addEventListener('click', e => {
       try {
         const dest = new URL(link.href, location.href);
