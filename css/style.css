@@ -261,12 +261,6 @@ p { margin: 0 0 12px; }
 .logos img { display: block; width: 146px; height: auto; }
 .logo-pair { display: flex; align-items: center; gap: 12px; }
 .logo-divider { width: 1px; height: 26px; background: var(--line-strong); }
-.logo-crop { position: relative; overflow: hidden; flex: none; }
-.logo-crop img { position: absolute; max-width: none; }
-.baidu-mark { width: 100px; aspect-ratio: 420 / 130; }
-.baidu-mark img { width: 128.57%; left: -14.29%; top: -79.23%; }
-.tiktok-mark { width: 34px; aspect-ratio: 310 / 432; }
-.tiktok-mark img { width: 322.58%; left: -110.97%; top: -14.12%; }
 .entry-body { min-width: 0; }
 .entry-header {
   display: grid;
@@ -464,7 +458,7 @@ p { margin: 0 0 12px; }
   .entry-loc { justify-self: start; font-size: 13px; }
   .entry-loc::before { content: "·"; margin: 0 7px; color: var(--line-strong); }
   .entry-focus { font-size: 14px; margin-top: 8px; }
-  .logos img { max-width: 112px; }
+  .logos > img { max-width: 112px; }
   .logo-pair { transform: scale(.86); transform-origin: left center; }
   .pub-entry { padding: 14px; }
   .pub-body h3 { font-size: 16px; }
