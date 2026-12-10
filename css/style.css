@@ -22,8 +22,8 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-html:has(.blog-post) { scroll-behavior: auto; }
+html { scroll-behavior: smooth; scroll-padding-top: 42px; }
+html:has(.blog-post) { scroll-behavior: auto; scroll-padding-top: 72px; }
 
 body {
   margin: 0;
