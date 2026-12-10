@@ -22,8 +22,8 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 42px; }
-html:has(.blog-post) { scroll-behavior: auto; scroll-padding-top: 72px; }
+html { scroll-padding-top: 42px; }
+html:has(.blog-post) { scroll-padding-top: 72px; }
 
 body {
   margin: 0;
@@ -277,7 +277,7 @@ p { margin: 0 0 12px; }
   color: var(--muted); font-size: 13.5px; font-weight: 550;
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.entry-role { grid-area: role; color: var(--accent-deep); font-size: 14.5px; font-weight: 550; }
+.entry-role { grid-area: role; color: var(--ink-soft); font-size: 14.5px; font-weight: 550; }
 .entry-loc { grid-area: loc; justify-self: end; color: var(--faint); font-size: 13.5px; white-space: nowrap; }
 .entry-meta { margin: 0; color: var(--muted); font-size: 14.5px; }
 .entry-focus { margin: 6px 0 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; }
@@ -361,7 +361,11 @@ p { margin: 0 0 12px; }
 }
 
 /* ---------- homepage blog preview ---------- */
-.blog-home-intro { margin: 0 0 14px; color: var(--ink-soft); }
+.blog-home-intro {
+  margin: -4px 0 14px;
+  font-family: var(--serif); font-style: italic; font-size: 15.5px;
+  color: var(--muted);
+}
 .home-posts {
   margin: 0; padding: 6px 8px; list-style: none;
   border: 1px solid var(--line); border-radius: var(--radius);
@@ -470,9 +474,15 @@ p { margin: 0 0 12px; }
 /* ---------- blog index ---------- */
 .blog-index { max-width: 920px; padding-bottom: 48px; }
 .blog-masthead {
-  padding: 52px 0 28px;
+  padding: 34px 0 28px;
   border-bottom: 1px solid var(--line);
 }
+.back-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-bottom: 16px;
+  font-size: 13.5px; font-weight: 500; color: var(--accent);
+}
+.back-link:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
 .blog-masthead h1 { margin-bottom: 10px; }
 .blog-intro {
   margin: 0; max-width: 58ch;
@@ -574,7 +584,7 @@ p { margin: 0 0 12px; }
 
 /* ---------- blog post ---------- */
 .blog-post { max-width: 752px; padding-bottom: 56px; }
-.post-header { padding: 48px 0 20px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
+.post-header { padding: 34px 0 20px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
 .post-header .post-title {
   margin: 0; font-family: var(--serif); font-weight: 600;
   font-size: 36px; line-height: 1.28; letter-spacing: -.015em;
@@ -664,7 +674,8 @@ p { margin: 0 0 12px; }
 }
 @media (max-width: 600px) {
   .blog-index { padding-bottom: 28px; }
-  .blog-masthead { padding: 28px 0 22px; }
+  .blog-masthead { padding: 22px 0 22px; }
+  .back-link { margin-bottom: 12px; font-size: 13px; }
   .blog-intro { font-size: 15.5px; }
   .blog-intro + .blog-intro { font-size: 14.5px; }
   .post-list { gap: 14px; margin-top: 20px; }
@@ -674,7 +685,7 @@ p { margin: 0 0 12px; }
   .listing-excerpt { font-size: 14.5px; margin-bottom: 14px; }
   .listing-languages a.chip { padding: 6px 12px; }
   .blog-post { padding-bottom: 36px; }
-  .post-header { padding: 28px 0 18px; margin-bottom: 20px; }
+  .post-header { padding: 22px 0 18px; margin-bottom: 20px; }
   .blog-post #chinese .post-header { padding-top: 24px; }
   .post-header .post-title { font-size: 25px; line-height: 1.32; }
   .post-subtitle { font-size: 16px; margin-top: 10px; }
