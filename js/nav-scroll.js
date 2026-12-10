@@ -14,7 +14,7 @@
       ? 0
       : Math.max(0, Math.min(maxScroll, target.getBoundingClientRect().top + window.scrollY - OFFSET));
 
-    history.pushState(null, '', hash);
+    history.replaceState(null, '', hash);
     if (reduced.matches) {
       window.scrollTo(0, dest);
       return true;
@@ -69,4 +69,20 @@
       updateSpy();
     }
   }
+
+  // Smart back links: restore previous scroll position via history.back() when coming from the target parent page
+  document.querySelectorAll('a.back-link, .site-footer a[href$="blog.html"]').forEach(link => {
+    link.addEventListener('click', e => {
+      if (history.length <= 1 || !document.referrer) return;
+      try {
+        const ref = new URL(document.referrer);
+        const dest = new URL(link.href, location.href);
+        const norm = p => p.replace(/\/index\.html$/, '/');
+        if (ref.origin === dest.origin && norm(ref.pathname) === norm(dest.pathname)) {
+          e.preventDefault();
+          history.back();
+        }
+      } catch {}
+    });
+  });
 })();
