@@ -2,7 +2,23 @@
   const OFFSET = document.querySelector('.blog-post') ? 72 : 42;
   const DURATION = 240;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const norm = p => p.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+  const pageKey = norm(location.pathname);
   let rafId = 0;
+
+  // Restore saved scroll position when arriving via a back-link fallback
+  try {
+    const restoreKey = 'restore:' + pageKey;
+    if (sessionStorage.getItem(restoreKey)) {
+      sessionStorage.removeItem(restoreKey);
+      const savedY = Number(sessionStorage.getItem('scroll:' + pageKey));
+      if (savedY > 0) window.scrollTo(0, savedY);
+    }
+  } catch {}
+
+  window.addEventListener('pagehide', () => {
+    try { sessionStorage.setItem('scroll:' + pageKey, String(Math.round(window.scrollY))); } catch {}
+  });
 
   const scrollToHash = hash => {
     if (!hash || hash === '#') return false;
@@ -50,6 +66,8 @@
       .filter(item => item.el);
 
     if (sections.length) {
+      const navBar = document.querySelector('.nav-links');
+      let lastCurrent = null;
       const updateSpy = () => {
         const y = window.scrollY + 120;
         let current = null;
@@ -63,6 +81,15 @@
           if (a === current) a.setAttribute('aria-current', 'page');
           else a.removeAttribute('aria-current');
         });
+        if (current !== lastCurrent) {
+          lastCurrent = current;
+          if (current && navBar && navBar.scrollWidth > navBar.clientWidth) {
+            const barRect = navBar.getBoundingClientRect();
+            const linkRect = current.getBoundingClientRect();
+            const targetLeft = navBar.scrollLeft + (linkRect.left - barRect.left) - (barRect.width - linkRect.width) / 2;
+            navBar.scrollTo({ left: Math.max(0, targetLeft), behavior: reduced.matches ? 'auto' : 'smooth' });
+          }
+        }
       };
       window.addEventListener('scroll', updateSpy, { passive: true });
       window.addEventListener('resize', updateSpy, { passive: true });
@@ -70,18 +97,105 @@
     }
   }
 
-  // Smart back links: restore previous scroll position via history.back() when coming from the target parent page
+  // Floating right-side TOC for long blog posts (auto-generated when article has >= 2 section h2s)
+  const postMain = document.querySelector('.blog-post');
+  if (postMain) {
+    const article = postMain.querySelector('article');
+    const headings = article ? Array.from(article.querySelectorAll('h2:not(.post-title)')) : [];
+    if (headings.length >= 2) {
+      const zhSection = article.querySelector('#chinese');
+      const enItems = [];
+      const zhItems = [];
+      headings.forEach((h, i) => {
+        if (!h.id) h.id = `sec-${i + 1}`;
+        (zhSection && zhSection.contains(h) ? zhItems : enItems).push(h);
+      });
+
+      const aside = document.createElement('aside');
+      aside.className = 'post-toc';
+      aside.setAttribute('aria-label', 'On this page');
+
+      const title = document.createElement('div');
+      title.className = 'post-toc-title';
+      title.textContent = 'On this page';
+      aside.appendChild(title);
+
+      const tocEntries = [];
+      const addGroup = (label, anchor, items) => {
+        if (!items.length) return;
+        if (label) {
+          const head = document.createElement('a');
+          head.className = 'post-toc-group';
+          head.href = anchor;
+          head.textContent = label;
+          head.addEventListener('click', e => { if (scrollToHash(anchor)) e.preventDefault(); });
+          aside.appendChild(head);
+        }
+        const ul = document.createElement('ul');
+        items.forEach(h => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `#${h.id}`;
+          a.textContent = h.textContent.trim();
+          a.title = h.textContent.trim();
+          a.addEventListener('click', e => { if (scrollToHash(`#${h.id}`)) e.preventDefault(); });
+          li.appendChild(a);
+          ul.appendChild(li);
+          tocEntries.push({ el: h, link: a });
+        });
+        aside.appendChild(ul);
+      };
+
+      const hasBoth = enItems.length && zhItems.length;
+      addGroup(hasBoth ? 'English' : '', '#english', enItems);
+      addGroup(hasBoth ? '中文' : '', '#chinese', zhItems);
+
+      const comments = postMain.querySelector('#comments-title');
+      if (comments) {
+        const a = document.createElement('a');
+        a.className = 'post-toc-group post-toc-comments';
+        a.href = '#comments-title';
+        a.textContent = 'Comments';
+        a.addEventListener('click', e => { if (scrollToHash('#comments-title')) e.preventDefault(); });
+        aside.appendChild(a);
+        tocEntries.push({ el: comments, link: a });
+      }
+
+      document.body.appendChild(aside);
+
+      const updateToc = () => {
+        const y = window.scrollY + OFFSET + 36;
+        let current = null;
+        for (const item of tocEntries) {
+          if (item.el.getBoundingClientRect().top + window.scrollY <= y) current = item.link;
+        }
+        tocEntries.forEach(({ link }) => {
+          if (link === current) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      };
+      window.addEventListener('scroll', updateToc, { passive: true });
+      window.addEventListener('resize', updateToc, { passive: true });
+      updateToc();
+    }
+  }
+
+  // Smart back links: use history.back() when coming directly from the target parent page,
+  // otherwise fall back to sessionStorage scroll restoration on normal navigation.
   document.querySelectorAll('a.back-link, .site-footer a[href$="blog.html"]').forEach(link => {
     link.addEventListener('click', e => {
-      if (history.length <= 1 || !document.referrer) return;
       try {
-        const ref = new URL(document.referrer);
         const dest = new URL(link.href, location.href);
-        const norm = p => p.replace(/\/index\.html$/, '/');
-        if (ref.origin === dest.origin && norm(ref.pathname) === norm(dest.pathname)) {
-          e.preventDefault();
-          history.back();
+        const destKey = norm(dest.pathname);
+        if (history.length > 1 && document.referrer) {
+          const ref = new URL(document.referrer);
+          if (ref.origin === dest.origin && norm(ref.pathname) === destKey) {
+            e.preventDefault();
+            history.back();
+            return;
+          }
         }
+        sessionStorage.setItem('restore:' + destKey, '1');
       } catch {}
     });
   });

@@ -21,6 +21,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = topic || 'All';
+    button.dataset.text = button.textContent;
     button.setAttribute('aria-controls', list.id);
     button.setAttribute('aria-pressed', String(!topic));
     button.addEventListener('click', () => {
