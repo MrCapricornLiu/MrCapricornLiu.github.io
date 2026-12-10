@@ -2,12 +2,23 @@
   const btn = document.getElementById('email-copy-btn');
   if (!btn) return;
   const email = ['chliu', 'stu.pku.edu.cn'].join('@');
-  const label = btn.querySelector('.email-label');
   const tip = btn.querySelector('.email-tooltip');
   const defaultTip = tip ? tip.textContent : '';
   let timer;
 
-  btn.addEventListener('click', async () => {
+  let tipTimer;
+  const resetEmail = () => {
+    clearTimeout(timer);
+    clearTimeout(tipTimer);
+    btn.classList.remove('copied');
+    btn.blur();
+    tipTimer = setTimeout(() => {
+      if (!btn.classList.contains('copied') && tip) tip.textContent = defaultTip;
+    }, 180);
+  };
+
+  btn.addEventListener('click', async e => {
+    e.stopPropagation();
     try {
       await navigator.clipboard.writeText(email);
     } catch {
@@ -21,14 +32,16 @@
       ta.remove();
     }
     btn.classList.add('copied');
-    if (label) label.textContent = 'Copied!';
-    if (tip) tip.textContent = `Copied: ${email}`;
+    if (tip) tip.textContent = `${email} · Copied!`;
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      btn.classList.remove('copied');
-      if (label) label.textContent = 'Email';
-      if (tip) tip.textContent = defaultTip;
-    }, 2200);
+    timer = setTimeout(resetEmail, 2200);
+  });
+
+  document.addEventListener('click', e => {
+    if (!btn.contains(e.target) && btn.classList.contains('copied')) resetEmail();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && btn.classList.contains('copied')) resetEmail();
   });
 
   const wechatBtn = document.getElementById('wechat-btn');

@@ -180,7 +180,9 @@ h1 {
   }
 }
 .socials svg { display: block; width: 15px; height: 15px; fill: var(--accent); flex: none; }
-.socials .email-btn.copied svg { fill: #fff; }
+.socials .email-btn .icon-check { display: none; fill: none; }
+.socials .email-btn.copied .icon-mail { display: none; }
+.socials .email-btn.copied .icon-check { display: block; color: #fff; }
 .updated {
   margin: 14px 0 0;
   font-family: var(--serif); font-style: italic; font-size: 13.5px;
