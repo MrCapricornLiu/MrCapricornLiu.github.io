@@ -52,7 +52,7 @@
     return true;
   };
 
-  document.querySelectorAll('.nav a[href^="#"], .blog-post a[href^="#"]').forEach(link => {
+  document.querySelectorAll('.nav a[href^="#"], .prose a[href^="#"], .blog-post a[href^="#"]').forEach(link => {
     link.addEventListener('click', e => {
       if (scrollToHash(link.getAttribute('href'))) e.preventDefault();
     });
