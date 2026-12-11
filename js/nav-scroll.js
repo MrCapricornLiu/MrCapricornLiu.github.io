@@ -199,4 +199,31 @@
       } catch {}
     });
   });
+  // Floating back-to-top button (appears after scrolling down 420px)
+  const topBtn = document.createElement('button');
+  topBtn.type = 'button';
+  topBtn.className = 'back-to-top';
+  topBtn.setAttribute('aria-label', 'Back to top');
+  topBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  topBtn.addEventListener('click', () => {
+    if (reduced.matches) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    cancelAnimationFrame(rafId);
+    const start = window.scrollY;
+    if (start < 1) return;
+    const t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / DURATION);
+      const eased = 1 - Math.pow(1 - p, 3);
+      window.scrollTo(0, start * (1 - eased));
+      if (p < 1) rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+  });
+  document.body.appendChild(topBtn);
+  const updateTopBtn = () => topBtn.classList.toggle('visible', window.scrollY > 420);
+  window.addEventListener('scroll', updateTopBtn, { passive: true });
+  updateTopBtn();
 })();
