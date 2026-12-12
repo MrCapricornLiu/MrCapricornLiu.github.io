@@ -226,4 +226,16 @@
   const updateTopBtn = () => topBtn.classList.toggle('visible', window.scrollY > 420);
   window.addEventListener('scroll', updateTopBtn, { passive: true });
   updateTopBtn();
+
+  // Touch-friendly tap-to-reveal caption on game tier items (works in all mobile & in-app browsers)
+  const tierItems = document.querySelectorAll('.tier-item');
+  if (tierItems.length) {
+    document.addEventListener('click', e => {
+      const item = e.target.closest('.tier-item');
+      tierItems.forEach(el => {
+        if (el !== item) el.classList.remove('is-active');
+      });
+      if (item) item.classList.toggle('is-active');
+    });
+  }
 })();

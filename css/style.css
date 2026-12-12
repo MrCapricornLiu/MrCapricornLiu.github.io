@@ -817,6 +817,8 @@ p { margin: 0 0 12px; }
   aspect-ratio: 2 / 3;
   overflow: hidden;
   background: #111;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 .tier-item img {
   display: block; width: 100%; height: 100%;
@@ -835,8 +837,12 @@ p { margin: 0 0 12px; }
 .tier-item .game-en, .tier-item .game-zh { display: block; }
 .tier-item .game-en { font-weight: 700; }
 .tier-item .game-zh { color: rgba(255, 255, 255, .82); margin-top: 1px; }
-.tier-item:hover img { transform: scale(1.04); }
-.tier-item:hover figcaption { opacity: 1; }
+@media (hover: hover) {
+  .tier-item:hover img { transform: scale(1.04); }
+  .tier-item:hover figcaption { opacity: 1; }
+}
+.tier-item.is-active img { transform: scale(1.04); }
+.tier-item.is-active figcaption { opacity: 1; }
 @media (max-width: 600px) {
   .games-page { padding-bottom: 32px; }
   .games-intro-grid { grid-template-columns: 1fr; gap: 12px; }
