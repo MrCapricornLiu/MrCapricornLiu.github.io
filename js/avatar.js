@@ -1,8 +1,8 @@
 (() => {
   const wrap = document.currentScript.parentElement;
   const alternatives = [
-    ['images/avatar-link.png', 'Link', 'the Legendary Hero', 'video game', 'The Legend of Zelda'],
-    ['images/avatar-levi.png', 'Levi Ackerman', "Humanity's Strongest Soldier", 'anime', 'Attack on Titan']
+    ['images/avatar-link.webp', 'Link', 'the Legendary Hero', 'video game', 'The Legend of Zelda'],
+    ['images/avatar-levi.webp', 'Levi Ackerman', "Humanity's Strongest Soldier", 'anime', 'Attack on Titan']
   ];
   const choices = [0, ...alternatives.map((_, i) => i + 1)];
   const key = 'homepage.avatar.recent';
