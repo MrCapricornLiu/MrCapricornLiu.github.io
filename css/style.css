@@ -828,7 +828,7 @@ p { margin: 0 0 12px; }
 .tier-label .tier-zh { font-size: 14px; font-weight: 700; opacity: .88; }
 .tier-items {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(78px, 84px));
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
   gap: 2px;
   padding: 2px;
   background: #1a1a1a;
@@ -841,6 +841,13 @@ p { margin: 0 0 12px; }
   background: #242830;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+.tier-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
 }
 .tier-item img {
   display: block; width: 100%; height: 100%;
