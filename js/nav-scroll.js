@@ -22,7 +22,8 @@
 
   const scrollToHash = hash => {
     if (!hash || hash === '#') return false;
-    const target = document.querySelector(hash);
+    let target = null;
+    try { target = document.querySelector(hash); } catch { return false; }
     if (!target) return false;
 
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -72,7 +73,7 @@
         const y = window.scrollY + 120;
         let current = null;
         for (const s of sections) {
-          if (s.el.offsetTop <= y) current = s.link;
+          if (s.el.getBoundingClientRect().top + window.scrollY <= y) current = s.link;
         }
         if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
           current = sections[sections.length - 1].link;
@@ -238,4 +239,24 @@
       if (item) item.classList.toggle('is-active');
     });
   }
+
+  // Self-healing retry for same-origin images on transient mobile/network failures (up to 2 retries)
+  const retryImage = img => {
+    if (!(img instanceof HTMLImageElement) || !img.src) return;
+    const attempt = Number(img.dataset.imgRetry || 0);
+    if (attempt >= 2) return;
+    try {
+      const url = new URL(img.src, location.href);
+      if (url.origin !== location.origin) return;
+      img.dataset.imgRetry = String(attempt + 1);
+      url.searchParams.set('_r', String(attempt + 1));
+      setTimeout(() => { img.src = url.toString(); }, attempt === 0 ? 600 : 1800);
+    } catch {}
+  };
+  document.addEventListener('error', e => {
+    if (e.target && e.target.tagName === 'IMG') retryImage(e.target);
+  }, true);
+  document.querySelectorAll('img').forEach(img => {
+    if (img.loading !== 'lazy' && img.complete && img.naturalWidth === 0) retryImage(img);
+  });
 })();

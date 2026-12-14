@@ -1,6 +1,7 @@
 (() => {
   const list = document.getElementById('pub-list');
   const bar = document.getElementById('pub-topics');
+  if (!list || !bar) return;
   const papers = Array.from(list.children, entry => ({
     entry,
     topics: new Set(Array.from(entry.querySelectorAll('.pub-tag'), tag => {
@@ -30,7 +31,7 @@
       papers.forEach(paper => { paper.entry.hidden = !matches(paper); });
       // Preserve the filter's viewport position as the list changes height.
       const shift = bar.getBoundingClientRect().top - top;
-      if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+      if (shift) window.scrollBy(0, shift);
     });
     bar.appendChild(button);
   }
