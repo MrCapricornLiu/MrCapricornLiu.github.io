@@ -6,12 +6,14 @@
     entry,
     topics: new Set(Array.from(entry.querySelectorAll('.pub-tag'), tag => {
       const label = tag.textContent.trim();
-      return label.startsWith('Training Method - ') ? 'Training Method' : label;
+      if (label.startsWith('Training Method - ')) return 'Training Method';
+      if (label.startsWith('AI + ')) return 'AI + X';
+      return label;
     }))
   }));
 
   const topics = new Set(['Model Architecture', 'Training Method', 'Inference Optimization',
-    'Generative Retrieval & Recommendation', 'Agentic System']);
+    'Generative Retrieval & Recommendation', 'Agentic System', 'AI + X']);
   papers.forEach(paper => paper.topics.forEach(topic => topics.add(topic)));
 
   for (const topic of ['', 'Selected', ...topics]) {

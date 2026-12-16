@@ -6,10 +6,10 @@
 <meta name="keywords" content="Chenghao Liu, PKU" />
 <meta name="description" content="Chenghao Liu's personal homepage" />
 <link rel="icon" type="image/png" href="images/favicon.png?v=20261214" />
-<link rel="stylesheet" href="css/style.css?v=20261214" />
+<link rel="stylesheet" href="css/style.css?v=20261217" />
 <title>Chenghao Liu | Homepage</title>
 <script src="js/visitor-count.js?v=20261214" defer></script>
-<script src="js/publications.js?v=20261214" defer></script>
+<script src="js/publications.js?v=20261217" defer></script>
 <script src="js/email.js?v=20261214" defer></script>
 <script src="js/nav-scroll.js?v=20261214" defer></script>
 </head>
@@ -57,7 +57,7 @@
           </div>
         </div>
       </div>
-      <p class="updated">Last updated: December 9, 2026</p>
+      <p class="updated">Last updated: December 17, 2026</p>
     </div>
   </div>
 </header>
@@ -85,6 +85,7 @@
   <h2 id="news-heading">News</h2>
   <div class="news-scroll" role="region" aria-labelledby="news-heading" tabindex="0">
     <ul class="news-list">
+      <li><time>Dec. 2026</time><span>Tried using LLMs to autonomously solve open math problems and wrote a proof complexity paper on <strong>random Ramsey lower bounds</strong> (verified in Lean 4). A very tiny step towards the P vs NP problem. <a href="https://github.com/MrCapricornLiu/ramsey-proof-complexity/blob/main/paper.pdf" target="_blank" rel="noopener">[Paper]</a> <a href="https://github.com/MrCapricornLiu/ramsey-proof-complexity" target="_blank" rel="noopener">[Code]</a></span></li>
       <li><time>Nov. 2026</time><span>We released <strong>What to Practice and What to Trust</strong>, an empirical study of data choices in text-to-image distillation. <a href="https://arxiv.org/abs/2611.35665" target="_blank" rel="noopener">[Paper]</a></span></li>
       <li><time>Oct. 2026</time><span>Our paper <strong>MORPH</strong> has been accepted to <strong>TMLR</strong>! MORPH introduces a training pipeline spanning pre-training, CPT, SFT, and RL. It adapts a pretrained discrete-token language model into a <strong>continuous diffusion language model</strong> for large-scale vector retrieval via flow matching. <a href="https://arxiv.org/abs/2606.26899" target="_blank" rel="noopener">[Paper]</a></span></li>
       <li><time>Oct. 2026</time><span>We released <strong>STARE</strong>, a plug-and-play framework that equips long-video agents with learned optimal stopping and evidence re-looking for fewer tokens and better answers. <a href="https://arxiv.org/abs/2610.05400" target="_blank" rel="noopener">[Paper]</a> <a href="https://github.com/dymappleid/CASE" target="_blank" rel="noopener">[Code]</a></span></li>
@@ -206,6 +207,17 @@
   <p class="pub-note">(<sup>*</sup> Equal contribution; <sup>†</sup> Project leader; <sup>‡</sup> Corresponding author)</p>
   <div id="pub-topics" role="group" aria-label="Filter publications by topic"></div>
   <div id="pub-list">
+
+    <article class="pub-entry" data-first-author>
+      <a class="pub-preview" href="images/papers/ramsey-parity-figure.webp" aria-label="View abstract of Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas"><img decoding="async" loading="lazy" src="images/papers/ramsey-parity-figure.webp" alt="Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas abstract" width="1093" height="760" /></a>
+      <div class="pub-body">
+        <p class="pub-venue"><span class="venue venue-preprint">Preprint</span></p>
+        <h3>Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas</h3>
+        <p class="pub-authors"><b>Chenghao Liu</b>, GPT 6.3 Astra</p>
+        <p class="pub-summary">We prove tight &Theta;(m&sup2;) Polynomial Calculus degree lower bounds (over every field) and 2<sup>&Theta;(m&sup2;)</sup> unrestricted Res(&oplus;) size lower bounds on random Ramsey formulas, developed with an LLM multi-agent math workflow and formally verified in Lean 4. A very tiny step towards the P vs NP problem.</p>
+        <p class="pub-links"><a class="chip" href="https://github.com/MrCapricornLiu/ramsey-proof-complexity/blob/main/paper.pdf" target="_blank" rel="noopener">Paper</a> <a class="chip" href="https://github.com/MrCapricornLiu/ramsey-proof-complexity" target="_blank" rel="noopener">Code</a> <span class="pub-tag">AI + Math</span> <span class="pub-tag">Agentic System</span></p>
+      </div>
+    </article>
 
     <article class="pub-entry" data-first-author>
       <a class="pub-preview" href="images/papers/distill-figure.webp" aria-label="View Figure 1: Distillation data choices"><img decoding="async" loading="lazy" src="images/papers/distill-figure.webp" alt="Distillation data choices" width="1200" height="313" /></a>
@@ -335,7 +347,7 @@
         <h3>VFEAgent: A Multimodal Agent Framework for End-to-End Automated Finite Element Analysis</h3>
         <p class="pub-authors">Jiachen Zhang<sup>*</sup>, Junyi Lao<sup>*</sup>, <b>Chenghao Liu</b><sup>*</sup>, Siyuan Liu, Shixin Wu, Linsen Zhang, Boyu Wang, Songfang Huang<sup>‡</sup></p>
         <p class="pub-summary">VFEAgent uses multiple agents to turn engineering drawings and written specifications into finite element models, run simulations, and verify the results.</p>
-        <p class="pub-links"><a class="chip" href="https://arxiv.org/pdf/2605.28978" target="_blank" rel="noopener">Paper</a> <span class="pub-tag">Agentic System</span></p>
+        <p class="pub-links"><a class="chip" href="https://arxiv.org/pdf/2605.28978" target="_blank" rel="noopener">Paper</a> <span class="pub-tag">AI + FEA</span> <span class="pub-tag">Agentic System</span></p>
       </div>
     </article>
 
