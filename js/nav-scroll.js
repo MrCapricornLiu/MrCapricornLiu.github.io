@@ -122,7 +122,7 @@
       aside.appendChild(title);
 
       const tocEntries = [];
-      const addGroup = (label, anchor, items) => {
+      const addGroup = (label, anchor, titleEl, items) => {
         if (!items.length) return;
         if (label) {
           const head = document.createElement('a');
@@ -133,23 +133,33 @@
           aside.appendChild(head);
         }
         const ul = document.createElement('ul');
+        const entries = [];
+        if (titleEl) {
+          const anchorEl = article.querySelector(anchor) || titleEl;
+          entries.push({ el: anchorEl, href: anchor, text: titleEl.textContent.trim() });
+        }
         items.forEach(h => {
+          entries.push({ el: h, href: `#${h.id}`, text: h.textContent.trim() });
+        });
+        entries.forEach(({ el, href, text }) => {
           const li = document.createElement('li');
           const a = document.createElement('a');
-          a.href = `#${h.id}`;
-          a.textContent = h.textContent.trim();
-          a.title = h.textContent.trim();
-          a.addEventListener('click', e => { if (scrollToHash(`#${h.id}`)) e.preventDefault(); });
+          a.href = href;
+          a.textContent = text;
+          a.title = text;
+          a.addEventListener('click', e => { if (scrollToHash(href)) e.preventDefault(); });
           li.appendChild(a);
           ul.appendChild(li);
-          tocEntries.push({ el: h, link: a });
+          tocEntries.push({ el, link: a });
         });
         aside.appendChild(ul);
       };
 
+      const enTitle = article.querySelector('#english .post-title') || article.querySelector('h1.post-title');
+      const zhTitle = zhSection ? zhSection.querySelector('.post-title') : null;
       const hasBoth = enItems.length && zhItems.length;
-      addGroup(hasBoth ? 'English' : '', '#english', enItems);
-      addGroup(hasBoth ? '中文' : '', '#chinese', zhItems);
+      addGroup(hasBoth ? 'English' : '', '#english', enTitle, enItems);
+      addGroup(hasBoth ? '中文' : '', '#chinese', zhTitle, zhItems);
 
       const comments = postMain.querySelector('#comments-title');
       if (comments) {
