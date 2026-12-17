@@ -19,7 +19,9 @@
   for (const topic of ['', 'Selected', ...topics]) {
     const matches = paper => topic === 'Selected'
       ? paper.entry.matches('[data-first-author], [data-selected]')
-      : !topic || paper.topics.has(topic);
+      : !topic
+        ? !paper.entry.hasAttribute('data-exclude-all')
+        : paper.topics.has(topic);
     if (!papers.some(matches)) continue;
     const button = document.createElement('button');
     button.type = 'button';
