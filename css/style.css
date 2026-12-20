@@ -679,12 +679,11 @@ p { margin: 0 0 12px; }
 .subtitle-en, .subtitle-zh { display: block; }
 .subtitle-zh { margin-top: 4px; }
 .listing-note {
-  margin: 0 0 0 6px; padding: 4px 10px;
-  border-left: 2px solid var(--accent);
-  background: var(--tint); border-radius: 0 7px 7px 0;
-  font-size: 12px; line-height: 1.4; color: var(--muted);
+  margin: 0 0 0 6px; padding: 1px 0 1px 10px;
+  border-left: 2px solid var(--line-strong);
+  font-size: 12px; line-height: 1.45; color: var(--muted);
 }
-.listing-note strong { color: var(--accent-deep); }
+.listing-note strong { color: var(--ink-soft); font-weight: 600; }
 .listing-note .note-en, .listing-note .note-zh { display: block; }
 .listing-note .note-zh { margin-top: 1px; }
 .post-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; font-size: 14px; color: var(--muted); }
