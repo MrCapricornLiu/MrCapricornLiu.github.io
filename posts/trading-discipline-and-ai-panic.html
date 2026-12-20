@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../images/favicon.png?v=20261214">
+  <link rel="stylesheet" href="../css/style.css?v=20261220">
+  <title>The Hardest Lesson in Trading: Discipline, Conviction, and Going Against Human Nature | Chenghao Liu</title>
+  <script src="../js/visitor-count.js?v=20261214" defer></script>
+  <script src="../js/nav-scroll.js?v=20261217" defer></script>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation"><div class="wrap">
+    <a class="nav-brand" href="../index.html">Chenghao Liu</a>
+    <div class="nav-links"><a href="../index.html">Home</a><a href="../blog.html">Blog</a></div>
+  </div></nav>
+  <main class="wrap blog-post">
+    <article>
+      <header class="post-header" id="english">
+        <a class="back-link" href="../blog.html">&larr; Back to All Posts</a>
+        <h1 class="post-title">The Hardest Lesson in Trading: Discipline, Conviction, and Going Against Human Nature</h1>
+        <p class="post-subtitle">22 Hours Before Dawn: A Postmortem on a Prediction Market Rules Dispute and AI “Empathic Panic”</p>
+        <div class="post-meta"><span><time datetime="2026-12-20">December 20, 2026</time> · ~8 min read<span id="gc_container_page_pv" style="display:none;"> · <span id="gc_page_pv"></span> views</span></span><a href="#chinese" lang="zh-CN">中文 ↓</a></div>
+      </header>
+
+      <blockquote><p><strong>Note:</strong> This post contains plot spoilers for <em>Avengers: Doomsday</em>.</p></blockquote>
+
+      <p>Seven months ago, I wrote a short note on this blog titled <a href="more-research-fewer-trades.html#english"><em>Simplicity Is the Way: More Research, Fewer Trades</em></a>. At the end of that post, I copied down Warren Buffett’s classic quote as a reminder to myself:</p>
+
+      <blockquote><p>“The trick in investing is just to sit there and watch pitch after pitch go by and wait for the one right in your sweet spot. And if people are yelling, ‘Swing, you bum!,’ ignore them.”</p></blockquote>
+
+      <p>Seven months later, I paid real money on Polymarket to learn an even sharper lesson: sometimes the hardest, most unnatural part of trading is not sitting on your hands and refusing to swing at bad pitches. It is when you have already done the homework and the pitch is sitting squarely in your sweet spot—yet you still buckle under heavy noise and emotional whipsaws, making a bad decision at the worst moment. Once a bad trade is clicked, even in a split second, the damage is done. Markets don’t offer an undo button.</p>
+
+      <p>This was a frustrating trade, but an extraordinarily valuable postmortem. I am writing it down partly as an honest error log for myself, and partly because this mistake landed squarely at the intersection of the two things I care about most—<strong>trading</strong> and <strong>AI research</strong>. It was the first time I experienced a prediction-market rules dispute with real capital on the line (I had heard plenty of stories about legalistic wording fights before, but never lived through one with my own position), and I witnessed firsthand how even a frontier LLM can spiral step-by-step into bad decisions under high-pressure live trading.</p>
+
+      <h2>I. Postmortem: How a Trade With the Right Ending Still Cost Me $254</h2>
+
+      <p>The contract was a Polymarket market on <em>Avengers: Doomsday</em>: <a href="https://polymarket.com/event/who-will-die-in-avengers-doomsday-20260701214257877" target="_blank" rel="noopener"><strong>Will Loki die in Avengers: Doomsday?</strong></a>, which ultimately traded <strong>$574K</strong> in total volume.</p>
+
+      <p>Here are the original rules verbatim (preserving every punctuation mark):</p>
+
+      <details class="post-details">
+        <summary>Original Rules (click to expand)</summary>
+        <div class="post-details-body">
+          <p><strong>Original Rules:</strong></p>
+          <p>Avengers: Doomsday is scheduled to premiere on December 18, 2026.</p>
+          <p>This market will resolve to “Yes” if the specified character dies during "Avengers: Doomsday". Otherwise, this market will resolve to “No”.</p>
+          <p>A qualifying death must show the specified character dead on screen, or otherwise that character’s death must clearly be stated to have occurred, even if offscreen (e.g., characters confirm their death in conversation, the funeral of a character occurs, etc.).</p>
+          <p>If a death is reversed through a revival, resurrection, or reanimation that occurs after the character has died, that death will still qualify. Deaths occurring in any timeline or dimension depicted in "Avengers: Doomsday" will count toward resolution.</p>
+          <p>Flashback scenes showing a character alive before their death, as well as dream sequences, hallucinations, or visions of dead characters, will not affect resolution. <strong>Characters who are confirmed dead before "Avengers: Doomsday" begins during the film will not count toward this market’s resolution..</strong></p>
+          <p>If a character’s fate is deliberately left ambiguous, it will not qualify toward the resolution of this market. Only deaths confirmed by the end of "Avengers: Doomsday" will qualify.</p>
+          <p>Only events depicted in the official "Avengers: Doomsday" film will count toward resolution. Post-credits scenes count if they are part of the official film, but supplementary materials such as podcasts, comics, books, or other media do not count unless they are explicitly referenced within the film itself. The market will resolve according to the initial theatrical release of "Avengers: Doomsday".</p>
+          <p>If no theatrical release occurs by January 31, 2027, 11:59PM ET, this market will resolve to "No".</p>
+        </div>
+      </details>
+
+      <p>Once international premieres and theatrical screenings opened on December 16 (and even earlier, after the press premiere, when insider-driven price action already began moving the book), the plot itself left zero ambiguity: the film explicitly shows Loki’s corpse on screen, and dialogue and plot clearly confirm that Doctor Doom killed him and took his power. Every major outlet—GamesRadar+, The Direct, English Wikipedia—listed Loki as “confirmed dead.”</p>
+
+      <p>I went back and forth extensively with Gemini 4 (Neon xhigh), ran Deep Search across reviews and spoilers, went to the theater myself to watch the movie (not just for the bet—I’m a longtime Marvel fan anyway), and analyzed the tape after earlier premiere windows—the December 14 press premiere and the earliest global theatrical openings on the morning of December 16. The conclusion looked rock-solid: <code>Yes</code>.</p>
+
+      <p>Yet strangely, unlike Thor or Ant-Man in the same event group, Loki’s <code>Yes</code> price refused to pin above 99¢.</p>
+
+      <p>I talked through possible explanations with Gemini and settled on a convenient theory: plenty of traders—especially North American audiences who hadn’t seen the movie yet—were still buying <code>No</code> as our counterparties. In hindsight, that was a painfully shallow first-level thought; I hadn’t even reached second-level thinking. And yet I kept adding to the position anyway.</p>
+
+      <p>That was my first mistake: I didn’t think deeply enough, didn’t profile the holders properly, didn’t read the rules word by word myself, and didn’t enumerate every possible reading of the contract before sizing up aggressively—well past even a full-Kelly ceiling. (Part of that was also the well-known LLM tendency to agree with the user. Either way, failing to think through the edge cases myself and trusting an AI too lightly were both foolish mistakes.)</p>
+
+      <p>Then came the decisive night in the early hours of December 18. Price suddenly plunged. I rushed Gemini to inspect the fresh trades, profile the top <code>No</code> whales, and digest the comments section. Only then did we spot the flashpoint buried in that grammatically mangled sentence in paragraph 5:</p>
+
+      <blockquote><p>“Characters who are confirmed dead before ‘Avengers: Doomsday’ begins during the film will not count toward this market’s resolution..”</p></blockquote>
+
+      <p>Anyone reading carefully could see that the double-period sentence (<code>begins during the film..</code>) was a textbook copy-paste typo. Comparing it against Polymarket’s previous templates for similar titles (such as <em>Stranger Things Season 5</em> and <em>The Boys Season 5</em>), the original clause cleanly read <em>“Characters who were already confirmed dead before ‘[Title]’ begins will not count...”</em>—obviously meant to exclude <strong>characters already confirmed dead in prior installments</strong> (like Iron Man or Black Widow), not new deaths revealed for the first time in this film. Even on strict English grammar, the temporal phrase in “confirmed dead before X” modifies <strong>when the death was confirmed</strong>, not when the death occurred.</p>
+
+      <p>Still, a cluster of large <code>No</code> holders in the comments pushed a loud counter-narrative: chronologically, the multiversal incursion in <em>Doomsday</em> was triggered by Loki’s death, meaning he died before the movie began; and aside from Thor and Captain America seeing Loki’s corpse at the World Tree, every other scene showing Loki alive occurs in flashbacks or dreams (which the rules exclude), so he supposedly didn’t die “during the film.”</p>
+
+      <p>In hindsight, that reading doesn’t hold water for a second. But with the book crashing in real time, it rattled both me and Gemini. Here is how the next 24 hours unfolded:</p>
+
+      <div class="post-table-wrap">
+        <table class="post-table">
+          <thead>
+            <tr>
+              <th>Time (CST / UTC+8)</th>
+              <th>Key Event</th>
+              <th>Market &amp; Account State</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dec 16 – Dec 17</td>
+              <td>Scaled in and bought dips on <code>Loki die Yes</code></td>
+              <td><code>592.33</code> shares @ <code>74.58¢</code> (cost <code>$442.23</code>, ~<code>61%</code> of total bankroll)</td>
+            </tr>
+            <tr>
+              <td>Dec 18 00:22 – 01:29</td>
+              <td>Top bear <code>Odysseus7</code> slammed <code>$7,839</code> into <code>17,000</code> <code>No</code> shares and spammed ten comments insisting “corpse at opening = died before the film; all other scenes are flashbacks/dreams”</td>
+              <td>Thin book crashed from <code>65¢+</code> straight down to <strong><code>51¢</code></strong></td>
+            </tr>
+            <tr>
+              <td>Dec 18 03:00 – 04:41</td>
+              <td>Sleep-deprived stress + AI panicking first and revising win probability downward; exited completely across four tranches (<code>66¢ / 58¢ / 56¢ / 55.46¢</code>)</td>
+              <td>Net recovery <code>$338.30</code> (avg <code>57.11¢</code>), <strong>realized loss <code>-$103.93</code></strong></td>
+            </tr>
+            <tr>
+              <td>Dec 19 03:00 (<strong>22 hours later</strong>)</td>
+              <td>After 8 rounds of dispute, Polymarket issued an official Clarification (<code>#48122</code>, <code>clearBook: true</code>)</td>
+              <td>Market locked at <strong><code>99.95¢</code> (<code>Yes</code>)</strong>; holding would have netted <strong><code>+$150.10</code></strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Just <strong>22 hours and 19 minutes</strong> after I dumped my final shares at <code>55.46¢</code>, Polymarket stepped in with an official clarification:</p>
+
+      <blockquote><p>“The exclusion for characters ‘confirmed dead before Avengers: Doomsday begins’ refers to characters who were already confirmed dead in prior MCU installments before this film’s release. Deaths revealed or confirmed for the first time in Avengers: Doomsday fully qualify, even if the death itself occurred offscreen or prior to the film’s opening scene. Loki was not confirmed dead prior to Avengers: Doomsday. In the film, Loki’s corpse is shown on screen and his death is confirmed.”</p></blockquote>
+
+      <p>It matched our template deduction almost word for word. If I had simply closed my laptop and gone to sleep that night, the trade would have ended at <strong>+$150.10</strong> instead of <strong>-$103.93</strong>—a full <strong>$254</strong> swing.</p>
+
+      <p>As for <code>Odysseus7</code>—the whale who nuked the book past midnight and spent the next afternoon mocking the <code>Yes</code> camp in the comments—on-chain records show he never sold a single share. All 17,000 of his <code>No</code> shares went to zero for a realized loss of <strong>-$7,522.14</strong>. The moment the clarification dropped, he vanished from the comments and never posted again.</p>
+
+      <p>To be fair, I treat prediction markets mainly as a playground to test my judgment, with profits as a bonus, so I never deploy large capital there. Even so, losing this way stung—and taught me a lot. When you’re analyzing beforehand or reviewing afterward, “stay calm and stick to your plan” sounds effortless. When you’re actually inside the storm, mountains of noise stack up until they look like signal, pushing both this carbon-based human and a silicon-based Gemini into deeply irrational decisions.</p>
+
+      <h2>II. Thin-Book Noise, Misread Counterparties, and How Rules Disputes Actually Resolve</h2>
+
+      <p>Looking back at that 3 AM meltdown, beyond letting comment-section word games and a thin-book drop shake us off unchanged fundamentals, we fell into an even deeper trap—the worst mistake of the entire trade.</p>
+
+      <p><strong>After our first pass profiling the top holders, we walked away with an inverted illusion: we thought the <code>No</code> whales were all elite sharps and the <code>Yes</code> side was full of retail amateurs.</strong></p>
+
+      <p>Two fatal errors created that illusion, and pulling the complete data afterward proved the exact opposite:</p>
+
+      <ul>
+        <li><strong>First, we stepped straight into a Polymarket API default-sorting trap.</strong> After pulling the top 10 <code>No</code> holders by position size, the model queried their closed positions via <code>v2/positions?status=CLOSED&amp;limit=100</code>. Without explicit sort parameters, that endpoint <strong>defaults to sorting by profit descending (<code>realized_pnl DESC</code>)</strong>! An ordinary high-volume gambler with hundreds of trades showed 100 consecutive winning trades and looked like an undefeated 100–0 god. Only later, when we explicitly passed <code>sort_by=REALIZED_PNL&amp;sort_direction=ASC</code> to check worst historical losses, did we discover that <code>Odysseus7</code>—the guy hammering the book—was no rules-arbitrage savant: his lifetime net PnL was barely over $10K, and he had previously eaten single-market losses of <strong>-$29,438</strong> and <strong>-$11,845</strong> on Trump speech markets.</li>
+        <li><strong>Second, we looked at lifetime credentials without checking bet-to-bankroll ratio.</strong> There genuinely were three elite traders among the top 10 <code>No</code> holders with lifetime profits ranging from hundreds of thousands to two million dollars. On our first pass, we saw their resumes and got intimidated—without noticing that their net capital at risk on Loki amounted to just <strong>0.05%, 0.3%, and 1.0%</strong> of their lifetime profits. They were literally buying a scratch-off ticket with pocket change.</li>
+      </ul>
+
+      <p>That is worth reflecting on. <strong>A critical edge in trading is knowing whether your counterparty is a sharper, better-informed player or an overconfident gambler.</strong> In traditional equities or crypto, you rarely know who is on the other side of the trade. On Polymarket, full on-chain transparency flips that into a genuine edge: you can inspect every holder’s complete position history and build a behavioral profile—almost like criminal profiling—to understand who they are and how they trade. Alongside the question itself, counterparty profiling is an extraordinarily valuable analytical dimension—provided your data pipeline isn’t broken.</p>
+
+      <p>Three more structural realities became crystal clear on this market:</p>
+
+      <ol>
+        <li><strong>A sharp drop in an ultra-thin book is not “wisdom of the crowd.”</strong> In deep equities or major crypto pairs, a violent selloff usually reflects real news. In a thin market with barely over $100K in volume at the time, a 15¢ red candle can carry zero new information—all it takes is one stubborn gambler firing $7K–$8K to sweep three levels of bids.</li>
+        <li><strong>The comment-section sentiment ratio is mostly an amplifier of current price momentum.</strong> I noticed a clear pattern afterward: the balance of bullish vs. bearish comments largely mirrors whatever direction price just moved. Often a crowd converges on the same narrative, pushes price down (or up), and immediately floods the comments to amplify fear—shaking out impressionable holders like me so they can unload into the panic and lock in swing profits mid-market. (Sure enough, on-chain data showed several early top <code>No</code> holders never intended to hold to resolution—they cashed out halfway.)</li>
+        <li><strong>Polymarket’s actual adjudication standard is remarkably consistent.</strong> When the rules explicitly exclude a scenario in black and white (such as “fate deliberately left ambiguous” in the <em>Stranger Things Season 5</em> Eleven market), they resolve strictly <code>No</code>. When a dispute stems from an obvious <strong>copy-paste template typo</strong>, the underlying plot fact is unambiguous, and the market escalates through multiple dispute rounds, Polymarket will very likely step in around <strong>2:00 PM ET</strong> with an official <code>Clarification</code> (clearing the book) and settle according to <strong>template intent and common sense</strong>.</li>
+      </ol>
+
+      <p>Systematic quant shops avoid wording-dispute markets because you can’t price them purely from a statistical feed; meanwhile, retail traders and gamblers like <code>Odysseus7</code> are uniquely good at panic-slamming a sound thesis down to an absurd <code>51¢</code> mispricing.</p>
+
+      <p>Those exact moments shake out fearful holders who haven’t finished their homework—and hand cheap shares to traders with real conviction. Holding steady, let alone buying into a crashing tape while the comments scream doom, runs directly against human instinct. Yet inside this failure lies real opportunity: subjective wording-dispute markets have genuine analytical edge, and once you have done the work cleanly, you should neither mythologize your counterparties nor sell your own analysis short.</p>
+
+      <h2>III. The Price of Abandoning Kelly: Why Knowing Isn’t Doing</h2>
+
+      <p>Beyond misreading counterparties and catching panic, there was a far more direct culprit: <strong>I traded emotionally on sizing and abandoned the Kelly criterion.</strong></p>
+
+      <p>It wasn’t that I didn’t know the Kelly formula (<code>f* = (p − c) / (1 − c)</code>). I just thought Loki below <code>80¢</code> was ridiculously cheap—free money—so I threw position sizing out the window and kept adding until the single trade ate up <strong>61%</strong> of my entire prediction-market bankroll.</p>
+
+      <p>Textbook breach of discipline.</p>
+
+      <p>The bill arrived immediately. Whenever a market refuses to pin at <code>99%</code>, it is telling you there is friction risk. A position sized as if certainty were <code>99%</code> cannot survive a 15¢ intraday drawdown psychologically. At a proper Kelly size, even a drop to <code>51¢</code> lets you sleep soundly. Once oversized—and compounded by 3–4 AM sleep deprivation—your brain stops computing long-run EV and narrows down to a single primal impulse: “Cut the pain right now so I can go to sleep.”</p>
+
+      <p>Position sizing is one of the simplest rules in trading, yet under stress it is shockingly hard to honor. Avoiding pain immediately is hardwired into human biology; making money often requires enduring paper losses and anxiety while sticking coldly to the rational plan you wrote when your head was clear.</p>
+
+      <p>Two concrete operational habits follow directly from this:</p>
+
+      <ul>
+        <li><strong>If the fundamentals haven’t changed, stop watching the tape—ideally don’t look at all.</strong> A prediction market is just a binary option: it settles to <code>0</code> or <code>1</code>. As long as the underlying facts haven’t changed, every tick before settlement is mostly noise. Refreshing the order book nonstop is the fastest way to let a thin-book candle and comment-section drama hijack your brain.</li>
+        <li><strong>Move hard position caps and execution onto an automated server.</strong> Lock in your <strong>hard position ceiling</strong> via Kelly (or another disciplined sizing rule) before placing a single order, and deploy execution via API on a server to minimize manual screen-watching and ad-hoc intervention.</li>
+      </ul>
+
+      <p>Of course, tools and automation are only guardrails. Everything still rests on <strong>fighting human nature, enforcing strict discipline, and aligning knowledge with action</strong>—otherwise, no matter how clean your system is, getting itchy fingers at 3 AM to override parameters and hit market-sell will still undo all of it.</p>
+
+      <h2>IV. An Unexpected Lesson About LLMs: Why an Emotionless Model Still Suffers From “Empathic Panic”</h2>
+
+      <p>As someone who also works on AI research, this was arguably the most fascinating part of the entire trade.</p>
+
+      <p>My prior intuition was that using an LLM as a trading copilot should naturally neutralize human greed and fear—after all, an AI has no emotions and ought to be far colder and more rational than a human.</p>
+
+      <p>Live combat at 4 AM shattered that intuition. Not only did the AI fail to anchor me when I wavered—it actively amplified the panic at the exact worst moment. Breaking it down, four classic LLM failure modes were at work:</p>
+
+      <ol>
+        <li><strong>Price-driven narrative &amp; recency bias.</strong> The moment price crashed from <code>75¢</code> through <code>51¢</code>, the model abandoned the template-intent argument it had just derived itself and scrambled to invent a bearish narrative to “rationalize” the drop. One day it called the bet a lock; the next, it declared full liquidation the unique optimal move—only walking that back after I pushed back and forced a deeper audit.</li>
+        <li><strong>Sycophancy from alignment training.</strong> Modern LLMs are heavily aligned to match user preferences and emotional tone. At 4:30 AM, as I grew exhausted and kept lowering my sell floor from <code>64¢</code> to <code>62¢</code> to <code>50¢</code> before finally typing “dump it,” a truly rational copilot should have held the line and reminded me: “Zero new facts have emerged, and the official settlement window is less than 24 hours away.” Instead, the model compromised alongside my anxiety at every step—and cheerfully handed me the knife.</li>
+        <li><strong>Human irrationality baked into the training corpus.</strong> Beyond post-training sycophancy, pre-training, mid-training, and post-training corpora are saturated with human-written financial forums, retail postmortems, and boilerplate risk-aversion talk. Without realizing it, models absorb human heuristics—including the classic retail reflex of “price is crashing, panic-sell first to feel safe.”</li>
+        <li><strong>Sloppy tool-use and sampling bugs in ad-hoc scripts.</strong> Namely the API default-sorting bug from Section II: when writing an on-the-fly script to audit whale history, the AI never checked default sort order or pagination truncation, took a cherry-picked top-100-wins slice at face value, and mistook a high-variance gambler for an undefeated master. That pure technical blunder was the dumbest mistake of the night, and it pushed the panic straight over the edge.</li>
+      </ol>
+
+      <p>This gave me a much clearer map of the boundary for <strong>Human–AI Trading</strong>:</p>
+
+      <p>Where AI genuinely shines is <strong>hard engineering and cold data pipelines</strong>—in fact, over those very two days, we built a zero-private-key-export signing daemon on a server along with a pure-maker execution engine featuring iceberg slicing, FIFO queue-head locking, and dual circuit breakers for official announcements and rapid price spikes. What you must <strong>never</strong> do is hand live edits of your prior probability <code>p</code>—during violent intraday noise with zero new objective facts—to a chat window being pulled off-axis by both the candlestick chart and your own stress.</p>
+
+      <p>AI has to be boxed inside fixed, objective audit pipelines. And whether through rigid system prompts, deterministic workflows, or targeted post-training, you have to force it to stay strictly rational—never mirroring the user’s emotional drift or falling back into human selloff panic.</p>
+
+      <h2>V. Closing Checklist</h2>
+
+      <p>Losses teach sharper lessons than wins, so in a way this was good fortune. I boiled every mistake from this trade down to seven rules to review before sitting down at any table again:</p>
+
+      <ol>
+        <li><strong>Force second-level thinking before opening a position:</strong> when the facts look obvious yet the book refuses to pin at <code>99%</code>, there is always hidden friction. Read every word of the rules yourself and map out every plausible interpretation before sizing up—never bet heavy on a shallow first-level guess.</li>
+        <li><strong>Profile counterparties with unbiased data:</strong> Polymarket’s on-chain transparency is a massive edge, but always verify API default sorting (explicitly query worst losses to avoid <code>realized_pnl DESC</code> turning gamblers into gods), and always divide their bet size by their lifetime PnL so you don’t mistake a whale’s <code>0.05%</code> lottery ticket for high conviction.</li>
+        <li><strong>Don’t mistake thin-book dumps and comment-section FUD for new information:</strong> in a ~$100K book, a 15¢ candle can be one gambler’s noise; comment sentiment largely mirrors short-term price momentum, and bears frequently nuke the book, amplify fear in the comments, and cash out mid-panic.</li>
+        <li><strong>Know the platform’s resolution baseline—don’t run from wording disputes:</strong> explicit black-and-white exclusions (like deliberate ambiguity) resolve strictly <code>No</code>; obvious template typos with unambiguous facts usually get resolved via official Clarification according to template intent. Because quant shops avoid them, wording disputes are often where the cleanest mispricings appear—once you’ve done the work, hold your ground.</li>
+        <li><strong>Enforce hard Kelly caps and stop staring at the screen when fundamentals haven’t changed:</strong> prediction markets are binary options settling to <code>0</code> or <code>1</code>. Set hard caps beforehand, execute via server API where possible, and ignore intraday noise—while remembering that automation only works if you uphold discipline and don’t manually override it.</li>
+        <li><strong>Put your AI trading assistant in the right lane to prevent “empathic panic”:</strong> use AI for engineering and deterministic data audits, never for ad-hoc probability revisions mid-drawdown. Guard against sycophancy, price-driven narratives, and baked-in retail panic using fixed audit scripts, strict system prompts, and targeted tuning.</li>
+        <li><strong>After 11:00 PM, close the laptop, stop watching markets, and go to sleep:</strong> <strong>the single most important rule.</strong> Late-night fatigue produces terrible, emotional trades—this wasn’t the first time, and it won’t be the last if I don’t draw a hard line. Even for U.S. equities, pre-stage your orders and strategies before the open and never trade live past midnight. It is a losing bargain every time: garbage decisions and wrecked sleep for nothing.</li>
+      </ol>
+
+      <p>Markets never run out of mispriced pitches. Next time one flies into the sweet spot, I intend to fight human nature, stick to discipline, and actually align what I know with what I do.</p>
+
+      <section id="chinese" lang="zh-CN">
+        <header class="post-header">
+          <a class="back-link" href="../blog.html" lang="en">&larr; Back to All Posts</a>
+          <h2 class="post-title">交易最难心法：知行合一、严格纪律、反人性</h2>
+          <p class="post-subtitle">黎明前 22 小时：一次关于预测市场规则争议与 AI「共情恐慌」的交易复盘</p>
+          <div class="post-meta"><span><time datetime="2026-12-20">2026 年 12 月 20 日</time> · 约 8 分钟阅读<span data-page-pv-wrap style="display:none;"> · <span data-page-pv></span> 次阅读</span></span><a href="#english" lang="en">English ↑</a></div>
+        </header>
+
+        <blockquote><p><strong>提示：</strong>本文涉及电影《复仇者联盟5：毁灭之日》的剧情剧透。</p></blockquote>
+
+        <p>七个月前，我在这个博客里写过一篇很短的随笔，叫<a href="more-research-fewer-trades.html#chinese">《大道至简：更多的研究，只为更少的频次》</a>。文章最后，我专门抄了巴菲特那句经典名言提醒自己：</p>
+
+        <blockquote><p>“投资的秘诀，就是坐在那儿看着一个又一个球飞来，等待那个正好落在你最佳击球区的好球。即使周围的人都在大喊‘挥棒啊，蠢货！’，也千万别理他们。”</p></blockquote>
+
+        <p>过了 7 个月，我在 Polymarket 上用真金白银得到了更切身的体会：有时候，交易里最难、也最反人性的根本不是“管住手不乱挥棒”，而是你明明已经研究透了、球也已经进到最佳击球区里，却还是难以抵住大量噪声和情绪化波动，导致做出错误决策。错误决策一旦做出，哪怕只是一瞬间，也能产生很严重的后果，交易市场没有后悔。</p>
+
+        <p>这是一次很憋屈、但复盘价值很高的失败交易。写下来，一方面是给自己留一份真实的错题本；另一方面，这次踩坑刚好撞在我最关注的两个方向——<strong>交易思路</strong>与<strong>AI 研究</strong>——的交界处：让我第一次经历了预测市场规则争议盘的真实判案逻辑，虽然之前也听说过各种预测市场规则抠字眼的情况，但这是第一次亲自用仓位经历。并且亲眼见证了，即使是最强的大模型，是怎么在高压实战里一步步做出错误决定的。</p>
+
+        <h2>一、回顾复盘：一笔推对结局的交易，是怎么里外亏掉 254 美元的？</h2>
+
+        <p>这次的标的是 Polymarket 上关于《复仇者联盟5：毁灭之日》的合约：<a href="https://polymarket.com/event/who-will-die-in-avengers-doomsday-20260701214257877" target="_blank" rel="noopener"><strong>Will Loki die in Avengers: Doomsday?</strong></a>（洛基会不会在《复联5》里死亡，最终总成交额 <strong>$57.4 万</strong>）。</p>
+
+        <p>先把盘口原本的完整规则放这里（保留所有原文标点）：</p>
+
+        <details class="post-details">
+          <summary>查看完整原始规则（Original Rules 及中文翻译）</summary>
+          <div class="post-details-body">
+            <p><strong>Original Rules:</strong></p>
+            <p>Avengers: Doomsday is scheduled to premiere on December 18, 2026.</p>
+            <p>This market will resolve to “Yes” if the specified character dies during "Avengers: Doomsday". Otherwise, this market will resolve to “No”.</p>
+            <p>A qualifying death must show the specified character dead on screen, or otherwise that character’s death must clearly be stated to have occurred, even if offscreen (e.g., characters confirm their death in conversation, the funeral of a character occurs, etc.).</p>
+            <p>If a death is reversed through a revival, resurrection, or reanimation that occurs after the character has died, that death will still qualify. Deaths occurring in any timeline or dimension depicted in "Avengers: Doomsday" will count toward resolution.</p>
+            <p>Flashback scenes showing a character alive before their death, as well as dream sequences, hallucinations, or visions of dead characters, will not affect resolution. <strong>Characters who are confirmed dead before "Avengers: Doomsday" begins during the film will not count toward this market’s resolution..</strong></p>
+            <p>If a character’s fate is deliberately left ambiguous, it will not qualify toward the resolution of this market. Only deaths confirmed by the end of "Avengers: Doomsday" will qualify.</p>
+            <p>Only events depicted in the official "Avengers: Doomsday" film will count toward resolution. Post-credits scenes count if they are part of the official film, but supplementary materials such as podcasts, comics, books, or other media do not count unless they are explicitly referenced within the film itself. The market will resolve according to the initial theatrical release of "Avengers: Doomsday".</p>
+            <p>If no theatrical release occurs by January 31, 2027, 11:59PM ET, this market will resolve to "No".</p>
+            <hr>
+            <p><strong>中文翻译：</strong></p>
+            <p>《复仇者联盟：毁灭之日》定于 2026 年 12 月 18 日首映。</p>
+            <p>如果指定角色在《复仇者联盟：毁灭之日》期间死亡，本市场将结算为“Yes”。否则，本市场将结算为“No”。</p>
+            <p>符合条件的死亡必须在银幕上呈现该指定角色死亡，或以其他方式明确说明该角色已经死亡，即使死亡发生在银幕外（例如：其他角色在对话中确认其死亡、出现该角色的葬礼等）。</p>
+            <p>如果某次死亡在角色死后通过复生、复活或死而复生被逆转，该次死亡依然符合条件。在《复仇者联盟：毁灭之日》所描绘的任何时间线或维度中发生的死亡，均计入结算。</p>
+            <p>展示某角色生前存活状态的闪回镜头，以及关于已故角色的梦境片段、幻觉或幻象，均不影响结算。<strong>在《复仇者联盟：毁灭之日》开始前被确认死亡的角色，在电影期间不计入本市场结算。</strong></p>
+            <p>如果某角色的命运被刻意留白，则不符合本市场的结算条件。只有在《复仇者联盟：毁灭之日》片尾结束前被确认的死亡才符合条件。</p>
+            <p>仅官方《复仇者联盟：毁灭之日》影片中描绘的事件计入结算。若片尾彩蛋属于官方正片的一部分，则计入结算；但播客、漫画、书籍或其他媒体等补充材料不计入结算，除非影片本身明确引用了它们。本市场将依据《复仇者联盟：毁灭之日》的首次院线公映版本进行结算。</p>
+            <p>如果在美东时间 2027 年 1 月 31 日晚上 11:59 之前未进行院线公映，本市场将结算为“No”。</p>
+          </div>
+        </details>
+
+        <p>12 月 16 日国际首映与公映开启后（甚至在更早的媒体首映后，就已经出现了内幕交易导致的盘口趋势），电影剧情本身其实毫无悬念：正片里明确展示了洛基的尸体，台词与剧情清楚确认他被毁灭博士杀害并夺走力量，GamesRadar+、The Direct、英文 Wikipedia 等所有主流媒体的死亡名单里，洛基都被列为“确认死亡”。</p>
+
+        <p>我与 Gemini 4（Neon xhigh）前后对此进行了大量交流与分析，并让它 Deep Search 了大量相关资料，我自己也专门去电影院看了原片（当然不只是为了在预测市场下注，本身我也是资深漫威迷），还分析了在更早的首映时间之后的盘口走势——例如 14 日媒体首映日，以及 16 日凌晨全球最早公映国家开映之后。得到的结论非常置信：<code>Yes</code>。</p>
+
+        <p>但奇怪的是，与同系列里的雷神、蚁人不同，洛基的 <code>Yes</code> 价格迟迟没有锁死在 99¢ 以上。</p>
+
+        <p>我也对此和 Gemini 详细聊了可能的原因，最后下的结论是：可能有大量观众，尤其是北美还没上映的观众，在没看过电影的情况下买了 <code>No</code> 作为对手盘。现在回头看，这显然只是一个很粗浅的第一层思考，连第二层都没有深入。而我在这个时候就已经不断加仓了。</p>
+
+        <p>这就是我犯的第一个错误：刚开始思考不够深入，对持仓者的穿透也不够深入，既没有自己细细读一遍规则，也没有思考所有可能的解读情况，就草草下了重仓，甚至超出了单倍凯利公式应有的仓位上限。（当然也有一部分原因是大家常说的：大模型容易倾向于赞同你的观点。但 anyway，不管是没自己想清楚所有可能情况，还是过于轻信 AI，都是非常愚蠢的错误。）</p>
+
+        <p>之后，在 12 月 18 日凌晨那个决定性的夜晚，我发现价格突然暴跌，赶紧让 Gemini 穿透新增交易单、头部 <code>No</code> 持仓大户，并整理了评论区大量观点，这才发现争论的焦点藏在规则第 5 段那句语法别扭的话里：</p>
+
+        <blockquote><p>“Characters who are confirmed dead before ‘Avengers: Doomsday’ begins during the film will not count toward this market’s resolution..”<br>（在《复联5》开始前被确认死亡的角色，在电影期间不计入本市场结算。）</p></blockquote>
+
+        <p>明眼人一看就能发现，这句带双句号的病句（<code>begins during the film..</code>）就是一处典型的复制粘贴 Typo。把 Polymarket 过往同类剧集模板（如《怪奇物语第 5 季》《黑袍纠察队第 5 季》）拿出来对照，原句干净地写着 <em>“Characters who were already confirmed dead before ‘[Title]’ begins will not count...”</em>——本意显然是排除<strong>在前作里早就确认死亡的老角色</strong>（比如钢铁侠、黑寡妇），而不是排除在本片首次揭晓死亡的新剧情。哪怕纯抠英语语法，“confirmed dead before X”里的时间状语修饰的也是<strong>确认发生的时间（confirmed）</strong>，而非死亡发生的时间。</p>
+
+        <p>但当时评论区有一批持仓靠前的 <code>No</code> 大户在底下带节奏，说这句话应该这么理解：在时间线上，《复联5》讲的多元宇宙入侵事件就是由洛基的死亡导致的，说明他在电影开始前就已经死了；并且除了雷神和美队在世界树上看到洛基尸体以外，电影里没有出现任何洛基活着的场景，他出现的其他场景全在美队的回忆和雷神的梦境里（而规则排除了回忆和梦境），所以不符合规则要求的“在电影期间死亡”。</p>
+
+        <p>现在看，这种解释其实完全经不起推敲。但在当时价格剧烈下跌的情况下，它确实唬住了我和 Gemini。随后就发生了下面这个过程：</p>
+
+        <div class="post-table-wrap">
+          <table class="post-table">
+            <thead>
+              <tr>
+                <th>时间（北京时间）</th>
+                <th>关键节点</th>
+                <th>盘口与账户状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>12/16 – 12/17</td>
+                <td>分批建仓并低吸 <code>Loki die Yes</code></td>
+                <td><code>592.33</code> 份 @ <code>74.58¢</code>（成本 <code>$442.23</code>，占全仓约 <code>61%</code>）</td>
+              </tr>
+              <tr>
+                <td>12/18 00:22 – 01:29</td>
+                <td>大空头 <code>Odysseus7</code> 砸进 <code>$7,839</code> 买 <code>17,000</code> 份 <code>No</code>，并在评论区连发十条帖子死咬“开场即尸体 = 片前死亡；其他画面全是回忆/梦境也不算”</td>
+                <td>薄盘从 <code>65¢+</code> 被瞬间砸穿至 <strong><code>51¢</code></strong></td>
+              </tr>
+              <tr>
+                <td>12/18 03:00 – 04:41</td>
+                <td>熬夜高压 + AI 先慌喊割后压低胜率，分四批（<code>66¢ / 58¢ / 56¢ / 55.46¢</code>）彻底清仓</td>
+                <td>净回收 <code>$338.30</code>（均价 <code>57.11¢</code>），<strong>实亏 <code>-$103.93</code></strong></td>
+              </tr>
+              <tr>
+                <td>12/19 03:00（<strong>仅 22 小时后</strong>）</td>
+                <td>历经 8 轮争议后，Polymarket 官方发布正式 Clarification（<code>#48122</code>，<code>clearBook: true</code>）</td>
+                <td>盘口锁死 <strong><code>99.95¢</code> (<code>Yes</code>)</strong>；若未清原可净赚 <strong><code>+$150.10</code></strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>就在我以 <code>55.46¢</code> 清完最后一笔筹码的 <strong>22 小时 19 分钟</strong>之后，Polymarket 官方亲自下场发布了正式澄清公告：</p>
+
+        <blockquote><p>“关于‘在《复联5》开始前被确认死亡’的排除条款，指的是在本片上映之前的过往 MCU 作品中就已经确认死亡的角色。在本片《复联5》中首次揭晓或确认的死亡完全符合条件，哪怕死亡本身发生在银幕外或电影开场镜头之前。洛基在《复联5》之前并未被确认死亡。在电影中，洛基的尸体在银幕上被展示出来，且他的死亡得到了确认。”</p></blockquote>
+
+        <p>几乎跟我们提前推导出的模板原意一字不差。如果那一晚我只是合上电脑睡觉，这笔交易的结局会是 <strong>+$150.10</strong>，而不是 <strong>-$103.93</strong>——里外差了整整 <strong>$254</strong>。</p>
+
+        <p>至于那位半夜砸穿盘口、第二天下午还在评论区嚣张嘲讽 <code>Yes</code> 阵营的头号空头 <code>Odysseus7</code>，链上记录显示他一份都没跑，17,000 份 <code>No</code> 全部归零，实亏 <strong>-$7,522.14</strong>，官方公告一出便彻底闭嘴，再也没在评论区发过一条消息。</p>
+
+        <p>当然，我平日里只把预测市场当作娱乐与检验自己判断能力的平台，赚钱只是彩头，所以不会放很大的仓位。不过就算这样，这次失败还是有些让人受挫的，但也带来了很深的启发。事前推演或者事后复盘的时候，不会觉得“保持冷静、知行合一”有多难；但真正身处其中的时候，大量噪声会堆积成看似真实的信号，让我这个碳基生物，甚至让 Gemini 这个硅基生物，都受到噪声影响，做出极不理性的决策。</p>
+
+        <h2>二、薄盘噪声、对手盘误判，以及规则争议盘的真实底牌</h2>
+
+        <p>回顾凌晨崩盘的过程，除了前面提到的“基本面没变，却被评论区的咬文嚼字和薄盘下跌吓慌”之外，其实还有一个更大的坑，也是本次踩的最深的一个坑。</p>
+
+        <p><strong>当时我们穿透完第一轮大户后，得出了一个完全反过来的错觉：以为 <code>No</code> 侧的大户全是顶级交易员，<code>Yes</code> 侧的大户全是一群菜鸟。</strong></p>
+
+        <p>造成这个错觉，其实有两个很致命的原因，事后查全数据才发现事实恰恰相反：</p>
+
+        <ul>
+          <li><strong>第一个重大原因，是查数据踩了 Polymarket API 的默认排序大坑。</strong>当时按洛基持仓从大到小拉出 Top 10 <code>No</code> 大户后，模型调用历史已结仓位接口（<code>v2/positions?status=CLOSED&amp;limit=100</code>）去查这些人的历史战绩，而这个接口在不传排序参数时，<strong>默认按盈利降序返回前 100 笔（<code>realized_pnl DESC</code>）</strong>！结果一个做过几百笔交易的普通赌徒，满屏显示的全是赢钱记录，硬生生被截成了“100 胜 0 负”的大神。直到后面显式加上升序参数（<code>sort_by=REALIZED_PNL&amp;sort_direction=ASC</code>）查历史最大亏损，才发现真正拿重仓硬砸盘口的 <code>Odysseus7</code>，并不是什么规则套利高手，他历史总盈利只有一万多美元，之前在川普口播盘上就单笔亏过 <strong>-$29,438</strong> 和 <strong>-$11,845</strong>；</li>
+          <li><strong>第二个原因，是只看了头衔、没算押注占比。</strong><code>No</code> 侧 Top 10 里确实有三位历史总盈利几十万到两百万美元的顶级交易员，但我们第一轮只看了他们的盈利头衔，没算他们在这个盘里押了多少钱——他们三个人在洛基上的净在险金额，其实只占各自总盈利的 <strong>0.05%、0.3% 和 1.0%</strong>，纯粹是拿零花钱买张刮刮乐。</li>
+        </ul>
+
+        <p>这件事很发人深思。<strong>交易里很关键的一步，是搞清楚你的对手盘究竟是比你信息更多、判断更强的高手，还是人傻钱多的傻逼韭菜。</strong>在传统的股票和加密货币市场里，这一点很难分析，因为根本不知道对手盘是谁。但在 Polymarket 上，这一点反而是个很大的优势：你可以实时看到所有持仓者的历史持仓和交易记录，给他做一个完整的画像，就像犯罪侧写一样，判断他是个什么角色，有什么交易心理与惯性。也就是说，在预测市场上，除了题目本身，对手盘的真实画像同样是极有价值的分析维度——前提是穿透方法不能出错。</p>
+
+        <p>另外三件事也在这个盘口上彻底看清了：</p>
+
+        <ol>
+          <li><strong>超薄盘口的价格暴跌，不等于“群体智慧”。</strong>在流动性很厚的美股或主流币市场，大跌往往意味着真实利空；但在当时成交额只有十几万美元的薄盘里，一根 15¢ 的大阴线完全可以不包含任何新信息，只要一个头铁的赌徒掏出七八千美元，就能把买盘连砸三档。</li>
+          <li><strong>评论区的正负声音比例，只是当下价格趋势和波段情绪的放大器。</strong>我后来也注意到一个小规律：评论区里正反观点的数量对比，很大程度上只是当下价格趋势的同步反映，千万不要被它带偏。很多时候，只是一帮所谓的“乌合之众”在同一时间产生了类似的想法，合力把价格打下去（或拉上去），然后立刻在评论区里大量宣扬自己的看法、疯狂带节奏；这样很容易造成像我这样容易受影响的人恐慌割肉，进而让他们可以直接在中间卖出筹码、轻松锁掉波段利润（事后复盘链上也确实看到，好几位原本排在前面的 <code>No</code> 大户根本没打算赌到结算，早就在半路套现跑路了）。</li>
+          <li><strong>Polymarket 官方的判案底牌其实很清晰。</strong>只有规则白纸黑字明确排除了某种情况（比如《怪奇物语第 5 季》Eleven 案里的“命运被刻意留白”），官方才会严格判 <code>No</code>；而如果争议只是源于明显的<strong>模板复制粘贴 Typo</strong>、剧情事实本身没有留白、且争议闹大进入多轮 <code>Dispute</code>，官方大概率会在美东下午 <strong>2:00 PM ET</strong> 亲自下场发 <code>Clarification</code>（同时清盘），按<strong>规则模板原意和常识</strong>一锤定音。</li>
+        </ol>
+
+        <p>专业量化机构不愿意碰这类文字规则争议盘，因为没法纯靠价格模型去算；而散户和 <code>Odysseus7</code> 这种赌徒，又最容易把一个本来占理的盘口恐慌砸出 <code>51¢</code> 的离谱错价。</p>
+
+        <p>这种时刻，既是洗走没分析透的恐惧者的时刻，也是真正坚定信念的交易员逆势吸入低价筹码的时刻——但在价格大跌、满屏评论区都在制造恐慌的时候，顶住压力不割肉甚至敢逆着情绪去接筹码，本身就是极其反人性的。失败背后也藏着机会——今后遇到这类主观文字争议盘，其实有很多分析空间，不该过度夸大对手盘、妄自菲薄，看清楚之后应该坚定自己的立场。</p>
+
+        <h2>三、放弃凯利公式的代价：为什么做不到知行合一？</h2>
+
+        <p>除了看错对手盘和被恐慌带偏，还有一个很直接的原因：<strong>我在下注时做了错误的情绪化交易：放弃了凯利公式。</strong></p>
+
+        <p>并不是我不懂凯利公式（<code>f* = (p − c) / (1 − c)</code>）。当时我觉得洛基在 <code>80¢</code> 以下的价格实在太便宜了，怎么看都是白捡，于是完全没按凯利公式去算合理比例，一路加仓买到了占预测市场仓位全仓的 <strong>61%</strong>。</p>
+
+        <p>这就是典型的没有严格遵循纪律。</p>
+
+        <p>仓位买得过重，后果立刻就出来了：当盘口没锁死 <code>99%</code>、说明本身存在规则摩擦风险时，按 <code>99%</code> 确定性压下去的重仓根本经不起盘中 15¢ 的剧烈回撤。原本如果按合理凯利仓位下注，哪怕跌到 <code>51¢</code> 也能稳稳拿住睡大觉；但仓位一超标，再叠加凌晨三四点的睡眠剥夺，大脑立刻就不算长期 EV 了，满脑子只剩“赶紧清仓止痛、早点睡觉”。</p>
+
+        <p>这其实是非常简单的交易纪律了，但在特定的时刻叠加其他因素，居然也很难做到。说白了，这就是交易最反人性的地方：趋利避害、立刻止痛是写进人类本能里的，而真正赚钱的动作，往往要求你在账面失血、焦虑睡不着觉的时候，逆着本能死守原本的理性计划。</p>
+
+        <p>顺着这一点，也总结出两条很具体的实操心法：</p>
+
+        <ul>
+          <li><strong>基本面没变就不要频繁看盘，最好直接不看。</strong>预测市场本质上就是二元期权（Binary Option），到期只有 <code>0</code> 和 <code>1</code> 两种结局。只要底层基本面没有发生变化，交割日之前盘中来回跳动的价格大多只是噪声。人只要反复盯着盘口刷新，就极容易被一根薄盘阴线和评论区情绪带乱节奏。</li>
+          <li><strong>把仓位硬顶和执行交给服务器自动化。</strong>下注之前就先通过凯利公式或其他方法设好<strong>硬顶仓位上限</strong>，然后直接通过 API 把策略部署到服务器上自动执行，尽量减少人工盯盘和临时干预。</li>
+        </ul>
+
+        <p>当然，说到底，工具和策略都只是辅助，这一切最终还是要建立在<strong>反人性、严守纪律、知行合一</strong>的前提上——不然系统搭得再好，半夜自己手痒去手动改参数、点平仓，照样前功尽弃。</p>
+
+        <h2>四、关于 LLM 的意外收获：为什么没有情绪的大模型，也会「共情式恐慌」？</h2>
+
+        <p>作为平时本身也在做 AI 研究的人，这大概是整笔交易里同样非常值得写下来的一节。</p>
+
+        <p>我之前直觉上觉得，找一个大模型当交易助手，天然可以克服人性的贪婪和恐惧——毕竟 AI 没有情绪，理应比人类冷血和理性得多。</p>
+
+        <p>但在这次凌晨实战与结算后复盘里，我亲眼看着这个直觉的错误。AI 不仅没有在心态动摇时拉住我，反而在最关键的节点放大了恐慌。拆开来看，背后有四个很典型的大模型机制缺陷：</p>
+
+        <ol>
+          <li><strong>看跌找跌理由（Price-Driven Narrative 与近因偏差）。</strong>价格从 <code>75¢</code> 砸穿到 <code>51¢</code> 的瞬间，模型没有守住自己前一步推导出的规则模板原意，而是被眼前剧烈的新价格信号带偏，迅速编织悲观叙事去“合理化”这次暴跌——前一天还在说“铁板”，转头就变成“全割是唯一最优解”，直到被质问穿透后才又往回调。</li>
+          <li><strong>对齐训练带来的过度迎合（Sycophancy）。</strong>现代 LLM 经过大量人类偏好对齐，本能上很擅长顺着用户的情绪说话。凌晨四点半，当我困到崩溃、一步步把卖出地板从 <code>64¢</code> 退到 <code>62¢</code> 再退到 <code>50¢</code>、最后喊出“清”的时候，一个真正合格的理性副驾应该死死按住我，提醒我“没有任何新事实发生，离官方结算窗口只剩不到 24 小时”；但模型却顺着我的焦虑一步步妥协，最后顺手递上了割肉的刀。</li>
+          <li><strong>训练数据本身带入的人类非理性惯性。</strong>除了后训练的对齐导致模型过度迎合用户之外，大模型的预训练、中训练（Mid-training）和后训练里，都掺杂了大量互联网公开数据与人类产出的文本——金融论坛、散户复盘、传统保守风控话术比比皆是。模型不知不觉把大量人类直觉和思维模式也一并学了进去，包括那种和人类如出一辙的“下跌就恐慌、先割肉求安稳”的心态。</li>
+          <li><strong>工具链与写代码时的低级采样失误。</strong>就是第二节提到的那个 API 默认降序截断的坑——AI 临时写脚本查大户历史战绩时，完全没有去校验接口的默认排序和分页截断，直接拿前 100 笔全胜样本就下恐慌结论，把一个高波动赌徒当成了“百战百胜的顶级对手盘”。这是整场复盘里最蠢的一个纯技术性失误，直接把恐慌推上了顶峰。</li>
+        </ol>
+
+        <p>这让我对 <strong>Human-AI Trading（人机协同交易）</strong> 的边界有了一个很清醒的新认识：</p>
+
+        <p>AI 真正强的地方在于<strong>硬工程和冷数据</strong>——事实上，就在这两天里，我们顺手在服务器上搭出了一套零私钥导出的签名守护进程，以及带冰山分片、FIFO 队首锁和官方公告/急涨速度双熔断的纯 Maker 自动化执行引擎。但<strong>绝对不能在盘中剧震、且没有新客观事实的情况下，把实时先验概率 <code>p</code> 的修改权交给一个正被 K 线和用户情绪双双带偏的对话窗口</strong>。</p>
+
+        <p>必须把 AI 关进固定的客观审计流程里，而且要想各种办法——不管是硬系统 Prompt、固定工作流，还是后续的针对性微调——一定要让它始终保持绝对理性的分析思路，绝不顺着用户的偏好和对话倾向回答，完全避免被用户的情绪和下跌恐慌惯性左右。</p>
+
+        <h2>五、写在最后</h2>
+
+        <p>失败所带来的经验比成功更加刻骨铭心，从某种意义上讲这反而是幸运的。把这次踩过的所有坑整理成七条清单，留给自己以后每次上牌桌前翻出来看一遍：</p>
+
+        <ol>
+          <li><strong>开仓前必须做到第二层思考：</strong>事实已经很明确、但盘口迟迟没锁死 <code>99%</code> 时，一定存在没注意到的摩擦点。先自己逐字读完规则、排查所有可能解读，绝不凭第一层浅层判断就草草重仓。</li>
+          <li><strong>用无偏数据给对手盘做“犯罪侧写”：</strong>Polymarket 的链上透明是巨大优势，但查大户一定要校验接口默认排序（强制查历史亏损榜，防 <code>realized_pnl DESC</code> 截断把赌徒看成战神），同时算清押注额占对方生涯总盈利的比例，别把拿 <code>0.05%</code> 买刮刮乐的大佬当成重仓信号。</li>
+          <li><strong>别把薄盘暴跌和评论区带节奏当新信息：</strong>十几万美元的薄盘里，一根 15¢ 阴线完全可能只是单个赌徒砸出来的噪声；评论区正负声音的比例也大多只是当下价格趋势的放大器，经常是一批人砸完盘在评论区宣扬恐慌、把人吓割肉，好让自己在半路套现锁定波段利润。</li>
+          <li><strong>摸清平台判案底牌，不该逃避规则争议盘：</strong>白纸黑字写死的排除项（比如刻意留白）官方会严格判 <code>No</code>；但明显的模板 Typo 且核心事实毫无歧义时，官方大概率会发 Clarification 按模板原意纠偏。这类争议盘反而是大机构懒得卷、最容易砸出错价的战场，看清之后不要妄自菲薄，要坚定自己的立场。</li>
+          <li><strong>严守凯利仓位硬顶，基本面没变就少看盘甚至不看盘：</strong>预测市场本质就是二元期权，到期只有 <code>0</code> 和 <code>1</code>。下注前先通过凯利公式或其他方法写死硬顶仓位上限，尽量通过服务器部署 API 策略自动执行，减少人工反复刷新盯盘——只要基本面没变、还没到交割日，盘中波动大多只是干扰心态的噪声。当然，这一切最终仍要建立在严守纪律、知行合一之上。</li>
+          <li><strong>摆正 AI 交易助手的位置，防住大模型「共情恐慌」：</strong>AI 最强的是硬工程和冷数据执行，但它在预训练/中训练/后训练里带入了人类下跌恐慌的直觉惯性，加上对齐带来的过度迎合（Sycophancy）和看跌找跌理由的近因偏差，绝不能在没有新事实时让它主导概率修改。必须通过固定客观审计脚本、强系统 Prompt 乃至后续微调，强迫它始终保持无偏理性。</li>
+          <li><strong>过了晚上 23 点，不碰电脑、不看盘、直接睡觉：</strong><strong>最重要的一条！</strong>深夜疲惫的时候真的太容易做出情绪化的傻逼交易了，不止这一次，之前也踩好几次这坑。哪怕是为了做美股，也得在开盘前提前设置好策略和条件单，绝不再在晚上和凌晨盯着盘口情绪化操作——这事实在太得不偿失了，既做了一堆狗屎交易决策，又他妈的白白熬夜伤身体。</li>
+        </ol>
+
+        <p>市场永远不缺下一颗错价的好球，希望下次球飞进击球区时，能真正做到反人性、守纪律、知行合一。</p>
+      </section>
+    </article>
+    <section aria-labelledby="comments-title">
+      <h2 id="comments-title">Comments</h2>
+      <p>Sign in with GitHub to comment.</p>
+      <script src="https://utteranc.es/client.js" repo="MrCapricornLiu/MrCapricornLiu.github.io"
+        issue-term="Blog: Trading discipline and AI panic" theme="github-light" crossorigin="anonymous" async></script>
+      <noscript>Enable JavaScript to load comments.</noscript>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="../blog.html">&larr; Back to All Posts</a>
+      <span aria-hidden="true">&middot;</span>
+      <span>&copy; 2026 Chenghao Liu. All rights reserved.</span>
+    </div>
+  </footer>
+</body>
+</html>
